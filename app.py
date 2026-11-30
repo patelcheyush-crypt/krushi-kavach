@@ -6,6 +6,13 @@ import io
 import urllib.parse
 import re
 
+# GPS લાઈવ લોકેશન માટે લાઈબ્રેરી ચેક (જો ઇન્સ્ટોલ ન હોય તો એપ ક્રેશ નહીં થાય)
+try:
+    from streamlit_geolocation import streamlit_geolocation
+    HAS_GEOLOCATION = True
+except ImportError:
+    HAS_GEOLOCATION = False
+
 # --- પેજ સેટિંગ ---
 st.set_page_config(page_title="AI કૃષિ કવચ", page_icon="🛡️", layout="centered", initial_sidebar_state="collapsed")
 
@@ -21,8 +28,9 @@ header {visibility: hidden;}
 .app-header p { font-size: clamp(14px, 3vw, 16px); margin: 5px 0 0 0; opacity: 0.9; }
 .info-card { background: #ffffff; padding: 20px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); margin-bottom: 25px; border-top: 5px solid #ff9800; text-align: center; }
 .info-title { color: #1b5e20; font-size: clamp(20px, 4vw, 24px); font-weight: 900; margin-bottom: 5px; }
+.info-highlight { color: #e65100; font-size: clamp(15px, 3.5vw, 18px); font-weight: 800; margin: 8px 0; }
 .info-text { font-size: clamp(14px, 3vw, 16px); color: #424242; margin-bottom: 5px; line-height: 1.5; }
-.info-date-venue { color: #d32f2f; font-weight: 900; font-size: clamp(15px, 3vw, 17px); margin-bottom: 10px; background-color: #ffebee; padding: 5px; border-radius: 8px; display: inline-block; }
+.info-date-venue { color: #d32f2f; font-weight: 900; font-size: clamp(15px, 3vw, 17px); margin-bottom: 10px; background-color: #ffebee; padding: 6px 12px; border-radius: 8px; display: inline-block; }
 .custom-card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); margin-bottom: 25px; border-top: 5px solid #4caf50; }
 .section-title { color: #1b5e20; font-size: clamp(18px, 4vw, 22px); font-weight: bold; margin-bottom: 15px; border-bottom: 2px dashed #c8e6c9; padding-bottom: 10px; }
 div.stButton > button:first-child { background: linear-gradient(90deg, #43a047, #2e7d32); color: white; border-radius: 50px; font-size: clamp(16px, 4vw, 20px); font-weight: bold; padding: 12px 20px; border: none; box-shadow: 0 6px 15px rgba(46, 125, 50, 0.4); transition: 0.3s; width: 100%; }
@@ -51,13 +59,13 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# --- વિજ્ઞાન મેળાની વિગતો ---
+# --- વિજ્ઞાન મેળાની વિગતો (નવી તારીખ: ૦૫/૧૨/૨૦૨૬) ---
 st.markdown("""
 <div class="info-card">
     <div class="info-title">શ્રી ચિત્રાસર પ્રાથમિક શાળા</div>
     <div class="info-text">મુ. ચિત્રાસર, તા. ખેડા, જી. ખેડા</div>
     <div class="info-highlight">તાલુકા કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭</div>
-    <div class="info-date-venue">📍 સ્થળ: ખેડા કેમ્પ &nbsp;|&nbsp; 📅 તારીખ: ૦૯/૧૦/૨૦૨૬</div>
+    <div class="info-date-venue">📍 સ્થળ: ખેડા કેમ્પ &nbsp;|&nbsp; 📅 તારીખ: ૦૫/૧૨/૨૦૨૬</div>
     <hr style='border: 1px dashed #e0e0e0; margin: 15px 0;'>
     <div class="info-text"><b>મુખ્ય વિષય:</b> ટકાઉ અને વિકસિત ભારત માટે વિજ્ઞાન, ટેકનોલોજી અને ઈનોવેશન</div>
     <div style="display: flex; justify-content: space-around; flex-wrap: wrap; text-align: left; background: #f9fbe7; padding: 15px; border-radius: 10px; margin-top:15px;">
@@ -73,24 +81,62 @@ except:
     st.error("⚠️ API Key મળતી નથી! કૃપા કરીને Streamlit ના સિક્યોરિટી સેટિંગમાં 'OPENAI_API_KEY' ઉમેરો.")
     st.stop()
 
-# 🌟 ઓટોમેટિક લોકેશન સિસ્ટમ 🌟
+# 🌟 સુધારેલી લાઈવ લોકેશન સિસ્ટમ (GPS + ઇન્ડિયા ફિલ્ટર) 🌟
+def get_location_from_coords(lat, lon):
+    """GPS ના અક્ષાંશ-રેખાંશ (lat, lon) પરથી ગામ/શહેરનું સાચું નામ મેળવે છે."""
+    try:
+        res = requests.get(
+            f"https://api.bigdatacloud.net/data/reverse-geocode-client?latitude={lat}&longitude={lon}&localityLanguage=en",
+            timeout=4
+        ).json()
+        city = res.get("city") or res.get("locality") or ""
+        state = res.get("principalSubdivision") or ""
+        if city and state:
+            return f"{city}, {state}"
+        elif city:
+            return city
+    except:
+        pass
+
+    try:
+        res = requests.get(
+            f"https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lon}&format=json",
+            headers={"User-Agent": "AI-Krushi-Kavach-ScienceFair/1.0"},
+            timeout=4
+        ).json()
+        addr = res.get("address", {})
+        place = addr.get("village") or addr.get("town") or addr.get("city") or addr.get("county") or ""
+        state = addr.get("state") or ""
+        if place and state:
+            return f"{place}, {state}"
+    except:
+        pass
+    return f"{lat:.4f}, {lon:.4f}"
+
 def get_auto_location():
+    """ફક્ત ભારતનું IP હોય તો જ સ્વીકારશે, નહીંતર અમેરિકા/ડલ્લાસના બદલે Kheda, Gujarat સેટ કરશે."""
     try:
         res = requests.get('https://ipapi.co/json/', timeout=3).json()
-        if 'city' in res and res['city']:
+        if res.get('country_code') == 'IN' and res.get('city'):
             return f"{res['city']}, {res['region']}"
     except:
         pass
     try:
         res = requests.get('http://ip-api.com/json/', timeout=3).json()
-        if res.get('status') == 'success':
+        if res.get('status') == 'success' and res.get('countryCode') == 'IN':
             return f"{res.get('city')}, {res.get('regionName')}"
     except:
         pass
-    return "Bhavnagar, Gujarat"
+    return "Kheda, Gujarat"
 
 if 'live_location' not in st.session_state:
     st.session_state.live_location = get_auto_location()
+if 'live_lat' not in st.session_state:
+    st.session_state.live_lat = None
+if 'live_lon' not in st.session_state:
+    st.session_state.live_lon = None
+if 'last_gps' not in st.session_state:
+    st.session_state.last_gps = None
 
 # 🌟 ભાષા પસંદગી 🌟
 languages = {
@@ -103,15 +149,37 @@ target_lang_code = languages[selected_lang]
 target_lang_name = selected_lang.split(' ')[0]
 
 ui_dict = {
-    "gu": {"loc": "📍 લાઈવ લોકેશન:", "photo": "📸 પાક/છોડનો ફોટો પાડો", "help": "💡 શ્રેષ્ઠ નિદાન માટે: બીમાર પાંદડાનો અને આખા છોડનો એમ ૨-૩ ફોટા પાડો.", "btn_up": "અહીં ક્લિક કરી ફોટો પાડો", "btn_scan": "🚀 વિશ્લેષણ કરો", "scan_msg": "🔍 AI સ્કેન કરી રહ્યું છે...", "dash": "🛠️ ખેડૂત/ગાર્ડન હેલ્પલાઇન ડેશબોર્ડ", "wa": "💬 WhatsApp માં શેર કરો", "wa_note": "(નોંધ: ફોટો તમારે જાતે એટેચ કરવો પડશે)", "agro": "📍 નજીકનો એગ્રો/નર્સરી સ્ટોર", "call": "📞 કિસાન કોલ સેન્ટર", "pm": "🌾 પાક વીમા યોજના", "dl": "📄 રિપોર્ટ સેવ કરો", "audio": "🔊 ઓડિયો રિપોર્ટ સાંભળો", "visitors": "👁️ કુલ મુલાકાતીઓ:"},
-    "hi": {"loc": "📍 लाइव लोकेशन:", "photo": "📸 फसल/पौधे की फोटो लें", "help": "💡 सर्वोत्तम निदान के लिए: बीमार पत्ते और पूरे पौधे की 2-3 फोटो लें।", "btn_up": "फोटो अपलोड करने के लिए क्लिक करें", "btn_scan": "🚀 विश्लेषण करें", "scan_msg": "🔍 AI स्कैन कर रहा है...", "dash": "🛠️ हेल्पलाइन डैशबोर्ड", "wa": "💬 WhatsApp पर शेयर करें", "wa_note": "(नोट: फोटो आपको खुद अटैच करना होगा)", "agro": "📍 नजदीकी एग्रो/नर्सरी स्टोर", "call": "📞 किसान कॉल सेंटर", "pm": "🌾 फसल बीमा योजना", "dl": "📄 रिपोर्ट सेव करें", "audio": "🔊 ऑडियो रिपोर्ट सुनें", "visitors": "👁️ कुल विज़िटर:"},
-    "en": {"loc": "📍 Live Location:", "photo": "📸 Take Crop/Plant Photo", "help": "💡 For best diagnosis: Take 2-3 photos including a close-up and full plant.", "btn_up": "Click here to upload photo", "btn_scan": "🚀 Analyze Plant", "scan_msg": "🔍 AI is scanning...", "dash": "🛠️ Action Dashboard", "wa": "💬 Share on WhatsApp", "wa_note": "(Note: Attach photo manually in WhatsApp)", "agro": "📍 Find Agro/Nursery Store", "call": "📞 Kisan Call Center", "pm": "🌾 Crop Insurance (PMFBY)", "dl": "📄 Save Report", "audio": "🔊 Enable Audio Report", "visitors": "👁️ Total Visitors:"}
+    "gu": {"loc": "📍 લાઈવ લોકેશન:", "gps_hint": "📡 સાચું લાઈવ GPS લોકેશન મેળવવા બાજુના બટન પર ક્લિક કરો:", "photo": "📸 પાક/છોડનો ફોટો પાડો", "help": "💡 શ્રેષ્ઠ નિદાન માટે: બીમાર પાંદડાનો અને આખા છોડનો એમ ૨-૩ ફોટા પાડો.", "btn_up": "અહીં ક્લિક કરી ફોટો પાડો", "btn_scan": "🚀 વિશ્લેષણ કરો", "scan_msg": "🔍 AI સ્કેન કરી રહ્યું છે...", "dash": "🛠️ ખેડૂત/ગાર્ડન હેલ્પલાઇન ડેશબોર્ડ", "wa": "💬 WhatsApp માં શેર કરો", "wa_note": "(નોંધ: ફોટો તમારે જાતે એટેચ કરવો પડશે)", "agro": "📍 નજીકનો એગ્રો/નર્સરી સ્ટોર", "call": "📞 કિસાન કોલ સેન્ટર", "pm": "🌾 પાક વીમા યોજના", "dl": "📄 રિપોર્ટ સેવ કરો", "audio": "🔊 ઓડિયો રિપોર્ટ સાંભળો", "visitors": "👁️ કુલ મુલાકાતીઓ:"},
+    "hi": {"loc": "📍 लाइव लोकेशन:", "gps_hint": "📡 सटीक लाइव GPS लोकेशन के लिए बटन पर क्लिक करें:", "photo": "📸 फसल/पौधे की फोटो लें", "help": "💡 सर्वोत्तम निदान के लिए: बीमार पत्ते और पूरे पौधे की 2-3 फोटो लें।", "btn_up": "फोटो अपलोड करने के लिए क्लिक करें", "btn_scan": "🚀 विश्लेषण करें", "scan_msg": "🔍 AI स्कैन कर रहा है...", "dash": "🛠️ हेल्पलाइन डैशबोर्ड", "wa": "💬 WhatsApp पर शेयर करें", "wa_note": "(नोट: फोटो आपको खुद अटैच करना होगा)", "agro": "📍 नजदीकी एग्रो/नर्सरी स्टोर", "call": "📞 किसान कॉल सेंटर", "pm": "🌾 फसल बीमा योजना", "dl": "📄 रिपोर्ट सेव करें", "audio": "🔊 ऑडियो रिपोर्ट सुनें", "visitors": "👁️ कुल विज़िटर:"},
+    "en": {"loc": "📍 Live Location:", "gps_hint": "📡 Tap the button to detect your exact live GPS location:", "photo": "📸 Take Crop/Plant Photo", "help": "💡 For best diagnosis: Take 2-3 photos including a close-up and full plant.", "btn_up": "Click here to upload photo", "btn_scan": "🚀 Analyze Plant", "scan_msg": "🔍 AI is scanning...", "dash": "🛠️ Action Dashboard", "wa": "💬 Share on WhatsApp", "wa_note": "(Note: Attach photo manually in WhatsApp)", "agro": "📍 Find Agro/Nursery Store", "call": "📞 Kisan Call Center", "pm": "🌾 Crop Insurance (PMFBY)", "dl": "📄 Save Report", "audio": "🔊 Enable Audio Report", "visitors": "👁️ Total Visitors:"}
 }
 ui = ui_dict.get(target_lang_code, ui_dict["en"])
 
 st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
+
+# 📡 લાઈવ GPS બટન સેક્શન
+if HAS_GEOLOCATION:
+    col_gps_text, col_gps_btn = st.columns([4, 1])
+    with col_gps_text:
+        st.markdown(f"<p style='margin-top:8px; font-weight:bold; color:#1b5e20;'>{ui['gps_hint']}</p>", unsafe_allow_html=True)
+    with col_gps_btn:
+        gps_data = streamlit_geolocation()
+
+    if gps_data and gps_data.get("latitude") and gps_data.get("longitude"):
+        lat, lon = gps_data["latitude"], gps_data["longitude"]
+        if st.session_state.last_gps != (lat, lon):
+            st.session_state.last_gps = (lat, lon)
+            st.session_state.live_lat = lat
+            st.session_state.live_lon = lon
+            st.session_state.live_location = get_location_from_coords(lat, lon)
+
 st.success(f"{ui['loc']} **{st.session_state.live_location}**")
-st.session_state.live_location = st.text_input("જો લોકેશનમાં ભૂલ હોય તો અહીં સુધારો:", value=st.session_state.live_location, label_visibility="collapsed")
+manual_loc = st.text_input("જો લોકેશનમાં ભૂલ હોય તો અહીં સુધારો:", value=st.session_state.live_location, label_visibility="collapsed")
+if manual_loc != st.session_state.live_location:
+    st.session_state.live_location = manual_loc
+    st.session_state.live_lat = None
+    st.session_state.live_lon = None
+
 voice_enabled = st.toggle(ui['audio'], value=True)
 
 st.markdown(f"""
@@ -157,24 +225,34 @@ if uploaded_files:
         """
         scanner_placeholder.markdown(scanner_html, unsafe_allow_html=True)
 
+        # 🌦️ હવામાનની માહિતી (GPS કોઓર્ડિનેટ્સ હોય તો સીધા વાપરશે, નહીંતર શહેરના નામથી શોધશે)
         weather_details = "લોકેશનની ચોક્કસ માહિતી ઉપલબ્ધ નથી."
-        if st.session_state.live_location:
-            try:
-                geo_res = requests.get(f"https://geocoding-api.open-meteo.com/v1/search?name={st.session_state.live_location}&count=1", timeout=5).json()
+        try:
+            lat, lon = st.session_state.live_lat, st.session_state.live_lon
+            if (lat is None or lon is None) and st.session_state.live_location:
+                geo_res = requests.get(
+                    f"https://geocoding-api.open-meteo.com/v1/search?name={urllib.parse.quote(st.session_state.live_location)}&count=1",
+                    timeout=5
+                ).json()
                 if "results" in geo_res and len(geo_res["results"]) > 0:
                     lat, lon = geo_res["results"][0]["latitude"], geo_res["results"][0]["longitude"]
-                    w_res = requests.get(f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=precipitation_probability_max&timezone=auto&forecast_days=3", timeout=5).json()
-                    
-                    today = w_res["daily"]["precipitation_probability_max"][0]
-                    tomorrow = w_res["daily"]["precipitation_probability_max"][1]
-                    day_after = w_res["daily"]["precipitation_probability_max"][2]
-                    
-                    max_rain = max(today, tomorrow, day_after)
-                    weather_details = f"આજે વરસાદની શક્યતા {today}% છે. 3 દિવસમાં વધુમાં વધુ વરસાદની શક્યતા {max_rain}% છે."
-            except:
-                pass
 
-        # 🌟 નવો માસ્ટર પ્રોમ્પ્ટ: રાસાયણિક દવાની સરખામણી અને પ્રાકૃતિકમાં પંપનું માપ 🌟
+            if lat is not None and lon is not None:
+                w_res = requests.get(
+                    f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=precipitation_probability_max&timezone=auto&forecast_days=3",
+                    timeout=5
+                ).json()
+                
+                today = w_res["daily"]["precipitation_probability_max"][0]
+                tomorrow = w_res["daily"]["precipitation_probability_max"][1]
+                day_after = w_res["daily"]["precipitation_probability_max"][2]
+                
+                max_rain = max(today, tomorrow, day_after)
+                weather_details = f"આજે વરસાદની શક્યતા {today}% છે. 3 દિવસમાં વધુમાં વધુ વરસાદની શક્યતા {max_rain}% છે."
+        except:
+            pass
+
+        # 🌟 માસ્ટર પ્રોમ્પ્ટ 🌟
         smart_prompt = f"""
         CRITICAL INSTRUCTION: You are an Expert Agriculture Scientist participating in a School Science Fair Demonstration. 
         IMPORTANT: The user might upload images of PRINTED PHOTOS ON PAPER, drawings, or pictures on a computer/mobile screen to demonstrate plant diseases. YOU MUST NOT REFUSE TO ANSWER. DO NOT say "I cannot assist with that". Treat any image of a plant/leaf as a REAL plant and analyze it completely.
