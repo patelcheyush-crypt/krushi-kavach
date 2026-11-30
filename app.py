@@ -36,10 +36,11 @@ header {visibility: hidden;}
 div.stButton > button:first-child { background: linear-gradient(90deg, #43a047, #2e7d32); color: white; border-radius: 50px; font-size: clamp(16px, 4vw, 20px); font-weight: bold; padding: 12px 20px; border: none; box-shadow: 0 6px 15px rgba(46, 125, 50, 0.4); transition: 0.3s; width: 100%; }
 div.stButton > button:first-child:hover { transform: scale(1.02); }
 .report-greeting { font-size: clamp(20px, 4.5vw, 24px); color: #e65100; font-weight: bold; text-align: center; margin-bottom: 15px; border-bottom: 2px solid #ffe0b2; padding-bottom: 10px; }
-.action-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 25px; }
-.action-btn { padding: 12px 15px; border-radius: 12px; text-decoration: none !important; font-weight: bold; font-size: clamp(14px, 3vw, 16px); flex: 1 1 180px; text-align: center; color: white !important; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: 0.3s; }
+.action-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 15px; }
+.action-btn { padding: 12px 15px; border-radius: 12px; text-decoration: none !important; font-weight: bold; font-size: clamp(14px, 3vw, 16px); flex: 1 1 200px; text-align: center; color: white !important; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: 0.3s; }
+.action-btn:hover { opacity: 0.92; transform: translateY(-2px); }
 .btn-wa { background: linear-gradient(135deg, #25D366, #128C7E); }
-.btn-yt { background: linear-gradient(135deg, #FF0000, #cc0000); }
+.btn-yt { background: linear-gradient(135deg, #FF0000, #b71c1c); }
 .btn-map { background: linear-gradient(135deg, #4285F4, #0d47a1); }
 .btn-call { background: linear-gradient(135deg, #9C27B0, #6A1B9A); }
 .btn-pm { background: linear-gradient(135deg, #f39c12, #d35400); }
@@ -149,9 +150,36 @@ target_lang_code = languages[selected_lang]
 target_lang_name = selected_lang.split(' ')[0]
 
 ui_dict = {
-    "gu": {"loc": "📍 લાઈવ લોકેશન:", "gps_hint": "📡 સાચું લાઈવ GPS લોકેશન મેળવવા બાજુના બટન પર ક્લિક કરો:", "photo": "📸 પાક/છોડનો ફોટો પાડો", "help": "💡 શ્રેષ્ઠ નિદાન માટે: બીમાર પાંદડાનો અને આખા છોડનો એમ ૨-૩ ફોટા પાડો.", "btn_up": "અહીં ક્લિક કરી ફોટો પાડો", "btn_scan": "🚀 વિશ્લેષણ કરો", "scan_msg": "🔍 AI સ્કેન કરી રહ્યું છે...", "dash": "🛠️ ખેડૂત/ગાર્ડન હેલ્પલાઇન ડેશબોર્ડ", "wa": "💬 WhatsApp માં શેર કરો", "wa_note": "(નોંધ: ફોટો તમારે જાતે એટેચ કરવો પડશે)", "agro": "📍 નજીકનો એગ્રો/નર્સરી સ્ટોર", "call": "📞 કિસાન કોલ સેન્ટર", "pm": "🌾 પાક વીમા યોજના", "dl": "📄 રિપોર્ટ સેવ કરો", "audio": "🔊 ઓડિયો રિપોર્ટ સાંભળો", "visitors": "👁️ કુલ મુલાકાતીઓ:"},
-    "hi": {"loc": "📍 लाइव लोकेशन:", "gps_hint": "📡 सटीक लाइव GPS लोकेशन के लिए बटन पर क्लिक करें:", "photo": "📸 फसल/पौधे की फोटो लें", "help": "💡 सर्वोत्तम निदान के लिए: बीमार पत्ते और पूरे पौधे की 2-3 फोटो लें।", "btn_up": "फोटो अपलोड करने के लिए क्लिक करें", "btn_scan": "🚀 विश्लेषण करें", "scan_msg": "🔍 AI स्कैन कर रहा है...", "dash": "🛠️ हेल्पलाइन डैशबोर्ड", "wa": "💬 WhatsApp पर शेयर करें", "wa_note": "(नोट: फोटो आपको खुद अटैच करना होगा)", "agro": "📍 नजदीकी एग्रो/नर्सरी स्टोर", "call": "📞 किसान कॉल सेंटर", "pm": "🌾 फसल बीमा योजना", "dl": "📄 रिपोर्ट सेव करें", "audio": "🔊 ऑडियो रिपोर्ट सुनें", "visitors": "👁️ कुल विज़िटर:"},
-    "en": {"loc": "📍 Live Location:", "gps_hint": "📡 Tap the button to detect your exact live GPS location:", "photo": "📸 Take Crop/Plant Photo", "help": "💡 For best diagnosis: Take 2-3 photos including a close-up and full plant.", "btn_up": "Click here to upload photo", "btn_scan": "🚀 Analyze Plant", "scan_msg": "🔍 AI is scanning...", "dash": "🛠️ Action Dashboard", "wa": "💬 Share on WhatsApp", "wa_note": "(Note: Attach photo manually in WhatsApp)", "agro": "📍 Find Agro/Nursery Store", "call": "📞 Kisan Call Center", "pm": "🌾 Crop Insurance (PMFBY)", "dl": "📄 Save Report", "audio": "🔊 Enable Audio Report", "visitors": "👁️ Total Visitors:"}
+    "gu": {
+        "loc": "📍 લાઈવ લોકેશન:", "gps_hint": "📡 સાચું લાઈવ GPS લોકેશન મેળવવા બાજુના બટન પર ક્લિક કરો:",
+        "photo": "📸 પાક/છોડનો ફોટો પાડો", "help": "💡 શ્રેષ્ઠ નિદાન માટે: બીમાર પાંદડાનો અને આખા છોડનો એમ ૨-૩ ફોટા પાડો.",
+        "btn_up": "અહીં ક્લિક કરી ફોટો પાડો", "btn_scan": "🚀 વિશ્લેષણ કરો", "scan_msg": "🔍 AI સ્કેન કરી રહ્યું છે...",
+        "yt_title": "🎥 સૂચવેલી પ્રાકૃતિક દવા બનાવવાના સીધા YouTube વિડિયો",
+        "dash": "🛠️ ખેડૂત/ગાર્ડન હેલ્પલાઇન ડેશબોર્ડ", "wa": "💬 WhatsApp માં શેર કરો",
+        "wa_note": "(નોંધ: ફોટો તમારે જાતે એટેચ કરવો પડશે)", "agro": "📍 નજીકનો એગ્રો/નર્સરી સ્ટોર",
+        "call": "📞 કિસાન કોલ સેન્ટર", "pm": "🌾 પાક વીમા યોજના", "dl": "📄 રિપોર્ટ સેવ કરો",
+        "audio": "🔊 ઓડિયો રિપોર્ટ સાંભળો", "visitors": "👁️ કુલ મુલાકાતીઓ:"
+    },
+    "hi": {
+        "loc": "📍 लाइव लोकेशन:", "gps_hint": "📡 सटीक लाइव GPS लोकेशन के लिए बटन पर क्लिक करें:",
+        "photo": "📸 फसल/पौधे की फोटो लें", "help": "💡 सर्वोत्तम निदान के लिए: बीमार पत्ते और पूरे पौधे की 2-3 फोटो लें।",
+        "btn_up": "फोटो अपलोड करने के लिए क्लिक करें", "btn_scan": "🚀 विश्लेषण करें", "scan_msg": "🔍 AI स्कैन कर रहा है...",
+        "yt_title": "🎥 सुझाई गई प्राकृतिक दवा बनाने के सीधे YouTube वीडियो",
+        "dash": "🛠️ हेल्पलाइन डैशबोर्ड", "wa": "💬 WhatsApp पर शेयर करें",
+        "wa_note": "(नोट: फोटो आपको खुद अटैच करना होगा)", "agro": "📍 नजदीकी एग्रो/नर्सरी स्टोर",
+        "call": "📞 किसान कॉल सेंटर", "pm": "🌾 फसल बीमा योजना", "dl": "📄 रिपोर्ट सेव करें",
+        "audio": "🔊 ऑडियो रिपोर्ट सुनें", "visitors": "👁️ कुल विज़िटर:"
+    },
+    "en": {
+        "loc": "📍 Live Location:", "gps_hint": "📡 Tap the button to detect your exact live GPS location:",
+        "photo": "📸 Take Crop/Plant Photo", "help": "💡 For best diagnosis: Take 2-3 photos including a close-up and full plant.",
+        "btn_up": "Click here to upload photo", "btn_scan": "🚀 Analyze Plant", "scan_msg": "🔍 AI is scanning...",
+        "yt_title": "🎥 Direct YouTube Videos for Recommended Organic Remedies",
+        "dash": "🛠️ Action Dashboard", "wa": "💬 Share on WhatsApp",
+        "wa_note": "(Note: Attach photo manually in WhatsApp)", "agro": "📍 Find Agro/Nursery Store",
+        "call": "📞 Kisan Call Center", "pm": "🌾 Crop Insurance (PMFBY)", "dl": "📄 Save Report",
+        "audio": "🔊 Enable Audio Report", "visitors": "👁️ Total Visitors:"
+    }
 }
 ui = ui_dict.get(target_lang_code, ui_dict["en"])
 
@@ -225,7 +253,7 @@ if uploaded_files:
         """
         scanner_placeholder.markdown(scanner_html, unsafe_allow_html=True)
 
-        # 🌦️ હવામાનની માહિતી (GPS કોઓર્ડિનેટ્સ હોય તો સીધા વાપરશે, નહીંતર શહેરના નામથી શોધશે)
+        # 🌦️ હવામાનની માહિતી
         weather_details = "લોકેશનની ચોક્કસ માહિતી ઉપલબ્ધ નથી."
         try:
             lat, lon = st.session_state.live_lat, st.session_state.live_lon
@@ -252,7 +280,7 @@ if uploaded_files:
         except:
             pass
 
-        # 🌟 માસ્ટર પ્રોમ્પ્ટ 🌟
+        # 🌟 માસ્ટર પ્રોમ્પ્ટ (દરેક પ્રાકૃતિક ઉપાય માટે સચોટ YouTube ટ્યુટોરીયલ ટેગ સાથે) 🌟
         smart_prompt = f"""
         CRITICAL INSTRUCTION: You are an Expert Agriculture Scientist participating in a School Science Fair Demonstration. 
         IMPORTANT: The user might upload images of PRINTED PHOTOS ON PAPER, drawings, or pictures on a computer/mobile screen to demonstrate plant diseases. YOU MUST NOT REFUSE TO ANSWER. DO NOT say "I cannot assist with that". Treat any image of a plant/leaf as a REAL plant and analyze it completely.
@@ -272,7 +300,7 @@ if uploaded_files:
         ({weather_details}. Based on this, explain clearly when is the exact best time to spray).
         
         ### ૪. પ્રાકૃતિક/ઓર્ગેનિક ખેતી ઉપાય (ફરજિયાત ૩ થી ૪ ઉપાયો - ૧૫ લિટર પંપના માપ સાથે):
-        (GIVE HIGHEST PRIORITY to Organic/Natural farming. You MUST provide AT LEAST 3 to 4 DIFFERENT natural/organic remedies so the farmer has multiple options. 
+        (GIVE HIGHEST PRIORITY to Organic/Natural farming. You MUST provide AT LEAST 3 to 4 DIFFERENT natural/organic remedies like જીવામૃત, નીમાસ્ત્ર, બ્રહ્માસ્ત્ર, અગ્નિઅસ્ત્ર, દશપર્ણી અર્ક, ખાટી છાશ, લીમડાનું તેલ, etc. suitable for this specific disease so the farmer has multiple options.
         CRITICAL: For ALL organic remedies, you MUST provide the exact mixing ratio for a standard 15-LITER SPRAY PUMP. Do not give 1-liter measurements unless it is an indoor home plant. Explain EXACTLY how to make and mix each one.)
         
         ### ૫. રાસાયણિક દવા (વૈકલ્પિક - ૨ થી ૩ વિકલ્પો અને ખર્ચની બચતની સરખામણી):
@@ -282,7 +310,12 @@ if uploaded_files:
         ### ૬. દવાની ગણતરી (ખેડૂતનું દેશી માપ): 
         (CRITICAL: IF it is a 'Farm Crop', you MUST strictly state that for "1 Bigha (૧ વીઘા = ૨૪ ગુંઠા) land, 3 pumps of 15-liters are required". Explain safety precautions thoroughly).
         
-        [YT_SEARCH: Keyword1, Keyword2] (Provide 1 or 2 EXACT YouTube search phrases in local language for the organic methods you suggested. Provide ONLY the phrase, comma separated).
+        STRICT YOUTUBE TUTORIAL RULE (MUST FOLLOW AT THE VERY END):
+        For EVERY SINGLE organic/natural remedy you listed in Section 4 (all 3 to 4 remedies), generate ONE exact "how to make" YouTube search query in {target_lang_name} language inside a single tag separated by the pipe symbol `|`.
+        Format example for Gujarati: [YT_SEARCH: જીવામૃત કેવી રીતે બનાવવું | નીમાસ્ત્ર કેવી રીતે બનાવવું | ખાટી છાશ દવા બનાવવાની રીત | દશપર્ણી અર્ક કેવી રીતે બનાવવું]
+        Format example for Hindi: [YT_SEARCH: जीवामृत कैसे बनाएं | नीमास्त्र कैसे बनाएं | खट्टी छाछ की दवा कैसे बनाएं]
+        Format example for English: [YT_SEARCH: How to make Jeevamrut | How to make Neemastra | How to make Dashparni Ark]
+        DO NOT include generic phrases like "organic farming" or crop disease names. ONLY include the exact name of each remedy from Section 4 + how to make it. Put this tag on the very last line ONLY.
         """
 
         contents_parts = [{"type": "text", "text": smart_prompt}]
@@ -297,8 +330,8 @@ if uploaded_files:
         data = {
             "model": "gpt-4o-mini",
             "messages": [{"role": "user", "content": contents_parts}],
-            "max_tokens": 2000,
-            "temperature": 0.4
+            "max_tokens": 2200,
+            "temperature": 0.3
         }
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}
         url = "https://api.openai.com/v1/chat/completions"
@@ -309,11 +342,17 @@ if uploaded_files:
                 text_response = response.json()['choices'][0]['message']['content']
                 scanner_placeholder.empty()
                 
+                # 🎥 દરેક પ્રાકૃતિક ઉપાયના સચોટ YouTube સર્ચ કીવર્ડ અલગ તારવવા
                 yt_keywords = []
-                yt_match = re.search(r'\[YT_SEARCH:\s*(.*?)\]', text_response)
+                yt_match = re.search(r'\[YT_SEARCH:\s*(.*?)\]', text_response, re.DOTALL)
                 if yt_match:
-                    yt_keywords = [kw.strip() for kw in yt_match.group(1).split(',') if kw.strip()]
-                    text_response = re.sub(r'\[YT_SEARCH:\s*.*?\]', '', text_response).strip()
+                    raw_yt = yt_match.group(1)
+                    sep = '|' if '|' in raw_yt else ','
+                    for kw in raw_yt.split(sep):
+                        clean_kw = kw.strip().strip('"\'*•- ')
+                        if clean_kw:
+                            yt_keywords.append(clean_kw)
+                    text_response = re.sub(r'\[YT_SEARCH:\s*.*?\]', '', text_response, flags=re.DOTALL).strip()
                 
                 clean_text_for_sharing = re.sub(r'<[^>]+>', '', text_response).strip()
                 whatsapp_msg = f"🛡️ AI કૃષિ કવચ - સ્માર્ટ રિપોર્ટ ({st.session_state.live_location}) 🛡️\n\n{clean_text_for_sharing}\n\nસૌજન્ય: ચિત્રાસર પ્રાથમિક શાળા પ્રોજેક્ટ"
@@ -337,17 +376,36 @@ if uploaded_files:
                 
                 st.markdown(text_response)
                 
+                # 🎥 પ્રાકૃતિક દવા બનાવવાના સીધા અને સચોટ YouTube વિડિયો બટનો
+                yt_context_map = {
+                    "gu": "પ્રાકૃતિક ખેતી",
+                    "hi": "प्राकृतिक खेती",
+                    "mr": "नैसर्गिक शेती",
+                    "en": "natural farming"
+                }
+                yt_context = yt_context_map.get(target_lang_code, "natural farming")
+
+                if yt_keywords:
+                    st.markdown("---")
+                    st.markdown(f"<h4 style='text-align: center; color: #b71c1c;'>{ui['yt_title']}</h4>", unsafe_allow_html=True)
+                    yt_buttons_html = '<div class="action-container">'
+                    for kw in yt_keywords:
+                        # YouTube માં માત્ર પ્રાકૃતિક ખેતીના જ બનાવવાની રીતના વિડિયો આવે તે માટેનું ફિલ્ટર
+                        full_search_term = kw if yt_context.lower() in kw.lower() else f"{kw} {yt_context}"
+                        yt_query = urllib.parse.quote(full_search_term)
+                        yt_url = f"https://www.youtube.com/results?search_query={yt_query}&sp=EgIQAQ%3D%3D"
+                        yt_buttons_html += f'<a href="{yt_url}" target="_blank" class="action-btn btn-yt">▶️ {kw}</a>'
+                    yt_buttons_html += '</div>'
+                    st.markdown(yt_buttons_html, unsafe_allow_html=True)
+                
+                # 🛠️ ખેડૂત હેલ્પલાઇન ડેશબોર્ડ
                 st.markdown("---")
                 st.markdown(f"<h4 style='text-align: center; color: #1b5e20;'>{ui['dash']}</h4>", unsafe_allow_html=True)
                 
                 html_buttons = '<div class="action-container">'
                 encoded_msg = urllib.parse.quote(whatsapp_msg)
                 
-                html_buttons += f'<div><a href="https://api.whatsapp.com/send?text={encoded_msg}" target="_blank" class="action-btn btn-wa" style="display:block; width:100%;">{ui["wa"]}</a><div class="wa-note">{ui["wa_note"]}</div></div>'
-                
-                for kw in yt_keywords:
-                    yt_query = urllib.parse.quote(kw)
-                    html_buttons += f'<a href="https://www.youtube.com/results?search_query={yt_query}" target="_blank" class="action-btn btn-yt">📺 {kw} (YouTube)</a>'
+                html_buttons += f'<div style="flex: 1 1 200px;"><a href="https://api.whatsapp.com/send?text={encoded_msg}" target="_blank" class="action-btn btn-wa" style="display:block; width:100%;">{ui["wa"]}</a><div class="wa-note">{ui["wa_note"]}</div></div>'
                 
                 maps_url = "https://www.google.com/maps/search/Agro+center+near+me"
                 html_buttons += f'<a href="{maps_url}" target="_blank" class="action-btn btn-map">{ui["agro"]}</a>'
