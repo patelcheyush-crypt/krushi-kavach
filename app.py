@@ -409,3 +409,35 @@ if uploaded_files:
                 # 🛠️ ખેડૂત હેલ્પલાઇન ડેશબોર્ડ
                 st.markdown("---")
                 st.markdown(f"<h4 style='text-align: center; color: #1b5e20;'>{ui['dash']}</h4>", unsafe_allow_html=True)
+                
+                html_buttons = '<div class="action-container">'
+                encoded_msg = urllib.parse.quote(whatsapp_msg)
+                
+                html_buttons += f'<div style="flex: 1 1 200px;"><a href="https://api.whatsapp.com/send?text={encoded_msg}" target="_blank" class="action-btn btn-wa" style="display:block; width:100%;">{ui["wa"]}</a><div class="wa-note">{ui["wa_note"]}</div></div>'
+                
+                maps_url = "https://www.google.com/maps/search/Agro+center+near+me"
+                html_buttons += f'<a href="{maps_url}" target="_blank" class="action-btn btn-map">{ui["agro"]}</a>'
+                html_buttons += f'<a href="tel:1551" class="action-btn btn-call">{ui["call"]}</a>'
+                html_buttons += f'<a href="https://pmfby.gov.in/" target="_blank" class="action-btn btn-pm">{ui["pm"]}</a>'
+                html_buttons += '</div>'
+                
+                st.markdown(html_buttons, unsafe_allow_html=True)
+                
+                st.write("") 
+                st.download_button(
+                    label=ui["dl"],
+                    data=whatsapp_msg,
+                    file_name="Crop_Shield_Report.txt",
+                    mime="text/plain",
+                    use_container_width=True
+                )
+                
+                st.markdown("</div>", unsafe_allow_html=True)
+                st.balloons()
+            else:
+                scanner_placeholder.empty()
+                error_msg = response.json().get('error', {}).get('message', 'Unknown Error')
+                st.error(f"⚠️ OpenAI Server Error: {error_msg}")
+        except Exception as e:
+            scanner_placeholder.empty()
+            st.error(f"⚠️ Internet Connection Error: {e}")
