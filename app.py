@@ -56,8 +56,8 @@ st.markdown("""
 <div class="info-card">
     <div class="info-title">શ્રી ચિત્રાસર પ્રાથમિક શાળા</div>
     <div class="info-text">મુ. ચિત્રાસર, તા. ખેડા, જી. ખેડા</div>
-    <div class="info-highlight">નવાગામ ક્લસ્ટર કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭</div>
-    <div class="info-date-venue">📍 સ્થળ: ચલીન્દ્રા પ્રાથમિક શાળા &nbsp;|&nbsp; 📅 તારીખ: ૦૯/૧૦/૨૦૨૬</div>
+    <div class="info-highlight">તાલુકા કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭</div>
+    <div class="info-date-venue">📍 સ્થળ: ખેડા કેમ્પ &nbsp;|&nbsp; 📅 તારીખ: ૦૯/૧૦/૨૦૨૬</div>
     <hr style='border: 1px dashed #e0e0e0; margin: 15px 0;'>
     <div class="info-text"><b>મુખ્ય વિષય:</b> ટકાઉ અને વિકસિત ભારત માટે વિજ્ઞાન, ટેકનોલોજી અને ઈનોવેશન</div>
     <div style="display: flex; justify-content: space-around; flex-wrap: wrap; text-align: left; background: #f9fbe7; padding: 15px; border-radius: 10px; margin-top:15px;">
