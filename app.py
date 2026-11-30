@@ -280,7 +280,7 @@ if uploaded_files:
         except:
             pass
 
-        # 🌟 માસ્ટર પ્રોમ્પ્ટ (દરેક પ્રાકૃતિક ઉપાય માટે સચોટ YouTube ટ્યુટોરીયલ ટેગ સાથે) 🌟
+        # 🌟 માસ્ટર પ્રોમ્પ્ટ: રોગ મુજબ સચોટ પ્રાકૃતિક ઉપાય + દરેક ઉપાય નીચે છંટકાવ અને વીઘાની પૂરી વિગત 🌟
         smart_prompt = f"""
         CRITICAL INSTRUCTION: You are an Expert Agriculture Scientist participating in a School Science Fair Demonstration. 
         IMPORTANT: The user might upload images of PRINTED PHOTOS ON PAPER, drawings, or pictures on a computer/mobile screen to demonstrate plant diseases. YOU MUST NOT REFUSE TO ANSWER. DO NOT say "I cannot assist with that". Treat any image of a plant/leaf as a REAL plant and analyze it completely.
@@ -288,34 +288,43 @@ if uploaded_files:
         Analyze ALL provided images together. Determine if it is a 'Farm Crop' or 'Home/Garden Plant'.
         Provide response STRICTLY and HIGHLY DETAILED in {target_lang_name} language. 
         
-        FORMATTING: Use proper Markdown Headings (###).
+        FORMATTING: Use proper Markdown Headings (###) and clean bullet points.
         
         ### ૧. પાક/છોડ અને રોગની સંપૂર્ણ ઓળખ: 
-        (Provide accurate name. Detail the exact symptoms you see. Predict if it is an early stage).
+        (Provide accurate name of the crop/plant and exact disease/pest/deficiency. Classify clearly whether it is: Fungal / Bacterial / Viral / Sucking Pest / Chewing Pest / Nutrient Deficiency. Detail the exact symptoms visible on the leaf.)
         
         ### ૨. રોગની અસર, તબક્કો (Stage) અને ચેતવણી (Severity %): 
-        (Provide exact percentage of damage. IF initial stage, give STRICT WARNING to spray immediately. If Farm Crop damage >= 80%, advise PMFBY).
+        (Provide exact percentage of damage. IF initial stage, give STRICT WARNING to treat immediately. If Farm Crop damage >= 80%, advise PMFBY).
         
         ### ૩. હવામાન અને છંટકાવની સલાહ ({st.session_state.live_location}):
         ({weather_details}. Based on this, explain clearly when is the exact best time to spray).
         
-        ### ૪. પ્રાકૃતિક/ઓર્ગેનિક ખેતી ઉપાય (ફરજિયાત ૩ થી ૪ ઉપાયો - ૧૫ લિટર પંપના માપ સાથે):
-        (GIVE HIGHEST PRIORITY to Organic/Natural farming. You MUST provide AT LEAST 3 to 4 DIFFERENT natural/organic remedies like જીવામૃત, નીમાસ્ત્ર, બ્રહ્માસ્ત્ર, અગ્નિઅસ્ત્ર, દશપર્ણી અર્ક, ખાટી છાશ, લીમડાનું તેલ, etc. suitable for this specific disease so the farmer has multiple options.
-        CRITICAL: For ALL organic remedies, you MUST provide the exact mixing ratio for a standard 15-LITER SPRAY PUMP. Do not give 1-liter measurements unless it is an indoor home plant. Explain EXACTLY how to make and mix each one.)
+        ### ૪. રોગ મુજબ સચોટ પ્રાકૃતિક/ઓર્ગેનિક ખેતી ઉપાય (છંટકાવની રીત અને ૧ વીઘાના માપ સાથે):
+        STRICT SCIENTIFIC MATCHING RULE (DO NOT REPEAT GENERIC REMEDIES FOR EVERY DISEASE):
+        Select ONLY 2 to 3 organic remedies that are SCIENTIFICALLY EFFECTIVE specifically for the exact problem identified in Section 1. DO NOT suggest irrelevant remedies just to fill space:
+        - If FUNGAL disease (blight, leaf spot, powdery mildew, rust, rot): Choose from ખાટી છાશ (તાંબાના વાસણમાં રાખેલી), સુંઠાસ્ત્ર, ટ્રાઇકોડર્મા વિરિડી (Trichoderma viride), ગૌમૂત્ર + ખાટી છાશ, હિંગ-હળદર-છાશનું દ્રાવણ. (Do NOT recommend Brahmastra/Agniastra for fungus).
+        - If SUCKING PESTS (aphids/મોલોમશી, thrips/થ્રિપ્સ, whitefly/સફેદ માખી, jassids/તડતડિયા, mites/પાનકથીરી): Choose from નીમાસ્ત્ર, લીમડાનું તેલ (Neem Oil 1500 ppm), દશપર્ણી અર્ક, ગૌમૂત્ર + છાશ + તમાકુ/મરચાનું દ્રાવણ, પીળા/ભૂરા ચીકણા પિંજરા (Sticky Traps).
+        - If CHEWING PESTS / CATERPILLARS / BORERS (ઈયળ, પાંદડા કાપતી જીવાત): Choose from બ્રહ્માસ્ત્ર, અગ્નિઅસ્ત્ર, દશપર્ણી અર્ક, લીંબોળીનો અર્ક (NSKE 5%), બ્યુવેરિયા બાસિયાના (Beauveria bassiana) / Bt પાવડર.
+        - If NUTRIENT DEFICIENCY / YELLOWING / WEAK GROWTH (પોષક તત્વોની ઊણપ, પીળાશ, નબળી વૃદ્ધિ): Choose from જીવામૃત (ONLY recommend Jeevamrut when growth/nutrition/immunity/soil health is actually needed!), પંચગવ્ય, ઘનજીવામૃત, ખાટી છાશ + ગોળનું ટોનિક.
+        - If VIRAL / BACTERIAL disease (કોકડવા/Leaf Curl, Mosaic, Bacterial Blight): Advise removing severely infected leaves/plants + controlling vector insects (using નીમાસ્ત્ર / લીમડાનું તેલ) + હળદર-હિંગ-ખાટી છાશ કે સ્યુડોમોનાસ (Pseudomonas fluorescens).
+
+        MANDATORY DETAIL FORMAT UNDER EVERY SINGLE REMEDY LISTED IN SECTION 4:
+        For EACH remedy you recommend, you MUST write these exact bullet points directly underneath its name:
+        - **બનાવવાની રીત અને ૧૫ લિટર પંપનું માપ:** Exact step-by-step preparation and exact quantity to mix in ONE 15-liter spray pump (if it is an indoor/potted home plant, give 1-liter spray bottle measurement instead).
+        - **છંટકાવ કેવી રીતે અને ક્યારે કરવો:** Exact practical spraying method (e.g., filter cleanly with cotton cloth so pump nozzle doesn't clog, spray thoroughly on both upper and lower sides of leaves, spray early morning before 9 AM or evening after 4 PM, and exact gap in days before repeating spray).
+        - **૧ વીઘા (૨૪ ગુંઠા) માટે કુલ જથ્થો અને પંપની ગણતરી:** For Farm Crop, calculate the EXACT total quantity of this remedy and water needed for 1 Bigha based on the rule "1 Bigha = 3 pumps of 15 liters = 45 liters water" (Example: if 1 pump takes 1 liter remedy, clearly write "૧ વીઘા માટે કુલ ૩ પંપ (૪૫ લિટર પાણી) + કુલ ૩ લિટર દવા જોઈશે"). For Home Plant, state how many plants 1 liter spray covers.
         
         ### ૫. રાસાયણિક દવા (વૈકલ્પિક - ૨ થી ૩ વિકલ્પો અને ખર્ચની બચતની સરખામણી):
-        (Provide AT LEAST 2 to 3 DIFFERENT chemical options (brands/molecules) for the same disease. 
-        CRITICAL: Compare their estimated market prices. Explain to the farmer how choosing a generic/cheaper alternative with the SAME technical content can SAVE them money compared to expensive branded medicines. Provide exact dosage per 15-Liters for all options).
+        (Provide 2 to 3 DIFFERENT disease-specific chemical options (molecules/brands) for this exact disease. 
+        CRITICAL: Compare their estimated market prices. Explain how choosing a generic/cheaper alternative with the SAME technical content SAVES money compared to expensive branded medicines. Provide exact dosage per 15-Liters for all options).
         
-        ### ૬. દવાની ગણતરી (ખેડૂતનું દેશી માપ): 
-        (CRITICAL: IF it is a 'Farm Crop', you MUST strictly state that for "1 Bigha (૧ વીઘા = ૨૪ ગુંઠા) land, 3 pumps of 15-liters are required". Explain safety precautions thoroughly).
+        ### ૬. દવાની ગણતરી અને સાવચેતી (ખેડૂતનું દેશી માપ): 
+        (CRITICAL: IF it is a 'Farm Crop', strictly state that for "1 Bigha (૧ વીઘા = ૨૪ ગુંઠા) land, 3 pumps of 15-liters (કુલ ૪૫ લિટર પાણી) are required". Explain essential safety precautions like mask, gloves, spraying in wind direction, and washing hands.)
         
-        STRICT YOUTUBE TUTORIAL RULE (MUST FOLLOW AT THE VERY END):
-        For EVERY SINGLE organic/natural remedy you listed in Section 4 (all 3 to 4 remedies), generate ONE exact "how to make" YouTube search query in {target_lang_name} language inside a single tag separated by the pipe symbol `|`.
-        Format example for Gujarati: [YT_SEARCH: જીવામૃત કેવી રીતે બનાવવું | નીમાસ્ત્ર કેવી રીતે બનાવવું | ખાટી છાશ દવા બનાવવાની રીત | દશપર્ણી અર્ક કેવી રીતે બનાવવું]
-        Format example for Hindi: [YT_SEARCH: जीवामृत कैसे बनाएं | नीमास्त्र कैसे बनाएं | खट्टी छाछ की दवा कैसे बनाएं]
-        Format example for English: [YT_SEARCH: How to make Jeevamrut | How to make Neemastra | How to make Dashparni Ark]
-        DO NOT include generic phrases like "organic farming" or crop disease names. ONLY include the exact name of each remedy from Section 4 + how to make it. Put this tag on the very last line ONLY.
+        STRICT YOUTUBE TUTORIAL RULE (MUST FOLLOW ON THE VERY LAST LINE ONLY):
+        For EVERY SINGLE organic/natural remedy you actually recommended in Section 4 (ONLY those exact 2 to 3 remedies, NOTHING extra), generate ONE exact "how to make" YouTube search query in {target_lang_name} language inside a single tag separated by the pipe symbol `|`.
+        Format: [YT_SEARCH: <Exact Remedy 1 from Section 4> કેવી રીતે બનાવવું | <Exact Remedy 2 from Section 4> કેવી રીતે બનાવવું]
+        CRITICAL: Do NOT copy any default remedy unless you actually wrote it in Section 4. Match Section 4 100%. Use {target_lang_name} phrasing for "how to make". Put this tag on the very last line ONLY.
         """
 
         contents_parts = [{"type": "text", "text": smart_prompt}]
@@ -330,7 +339,7 @@ if uploaded_files:
         data = {
             "model": "gpt-4o-mini",
             "messages": [{"role": "user", "content": contents_parts}],
-            "max_tokens": 2200,
+            "max_tokens": 3000,
             "temperature": 0.3
         }
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}
@@ -349,7 +358,7 @@ if uploaded_files:
                     raw_yt = yt_match.group(1)
                     sep = '|' if '|' in raw_yt else ','
                     for kw in raw_yt.split(sep):
-                        clean_kw = kw.strip().strip('"\'*•- ')
+                        clean_kw = kw.strip().strip('"\'*•- <>')
                         if clean_kw:
                             yt_keywords.append(clean_kw)
                     text_response = re.sub(r'\[YT_SEARCH:\s*.*?\]', '', text_response, flags=re.DOTALL).strip()
@@ -361,7 +370,7 @@ if uploaded_files:
                 
                 if voice_enabled:
                     audio_clean_text = clean_text_for_sharing
-                    for char in ['*', '#', '_', '-', '🚨', '💡', '🌿', '🧪', '🌾', '📊', '🌦️', '🧮', '📞', '📍', '💬', '📺', '[', ']']:
+                    for char in ['*', '#', '_', '-', '🚨', '💡', '🌿', '🧪', '🌾', '📊', '🌦️', '🧮', '📞', '📍', '💬', '📺', '💦', '▶️', '[', ']']:
                         audio_clean_text = audio_clean_text.replace(char, '')
                     
                     try:
@@ -390,7 +399,6 @@ if uploaded_files:
                     st.markdown(f"<h4 style='text-align: center; color: #b71c1c;'>{ui['yt_title']}</h4>", unsafe_allow_html=True)
                     yt_buttons_html = '<div class="action-container">'
                     for kw in yt_keywords:
-                        # YouTube માં માત્ર પ્રાકૃતિક ખેતીના જ બનાવવાની રીતના વિડિયો આવે તે માટેનું ફિલ્ટર
                         full_search_term = kw if yt_context.lower() in kw.lower() else f"{kw} {yt_context}"
                         yt_query = urllib.parse.quote(full_search_term)
                         yt_url = f"https://www.youtube.com/results?search_query={yt_query}&sp=EgIQAQ%3D%3D"
@@ -401,35 +409,3 @@ if uploaded_files:
                 # 🛠️ ખેડૂત હેલ્પલાઇન ડેશબોર્ડ
                 st.markdown("---")
                 st.markdown(f"<h4 style='text-align: center; color: #1b5e20;'>{ui['dash']}</h4>", unsafe_allow_html=True)
-                
-                html_buttons = '<div class="action-container">'
-                encoded_msg = urllib.parse.quote(whatsapp_msg)
-                
-                html_buttons += f'<div style="flex: 1 1 200px;"><a href="https://api.whatsapp.com/send?text={encoded_msg}" target="_blank" class="action-btn btn-wa" style="display:block; width:100%;">{ui["wa"]}</a><div class="wa-note">{ui["wa_note"]}</div></div>'
-                
-                maps_url = "https://www.google.com/maps/search/Agro+center+near+me"
-                html_buttons += f'<a href="{maps_url}" target="_blank" class="action-btn btn-map">{ui["agro"]}</a>'
-                html_buttons += f'<a href="tel:1551" class="action-btn btn-call">{ui["call"]}</a>'
-                html_buttons += f'<a href="https://pmfby.gov.in/" target="_blank" class="action-btn btn-pm">{ui["pm"]}</a>'
-                html_buttons += '</div>'
-                
-                st.markdown(html_buttons, unsafe_allow_html=True)
-                
-                st.write("") 
-                st.download_button(
-                    label=ui["dl"],
-                    data=whatsapp_msg,
-                    file_name="Crop_Shield_Report.txt",
-                    mime="text/plain",
-                    use_container_width=True
-                )
-                
-                st.markdown("</div>", unsafe_allow_html=True)
-                st.balloons()
-            else:
-                scanner_placeholder.empty()
-                error_msg = response.json().get('error', {}).get('message', 'Unknown Error')
-                st.error(f"⚠️ OpenAI Server Error: {error_msg}")
-        except Exception as e:
-            scanner_placeholder.empty()
-            st.error(f"⚠️ Internet Connection Error: {e}")
