@@ -53,6 +53,7 @@ div.stButton > button:first-child:hover { transform: scale(1.02); }
 @keyframes scan { 0% { top: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 .wa-note { text-align: center; font-size: 12px; color: #d32f2f; margin-top: 5px; font-weight: bold; }
 .soil-prompt-box { background: #f1f8e9; border-left: 5px solid #2e7d32; padding: 15px; border-radius: 12px; margin-top: 18px; }
+.npk-box { background: #e0f2f1; border-left: 5px solid #00695c; padding: 15px; border-radius: 12px; margin-top: 12px; line-height: 1.6; color: #1b262c; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -214,6 +215,67 @@ def resolve_coords_and_weather(location_text, lat=None, lon=None):
     st.session_state["weather_cache_key"] = cache_key
     st.session_state["weather_cache_data"] = result_data
     return result_data
+
+# 🧪 પાક મુજબ NPK માંથી કયું તત્વ વધુ જરૂરી રહે છે તેની પ્રાથમિક માર્ગદર્શિકા (કોઈ API કોલ વગર)
+CROP_NPK_PRIORITY = {
+    "મગફળી (Groundnut)": ("ફોસ્ફરસ (P) અને કેલ્શિયમ/પોટાશ (K)", "મૂળ, ફૂલ-ખંખર અને ડોડવા/શિંગના વિકાસ માટે ફોસ્ફરસ (P) અને પોટાશ (K) ની ભૂમિકા વધુ મહત્વની રહે છે; શરૂઆતની વૃદ્ધિ માટે હળવો નાઈટ્રોજન (N) પૂરતો રહે છે."),
+    "કઠોળ — તુવેર / મગ / અડદ / ચણા (Pulses)": ("ફોસ્ફરસ (P) અને પોટાશ (K)", "કઠોળ પાકમાં મૂળની ગાંઠો (Rhizobium) વાતાવરણનો નાઈટ્રોજન સ્થિર કરવામાં મદદ કરે છે; તેથી ફૂલ-શિંગ બનવા અને દાણા ભરાવા માટે ફોસ્ફરસ (P) અને પોટાશ (K) પર વધુ ધ્યાન રાખવું યોગ્ય રહે છે."),
+    "ઘઉં (Wheat)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "લીલાશ, ફૂટ/વૃદ્ધિ માટે નાઈટ્રોજન (N) અને દાણા ભરાવા/દાંડીની મજબૂતી માટે પોટાશ (K) તથા મૂળ માટે ફોસ્ફરસ (P) જરૂરી રહે છે."),
+    "કપાસ (Cotton)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "શાખા/વૃદ્ધિ માટે નાઈટ્રોજન (N) અને જીંડવા/ફૂલ ખરતું અટકાવવા તથા ગુણવત્તા માટે પોટાશ (K) ખૂબ મહત્વનો રહે છે."),
+    "ડાંગર (Paddy)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "કંટી/ફૂટ અને લીલાશ માટે નાઈટ્રોજન (N) તથા દાણાના ભરાવા અને રોગ-પ્રતિકાર માટે પોટાશ (K) વધુ અગત્યના રહે છે."),
+    "મકાઈ (Maize)": ("નાઈટ્રોજન (N) અને ફોસ્ફરસ (P)", "ઝડપી વૃદ્ધિ અને કંટીના વિકાસ માટે નાઈટ્રોજન (N) અને ફોસ્ફરસ (P) ની જરૂરિયાત વધુ રહે છે."),
+    "બાજરી (Millet)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "વૃદ્ધિ અને ડુંડા/દાણા ભરાવા માટે નાઈટ્રોજન (N) તથા ભેજ/તણાવ સામે ટકી રહેવા પોટાશ (K) ઉપયોગી રહે છે."),
+    "સોયાબીન (Soybean)": ("ફોસ્ફરસ (P) અને પોટાશ (K)", "શિંગ બનવા અને દાણા ભરાવા માટે ફોસ્ફરસ (P) અને પોટાશ (K) મહત્વના રહે છે."),
+    "એરંડા (Castor)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "માળ/શાખા વિકાસ અને બીજના તેલ/ભરાવા માટે નાઈટ્રોજન (N) અને પોટાશ (K) પર ધ્યાન આપવું યોગ્ય રહે છે."),
+    "શાકભાજી — ટામેટા / મરચાં / રીંગણ / ભીંડા / દૂધી-કારેલા": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "સતત ફૂલ-ફળ બેસવા અને ગુણવત્તા માટે નાઈટ્રોજન (N) અને પોટાશ (K) તથા મૂળ માટે ફોસ્ફરસ (P) સંતુલિત રીતે જરૂરી રહે છે."),
+    "અન્ય પાક / બાગાયત": ("નાઈટ્રોજન (N), ફોસ્ફરસ (P) અને પોટાશ (K)", "પાકના તબક્કા મુજબ વૃદ્ધિ માટે N, મૂળ/ફૂલ માટે P અને ફળ/દાણા/મજબૂતી માટે K જરૂરી રહે છે.")
+}
+
+def build_symptom_npk_advice(crop_name, symptom_choice):
+    """લક્ષણો અને પસંદ કરેલા પાક પરથી NPK ઊણપનો ખ્યાલ અને પ્રાકૃતિક ઉપાયો આપે છે (Zero API Cost)."""
+    top_elem, crop_note = CROP_NPK_PRIORITY.get(
+        crop_name,
+        ("નાઈટ્રોજન (N), ફોસ્ફરસ (P) અને પોટાશ (K)", "પાકના તબક્કા મુજબ સંતુલિત પોષણ જરૂરી રહે છે.")
+    )
+
+    if "નાઈટ્રોજન" in symptom_choice or "પીળાશ" in symptom_choice or "ધીમી" in symptom_choice:
+        def_title = "નાઈટ્રોજન (N) ની સંભવિત ઊણપનો ખ્યાલ"
+        def_reason = "જૂના પાંદડામાં પીળાશ, છોડની વૃદ્ધિ ધીમી પડવી કે ઝાંખી લીલાશ એ સામાન્ય રીતે **નાઈટ્રોજન (N)** ની ઘટનો સંકેત હોઈ શકે છે."
+        remedies = (
+            "1. **જીવામૃત (દ્રાવણ / પિયત અથવા છંટકાવ):** ૧૫ લિટર પંપમાં ૧ થી ૧.૫ લિટર ગાળેલું જીવામૃત (૧ વીઘા = ૨૪ ગુંઠા માટે ૩ પંપ = ૪૫ લિટર પાણીમાં કુલ ૩ થી ૪.૫ લિટર જીવામૃત).\n"
+            "2. **પંચગવ્ય / ગૌમૂત્ર આધારિત ટોનિક:** ૧૫ લિટર પંપમાં ૨૫૦–૩૦૦ મિલી પંચગવ્ય અથવા ૫૦૦ મિલી ગાળેલું ગૌમૂત્ર (૧ વીઘા માટે ૩ પંપ મુજબ કુલ માપ).\n"
+            "3. **કઠોળ આંતરપાક / સેન્દ્રિય ખાતર:** જમીનમાં સેન્દ્રિય તત્વ વધારવા સારું કોહવાયેલું છાણિયું ખાતર કે લીલો પડવાશ અપનાવો."
+        )
+    elif "ફોસ્ફરસ" in symptom_choice or "મૂળ" in symptom_choice or "ફૂલ" in symptom_choice or "શિંગ" in symptom_choice:
+        def_title = "ફોસ્ફરસ (P) ની સંભવિત ઊણપનો ખ્યાલ"
+        def_reason = "નબળો મૂળ વિકાસ, ઠીંગણો છોડ, જાંબલી/ઘેરી ઝાંય કે ફૂલ/શિંગ/ખંખર બનવામાં વિલંબ એ **ફોસ્ફરસ (P)** ની ઘટનો સંકેત હોઈ શકે છે."
+        remedies = (
+            "1. **PSB (સ્ફુરદ્રાવક જીવાણુ) + સારું કમ્પોસ્ટ/ઘનજીવામૃત:** જમીનમાં બંધાયેલા ફોસ્ફરસને છોડને ઉપલબ્ધ કરાવવા PSB કલ્ચર અને સારી રીતે કોહવાયેલું સેન્દ્રિય ખાતર આપો.\n"
+            "2. **જીવામૃત + છાણિયું ખાતર:** ૧૫ લિટર પંપમાં ૧ લિટર જીવામૃત (૧ વીઘા = ૩ પંપ = ૪૫ લિટર પાણીમાં કુલ ૩ લિટર જીવામૃત) અને મૂળ પાસે ભેજ જાળવો."
+        )
+    elif "પોટાશ" in symptom_choice or "ભરાવો" in symptom_choice or "નબળી દાંડી" in symptom_choice:
+        def_title = "પોટાશ (K) ની સંભવિત ઊણપનો ખ્યાલ"
+        def_reason = "દાણા/કંટી/ડોડવા/શિંગ/ફળના ભરાવામાં ઘટાડો, દાંડી નબળી પડવી કે રોગ સામે પ્રતિકાર ઘટવો એ **પોટાશ (K)** ની ઘટનો સંકેત હોઈ શકે છે."
+        remedies = (
+            "1. **શુદ્ધ લાકડાની / વનસ્પતિની રાખ (Wood/Plant Ash — યોગ્ય માપમાં):** પોટાશના પ્રાકૃતિક સ્ત્રોત તરીકે નિયંત્રિત માત્રામાં વાપરો (ક્ષારીય/ભારે જમીનમાં વધુ પડતી રાખ ટાળવી).\n"
+            "2. **પ્રાકૃતિક બાયો-પોટાશ ટોનિક / પંચગવ્ય:** ૧૫ લિટર પંપમાં ૨૫૦–૩૦૦ મિલી પંચગવ્ય અથવા વનસ્પતિ આધારિત ફર્મેન્ટેડ ટોનિક (૧ વીઘા = ૩ પંપ = ૪૫ લિટર પાણી મુજબ)."
+        )
+    else:
+        def_title = "N, P, K સંતુલન અને પ્રાથમિક લક્ષણ ખ્યાલ"
+        def_reason = "પસંદ કરેલા લક્ષણો મુજબ શરૂઆતમાં **N (વૃદ્ધિ), P (મૂળ/ફૂલ) અને K (ભરાવો/મજબૂતી)** ત્રણેયનો લક્ષણ-આધારિત તાળમેળ તપાસવો યોગ્ય રહે છે."
+        remedies = (
+            "1. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર જીવામૃત (૧ વીઘા = ૩ પંપ = ૪૫ લિટર પાણીમાં કુલ ૩ લિટર).\n"
+            "2. **પંચગવ્ય:** ૧૫ લિટર પંપમાં ૨૫૦ મિલી પંચગવ્ય (૧ વીઘા = ૩ પંપ મુજબ કુલ ૭૫૦ મિલી).\n"
+            "3. **PSB / સેન્દ્રિય ખાતર:** મૂળ અને ભરાવાના તબક્કા માટે સેન્દ્રિય ખાતર અને PSB નો ઉપયોગ કરો."
+        )
+
+    return (
+        f"**પાક:** {crop_name}\n\n"
+        f"**આ પાકમાં સામાન્ય રીતે કયું તત્વ વધુ જરૂરી રહે છે?** **{top_elem}** — {crop_note}\n\n"
+        f"**{def_title}:** {def_reason}\n\n"
+        f"**પ્રાકૃતિક ઉપાયો (૧૫ લિટર પંપ અને ૧ વીઘા = ૨૪ ગુંઠા મુજબ):**\n{remedies}\n\n"
+        f"*નોંધ: આ લક્ષણો પરથી ઝડપી પ્રાથમિક ખ્યાલ છે; ચોક્કસ માટી પરીક્ષણ માટે નજીકના કૃષિ કેન્દ્ર/લેબનો સંપર્ક કરવો.*"
+    )
 
 if 'live_location' not in st.session_state:
     st.session_state.live_location = get_auto_location()
@@ -420,11 +482,14 @@ if uploaded_files:
         - **છંટકાવ કેવી રીતે અને ક્યારે કરવો:** Exact practical spraying method (e.g., filter cleanly with cotton cloth so pump nozzle doesn't clog, spray thoroughly on both upper and lower sides of leaves, spray early morning before 9 AM or evening after 4 PM, and exact gap in days before repeating spray).
         - **૧ વીઘા (૨૪ ગુંઠા) માટે કુલ જથ્થો અને પંપની ગણતરી:** For Farm Crop, calculate the EXACT total quantity of this remedy and water needed for 1 Bigha based on the rule "1 Bigha = 3 pumps of 15 liters = 45 liters water" (Example: if 1 pump takes 1 liter remedy, clearly write "૧ વીઘા માટે કુલ ૩ પંપ (૪૫ લિટર પાણી) + કુલ ૩ લિટર દવા જોઈશે"). For Home Plant, state how many plants 1 liter spray covers.
         
-        ### ૫. રાસાયણિક દવા (વૈકલ્પિક - ૨ થી ૩ વિકલ્પો અને ખર્ચની બચતની સરખામણી):
+        ### ૫. પાન અને છોડની સ્થિતિ પરથી NPK (નાઈટ્રોજન, ફોસ્ફરસ, પોટાશ) ઊણપ ખ્યાલ અને પ્રાકૃતિક ઉપાય:
+        (From the visible leaf color/greenness/yellowing/spots/margins and plant vigor in the uploaded photo, estimate any likely deficiency among Nitrogen [N], Phosphorus [P], and Potash [K]. State clearly that visual leaf/plant estimation is a preliminary indicator rather than a lab soil test, and give ONLY 100% NATURAL / ORGANIC options for any suspected N, P, or K deficiency with 15-liter pump and 1 Bigha = 3 pumps = 45 liters water measurements).
+
+        ### ૬. રાસાયણિક દવા (વૈકલ્પિક - ૨ થી ૩ વિકલ્પો અને ખર્ચની બચતની સરખામણી):
         (Provide 2 to 3 DIFFERENT disease-specific chemical options (molecules/brands) for this exact disease. 
         CRITICAL: Compare their estimated market prices. Explain how choosing a generic/cheaper alternative with the SAME technical content SAVES money compared to expensive branded medicines. Provide exact dosage per 15-Liters for all options).
         
-        ### ૬. દવાની ગણતરી અને સાવચેતી (ખેડૂતનું દેશી માપ): 
+        ### ૭. દવાની ગણતરી અને સાવચેતી (ખેડૂતનું દેશી માપ): 
         (CRITICAL: IF it is a 'Farm Crop', strictly state that for "1 Bigha (૧ વીઘા = ૨૪ ગુંઠા) land, 3 pumps of 15-liters (કુલ ૪૫ લિટર પાણી) are required". Explain essential safety precautions like mask, gloves, spraying in wind direction, and washing hands.)
         
         STRICT YOUTUBE TUTORIAL RULE (MUST FOLLOW ON THE VERY LAST LINE ONLY WHEN NOT BLOCKED):
@@ -445,7 +510,7 @@ if uploaded_files:
         data = {
             "model": "gpt-4o-mini",
             "messages": [{"role": "user", "content": contents_parts}],
-            "max_tokens": 3000,
+            "max_tokens": 3300,
             "temperature": 0.2
         }
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}
@@ -622,83 +687,35 @@ if st.session_state.last_analysis_report:
         st.markdown("</div>", unsafe_allow_html=True)
         st.balloons()
 
-# --- 🧪 જમીન/ફોટા પરથી NPK (નાઈટ્રોજન, ફોસ્ફરસ, પોટાશ) ઊણપ અને પ્રાકૃતિક ઉપાય ---
+# --- 🧪 લક્ષણો અને પાક મુજબ NPK (નાઈટ્રોજન, ફોસ્ફરસ, પોટાશ) ખ્યાલ — ZERO Paid API Cost ---
 st.markdown("<div class='npk-card'>", unsafe_allow_html=True)
-st.markdown("<div class='npk-title'>🧪 જમીન/ફોટા પરથી NPK ઊણપ અને પ્રાકૃતિક ઉપાય</div>", unsafe_allow_html=True)
-st.caption("જમીનના ફોટા (અથવા રંગ/સ્થિતિ) પરથી નાઈટ્રોજન (N), ફોસ્ફરસ (P) અને પોટાશ (K) ની સંભવિત ઘટનો અંદાજ અને માત્ર પ્રાકૃતિક ખેતીના ઉપાયો.")
+st.markdown("<div class='npk-title'>🧪 લક્ષણો અને પાક મુજબ NPK ખ્યાલ અને પ્રાકૃતિક ઉપાય</div>", unsafe_allow_html=True)
+st.caption("ફોટો અને API ખર્ચ વગર: પાક અને દેખાતા લક્ષણો પસંદ કરો — કયું તત્વ (N, P કે K) વધુ જરૂરી રહે છે અને કયા પ્રાકૃતિક ઉપાયો યોગ્ય છે તે તરત જાણો.")
 
 npk_col1, npk_col2 = st.columns(2)
 with npk_col1:
-    npk_soil_type = st.selectbox(
-        "જમીનનો પ્રકાર / દેખાવ:",
-        [
-            "ફોટા પરથી આપમેળે અંદાજ લો",
-            "હળવી / આછા રંગની / રેતાળ જમીન",
-            "કાળી / ભારે / મધ્યમ જમીન",
-            "ગોરાડુ / મિશ્ર જમીન"
-        ],
-        key="npk_soil_type"
+    npk_crop = st.selectbox(
+        "પાક પસંદ કરો:",
+        list(CROP_NPK_PRIORITY.keys()),
+        key="npk_crop_select"
     )
 with npk_col2:
-    npk_focus = st.selectbox(
-        "કઈ ઊણપ પર ખાસ ધ્યાન આપવું છે?",
+    npk_symptom = st.selectbox(
+        "પાક/છોડમાં દેખાતા મુખ્ય લક્ષણો:",
         [
-            "બધું તપાસો (નાઈટ્રોજન, ફોસ્ફરસ, પોટાશ)",
-            "નાઈટ્રોજન (N) ઘટ અને પ્રાકૃતિક ઉપાય",
-            "ફોસ્ફરસ (P) ઘટ અને પ્રાકૃતિક ઉપાય",
-            "પોટાશ (K) ઘટ અને પ્રાકૃતિક ઉપાય"
+            "જૂના પાંદડામાં પીળાશ / વૃદ્ધિ ધીમી (નાઈટ્રોજન ઘટ સંકેત)",
+            "મૂળ/વૃદ્ધિ નબળી / ફૂલ-ખંખર-શિંગ બનવામાં વિલંબ (ફોસ્ફરસ ઘટ સંકેત)",
+            "દાંડી નબળી / દાણા-શિંગ-ફળના ભરાવામાં ઘટાડો (પોટાશ ઘટ સંકેત)",
+            "સામાન્ય / મિશ્ર લક્ષણો"
         ],
-        key="npk_focus"
+        key="npk_symptom_select"
     )
 
-npk_photo = st.file_uploader("જમીનનો ફોટો અપલોડ કરો (રંગ અને કણ/સ્થિતિ જોવા માટે)", type=["jpg", "jpeg", "png"], key="npk_soil_photo")
-if npk_photo is not None:
-    st.image(npk_photo, caption="NPK વિશ્લેષણ માટે જમીનનો ફોટો", use_container_width=True)
-
-if st.button("🧪 NPK ઊણપ અને પ્રાકૃતિક ઉપાય જાણો", key="btn_analyze_npk"):
-    with st.spinner("🧪 જમીનના ફોટા અને પોષક તત્વોના પ્રાકૃતિક વિકલ્પોનું વિશ્લેષણ થઈ રહ્યું છે..."):
-        npk_prompt = f"""
-        You are an Expert Soil Health & Natural Farming Scientist presenting at a District-Level Science Fair (Kathlal).
-        STRICT RULE: Recommend ONLY 100% NATURAL / ORGANIC remedies (પ્રાકૃતિક ઉપાયો — NO chemical fertilizers like Urea/DAP/MOP).
-        State clearly that visual/soil-photo NPK estimation is a quick decision-support estimate (not a replacement for lab soil testing).
-
-        Analyze for:
-        - Soil type/appearance selection: {npk_soil_type}
-        - Focus area: {npk_focus}
-        - Location: {st.session_state.live_location}
-        - {"A soil photo is attached; examine its color, moisture/clod appearance, and surface clues carefully." if npk_photo is not None else "No soil photo attached; base guidance on selected soil type and general natural soil health principles."}
-
-        Provide a clear, structured response in {target_lang_name} covering:
-        1. **નાઈટ્રોજન (N), ફોસ્ફરસ (P) અને પોટાશ (K) ની સંભવિત ઊણપનો અંદાજ:** Explain likely deficiency indicators for N, P, and K (highlighting the selected focus) and note that it is a visual/preliminary estimate rather than a lab test.
-        2. **દરેક ઘટ સામે પ્રાકૃતિક ખેતીના ઉપાયો (૧૫ લિટર પંપ અને ૧ વીઘા = ૨૪ ગુંઠાના માપ સાથે):**
-           - **નાઈટ્રોજન (N) માટે પ્રાકૃતિક ઉપાય:** e.g., જીવામૃત, પંચગવ્ય, કઠોળ/લીલો પડવાશ.
-           - **ફોસ્ફરસ (P) માટે પ્રાકૃતિક ઉપાય:** e.g., PSB (સ્ફુરદ્રાવક જીવાણુ) + સારું કમ્પોસ્ટ/ઘનજીવામૃત.
-           - **પોટાશ (K) માટે પ્રાકૃતિક ઉપાય:** e.g., લાકડાની/વનસ્પતિની શુદ્ધ રાખ (યોગ્ય માપમાં), કેળાની છાલ/વનસ્પતિ આધારિત પ્રાકૃતિક બાયો-પોટાશ ટોનિક.
-        3. **સાવચેતી:** Mention practical precautions (such as avoiding excess wood ash on alkaline/saline soil, proper dilution, and spraying at suitable time).
-        """
-        npk_parts = [{"type": "text", "text": npk_prompt}]
-        if npk_photo is not None:
-            n_b64 = base64.b64encode(npk_photo.getvalue()).decode("utf-8")
-            n_mime = "image/jpeg" if npk_photo.name.endswith(("jpg", "jpeg")) else "image/png"
-            npk_parts.append({"type": "image_url", "image_url": {"url": f"data:{n_mime};base64,{n_b64}"}})
-
-        try:
-            n_resp = requests.post(
-                "https://api.openai.com/v1/chat/completions",
-                headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
-                json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": npk_parts}], "max_tokens": 1250, "temperature": 0.3},
-                timeout=25
-            )
-            if n_resp.status_code == 200:
-                st.session_state.npk_result = n_resp.json()["choices"][0]["message"]["content"]
-            else:
-                st.error("⚠️ NPK વિશ્લેષણમાં ભૂલ આવી.")
-        except Exception as e:
-            st.error(f"⚠️ Error: {e}")
+if st.button("🧪 NPK ખ્યાલ અને પ્રાકૃતિક ઉપાય જુઓ", key="btn_analyze_npk"):
+    st.session_state.npk_result = build_symptom_npk_advice(npk_crop, npk_symptom)
 
 if st.session_state.npk_result:
-    st.markdown("---")
-    st.markdown(st.session_state.npk_result)
+    st.markdown(f"<div class='npk-box'>{st.session_state.npk_result.replace(chr(10), '<br>')}</div>", unsafe_allow_html=True)
 
 st.markdown("</div>", unsafe_allow_html=True)
 
