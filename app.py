@@ -33,8 +33,10 @@ header {visibility: hidden;}
 .info-date-venue { color: #d32f2f; font-weight: 900; font-size: clamp(15px, 3vw, 17px); margin-bottom: 10px; background-color: #ffebee; padding: 6px 12px; border-radius: 8px; display: inline-block; }
 .custom-card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); margin-bottom: 25px; border-top: 5px solid #4caf50; }
 .booster-card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); margin-bottom: 25px; border-top: 5px solid #ef6c00; }
+.npk-card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); margin-bottom: 25px; border-top: 5px solid #00897b; }
 .section-title { color: #1b5e20; font-size: clamp(18px, 4vw, 22px); font-weight: bold; margin-bottom: 15px; border-bottom: 2px dashed #c8e6c9; padding-bottom: 10px; }
 .booster-title { color: #e65100; font-size: clamp(18px, 4vw, 22px); font-weight: bold; margin-bottom: 12px; border-bottom: 2px dashed #ffe0b2; padding-bottom: 10px; }
+.npk-title { color: #00695c; font-size: clamp(18px, 4vw, 22px); font-weight: bold; margin-bottom: 12px; border-bottom: 2px dashed #b2dfdb; padding-bottom: 10px; }
 div.stButton > button:first-child { background: linear-gradient(90deg, #43a047, #2e7d32); color: white; border-radius: 50px; font-size: clamp(16px, 4vw, 20px); font-weight: bold; padding: 12px 20px; border: none; box-shadow: 0 6px 15px rgba(46, 125, 50, 0.4); transition: 0.3s; width: 100%; }
 div.stButton > button:first-child:hover { transform: scale(1.02); }
 .action-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 15px; }
@@ -233,6 +235,8 @@ if 'soil_moisture_result' not in st.session_state:
     st.session_state.soil_moisture_result = None
 if 'booster_result' not in st.session_state:
     st.session_state.booster_result = None
+if 'npk_result' not in st.session_state:
+    st.session_state.npk_result = None
 
 # 🌟 ભાષા પસંદગી 🌟
 languages = {
@@ -617,6 +621,86 @@ if st.session_state.last_analysis_report:
 
         st.markdown("</div>", unsafe_allow_html=True)
         st.balloons()
+
+# --- 🧪 જમીન/ફોટા પરથી NPK (નાઈટ્રોજન, ફોસ્ફરસ, પોટાશ) ઊણપ અને પ્રાકૃતિક ઉપાય ---
+st.markdown("<div class='npk-card'>", unsafe_allow_html=True)
+st.markdown("<div class='npk-title'>🧪 જમીન/ફોટા પરથી NPK ઊણપ અને પ્રાકૃતિક ઉપાય</div>", unsafe_allow_html=True)
+st.caption("જમીનના ફોટા (અથવા રંગ/સ્થિતિ) પરથી નાઈટ્રોજન (N), ફોસ્ફરસ (P) અને પોટાશ (K) ની સંભવિત ઘટનો અંદાજ અને માત્ર પ્રાકૃતિક ખેતીના ઉપાયો.")
+
+npk_col1, npk_col2 = st.columns(2)
+with npk_col1:
+    npk_soil_type = st.selectbox(
+        "જમીનનો પ્રકાર / દેખાવ:",
+        [
+            "ફોટા પરથી આપમેળે અંદાજ લો",
+            "હળવી / આછા રંગની / રેતાળ જમીન",
+            "કાળી / ભારે / મધ્યમ જમીન",
+            "ગોરાડુ / મિશ્ર જમીન"
+        ],
+        key="npk_soil_type"
+    )
+with npk_col2:
+    npk_focus = st.selectbox(
+        "કઈ ઊણપ પર ખાસ ધ્યાન આપવું છે?",
+        [
+            "બધું તપાસો (નાઈટ્રોજન, ફોસ્ફરસ, પોટાશ)",
+            "નાઈટ્રોજન (N) ઘટ અને પ્રાકૃતિક ઉપાય",
+            "ફોસ્ફરસ (P) ઘટ અને પ્રાકૃતિક ઉપાય",
+            "પોટાશ (K) ઘટ અને પ્રાકૃતિક ઉપાય"
+        ],
+        key="npk_focus"
+    )
+
+npk_photo = st.file_uploader("જમીનનો ફોટો અપલોડ કરો (રંગ અને કણ/સ્થિતિ જોવા માટે)", type=["jpg", "jpeg", "png"], key="npk_soil_photo")
+if npk_photo is not None:
+    st.image(npk_photo, caption="NPK વિશ્લેષણ માટે જમીનનો ફોટો", use_container_width=True)
+
+if st.button("🧪 NPK ઊણપ અને પ્રાકૃતિક ઉપાય જાણો", key="btn_analyze_npk"):
+    with st.spinner("🧪 જમીનના ફોટા અને પોષક તત્વોના પ્રાકૃતિક વિકલ્પોનું વિશ્લેષણ થઈ રહ્યું છે..."):
+        npk_prompt = f"""
+        You are an Expert Soil Health & Natural Farming Scientist presenting at a District-Level Science Fair (Kathlal).
+        STRICT RULE: Recommend ONLY 100% NATURAL / ORGANIC remedies (પ્રાકૃતિક ઉપાયો — NO chemical fertilizers like Urea/DAP/MOP).
+        State clearly that visual/soil-photo NPK estimation is a quick decision-support estimate (not a replacement for lab soil testing).
+
+        Analyze for:
+        - Soil type/appearance selection: {npk_soil_type}
+        - Focus area: {npk_focus}
+        - Location: {st.session_state.live_location}
+        - {"A soil photo is attached; examine its color, moisture/clod appearance, and surface clues carefully." if npk_photo is not None else "No soil photo attached; base guidance on selected soil type and general natural soil health principles."}
+
+        Provide a clear, structured response in {target_lang_name} covering:
+        1. **નાઈટ્રોજન (N), ફોસ્ફરસ (P) અને પોટાશ (K) ની સંભવિત ઊણપનો અંદાજ:** Explain likely deficiency indicators for N, P, and K (highlighting the selected focus) and note that it is a visual/preliminary estimate rather than a lab test.
+        2. **દરેક ઘટ સામે પ્રાકૃતિક ખેતીના ઉપાયો (૧૫ લિટર પંપ અને ૧ વીઘા = ૨૪ ગુંઠાના માપ સાથે):**
+           - **નાઈટ્રોજન (N) માટે પ્રાકૃતિક ઉપાય:** e.g., જીવામૃત, પંચગવ્ય, કઠોળ/લીલો પડવાશ.
+           - **ફોસ્ફરસ (P) માટે પ્રાકૃતિક ઉપાય:** e.g., PSB (સ્ફુરદ્રાવક જીવાણુ) + સારું કમ્પોસ્ટ/ઘનજીવામૃત.
+           - **પોટાશ (K) માટે પ્રાકૃતિક ઉપાય:** e.g., લાકડાની/વનસ્પતિની શુદ્ધ રાખ (યોગ્ય માપમાં), કેળાની છાલ/વનસ્પતિ આધારિત પ્રાકૃતિક બાયો-પોટાશ ટોનિક.
+        3. **સાવચેતી:** Mention practical precautions (such as avoiding excess wood ash on alkaline/saline soil, proper dilution, and spraying at suitable time).
+        """
+        npk_parts = [{"type": "text", "text": npk_prompt}]
+        if npk_photo is not None:
+            n_b64 = base64.b64encode(npk_photo.getvalue()).decode("utf-8")
+            n_mime = "image/jpeg" if npk_photo.name.endswith(("jpg", "jpeg")) else "image/png"
+            npk_parts.append({"type": "image_url", "image_url": {"url": f"data:{n_mime};base64,{n_b64}"}})
+
+        try:
+            n_resp = requests.post(
+                "https://api.openai.com/v1/chat/completions",
+                headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
+                json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": npk_parts}], "max_tokens": 1250, "temperature": 0.3},
+                timeout=25
+            )
+            if n_resp.status_code == 200:
+                st.session_state.npk_result = n_resp.json()["choices"][0]["message"]["content"]
+            else:
+                st.error("⚠️ NPK વિશ્લેષણમાં ભૂલ આવી.")
+        except Exception as e:
+            st.error(f"⚠️ Error: {e}")
+
+if st.session_state.npk_result:
+    st.markdown("---")
+    st.markdown(st.session_state.npk_result)
+
+st.markdown("</div>", unsafe_allow_html=True)
 
 # --- 🚀 Extra-Ordinary વિકલ્પ: રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર (માત્ર ૨–૩ પ્રાકૃતિક ઉપાયો + પાકની ઉંમર/દિવસો) ---
 st.markdown("<div class='booster-card'>", unsafe_allow_html=True)
