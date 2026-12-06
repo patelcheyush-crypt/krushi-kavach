@@ -23,9 +23,10 @@ st.markdown("""
 footer {visibility: hidden;}
 header {visibility: hidden;}
 .stApp { background-color: #f4f7f6; }
-.app-header { background: linear-gradient(135deg, #1b5e20, #2e7d32); padding: 20px; border-radius: 0 0 25px 25px; text-align: center; color: white; box-shadow: 0 4px 15px rgba(27, 94, 32, 0.4); margin-top: -60px; margin-bottom: 20px; }
+.app-header { background: linear-gradient(135deg, #1b5e20, #2e7d32); padding: 20px; border-radius: 0 0 25px 25px; text-align: center; color: white; box-shadow: 0 4px 15px rgba(27, 94, 32, 0.4); margin-top: -60px; margin-bottom: 15px; }
 .app-header h1 { font-size: clamp(26px, 6vw, 36px); font-weight: 900; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); color: white;}
 .app-header p { font-size: clamp(14px, 3vw, 16px); margin: 5px 0 0 0; opacity: 0.9; }
+.lang-box { background: #ffffff; padding: 14px 18px; border-radius: 15px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); margin-bottom: 20px; border-left: 5px solid #2e7d32; }
 .info-card { background: #ffffff; padding: 20px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); margin-bottom: 25px; border-top: 5px solid #ff9800; text-align: center; }
 .info-title { color: #1b5e20; font-size: clamp(20px, 4vw, 24px); font-weight: 900; margin-bottom: 5px; }
 .info-highlight { color: #e65100; font-size: clamp(15px, 3.5vw, 18px); font-weight: 800; margin: 8px 0; }
@@ -57,16 +58,39 @@ div.stButton > button:first-child:hover { transform: scale(1.02); }
 </style>
 """, unsafe_allow_html=True)
 
-# 🌟 ભાષા પસંદગી 🌟
+# --- App Header ---
+st.markdown("""
+<div class="app-header">
+    <h1>🛡️ AI કૃષિ કવચ</h1>
+    <p>પ્રાકૃતિકની પહેલથી પાક, પ્રકૃતિ અને પૈસાનો રક્ષક</p>
+</div>
+""", unsafe_allow_html=True)
+
+# 🌟 ભાષા પસંદગી (Language Selector — હંમેશા સ્પષ્ટ દેખાય તે રીતે) 🌟
 languages = {
-    "ગુજરાતી (Gujarati)": "gu", "हिंदी (Hindi)": "hi", "English": "en",
-    "मराठी (Marathi)": "mr", "বাংলা (Bengali)": "bn", "తెలుగు (Telugu)": "te",
-    "தமிழ் (Tamil)": "ta", "ಕನ್ನಡ (Kannada)": "kn", "ଓଡ଼ିଆ (Odia)": "or",
-    "മലയാളം (Malayalam)": "ml", "ਪੰਜਾਬੀ (Punjabi)": "pa"
+    "ગુજરાતી (Gujarati)": "gu",
+    "हिंदी (Hindi)": "hi",
+    "English": "en",
+    "मराठी (Marathi)": "mr",
+    "বাংলা (Bengali)": "bn",
+    "తెలుగు (Telugu)": "te",
+    "தமிழ் (Tamil)": "ta",
+    "ಕನ್ನಡ (Kannada)": "kn",
+    "ଓଡ଼ିଆ (Odia)": "or",
+    "മലയാളം (Malayalam)": "ml",
+    "ਪੰਜਾਬੀ (Punjabi)": "pa"
 }
-selected_lang = st.selectbox("Select Language / भाषा चुनें / ભાષા પસંદ કરો:", list(languages.keys()), label_visibility="collapsed")
+
+st.markdown("<div class='lang-box'>", unsafe_allow_html=True)
+selected_lang = st.selectbox(
+    "🌐 ભાષા પસંદ કરો / भाषा चुनें / Select Language:",
+    list(languages.keys()),
+    key="main_language_selector"
+)
+st.markdown("</div>", unsafe_allow_html=True)
+
 target_lang_code = languages[selected_lang]
-target_lang_name = selected_lang.split(' ')[0]
+target_lang_name = selected_lang.split(" ")[0]
 
 how_to_make_phrase_map = {
     "gu": "કેવી રીતે બનાવવું",
@@ -99,8 +123,6 @@ tts_greeting_map = {
 
 ui_dict = {
     "gu": {
-        "app_title": "🛡️ AI કૃષિ કવચ",
-        "app_sub": "પ્રાકૃતિકની પહેલથી પાક, પ્રકૃતિ અને પૈસાનો રક્ષક",
         "school_name": "શ્રી ચિત્રાસર પ્રાથમિક શાળા",
         "school_addr": "મુ. ચિત્રાસર, તા. ખેડા, જી. ખેડા",
         "fair_title": "જિલ્લા કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭",
@@ -149,8 +171,6 @@ ui_dict = {
         "booster_btn": "⚡ પ્રાકૃતિક બૂસ્ટર પ્લાન તૈયાર કરો"
     },
     "hi": {
-        "app_title": "🛡️ AI कृषि कवच",
-        "app_sub": "प्राकृतिक पहल से फसल, प्रकृति और पैसे का रक्षक",
         "school_name": "श्री चित्रासर प्राथमिक शाला",
         "school_addr": "मु. चित्रासर, ता. खेड़ा, जिला खेड़ा",
         "fair_title": "जिला स्तरीय विज्ञान, गणित और पर्यावरण प्रदर्शनी : 2026-27",
@@ -199,8 +219,6 @@ ui_dict = {
         "booster_btn": "⚡ प्राकृतिक बूस्टर योजना तैयार करें"
     },
     "en": {
-        "app_title": "🛡️ AI Krushi Kavach",
-        "app_sub": "Protector of Crop, Nature and Money through Natural Initiative",
         "school_name": "Shri Chitrasar Primary School",
         "school_addr": "Mo. Chitrasar, Tal. Kheda, Dist. Kheda",
         "fair_title": "District-Level Science, Mathematics & Environment Exhibition : 2026-27",
@@ -250,14 +268,6 @@ ui_dict = {
     }
 }
 ui = ui_dict.get(target_lang_code, ui_dict["en"])
-
-# --- App Header ---
-st.markdown(f"""
-<div class="app-header">
-    <h1>{ui['app_title']}</h1>
-    <p>{ui['app_sub']}</p>
-</div>
-""", unsafe_allow_html=True)
 
 # --- વિજ્ઞાન મેળાની વિગતો (જિલ્લા કક્ષા - સ્થળ: કઠલાલ, તારીખ વિના) ---
 st.markdown(f"""
@@ -676,7 +686,7 @@ if uploaded_files:
 
         ONLY IF the image clearly shows a crop/plant WITH leaves:
         Analyze ALL provided images together. Determine if it is a 'Farm Crop' or 'Home/Garden Plant'.
-        Write the ENTIRE response purely in {target_lang_name} language (do not mix Gujarati words when responding in Hindi or English).
+        Write the ENTIRE response purely in {target_lang_name} language.
 
         FORMATTING: Use proper Markdown Headings (###) and clean bullet points.
 
@@ -777,7 +787,7 @@ if st.session_state.last_analysis_report:
         st.markdown("</div>", unsafe_allow_html=True)
     else:
         clean_text_for_sharing = re.sub(r'<[^>]+>', '', text_response).strip()
-        whatsapp_msg = f"🛡️ {ui['app_title']} ({st.session_state.live_location})\n\n{clean_text_for_sharing}\n\n{ui['school_name']} — {ui['venue']}"
+        whatsapp_msg = f"🛡️ {ui['school_name']} ({st.session_state.live_location})\n\n{clean_text_for_sharing}\n\n{ui['venue']}"
 
         if voice_enabled:
             audio_clean_text = re.sub(r'[#*_`~\[\]<>|•▶🛡️📸🌱🧪⚡📍💬📺💦▶️]+', ' ', clean_text_for_sharing)
