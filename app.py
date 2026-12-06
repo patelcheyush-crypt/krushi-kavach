@@ -252,7 +252,7 @@ how_to_make_phrase_map = {
     "te": "ఎలా తయారు చేయాలి",
     "ta": "எப்படி செய்வது",
     "kn": "ಹೇಗೆ ತಯಾರಿಸುವುದು",
-    "or": "କିପରି ପ୍ରସ୍ତୁત କରିବେ",
+    "or": "କିପରି ପ୍ରସ୍ତୁତ କରିବେ",
     "ml": "എങ്ങനെ ഉണ്ടാക്കാം",
     "pa": "ਕਿਵੇਂ ਬਣਾਈਏ",
     "en": "how to make"
@@ -618,55 +618,93 @@ if st.session_state.last_analysis_report:
         st.markdown("</div>", unsafe_allow_html=True)
         st.balloons()
 
-# --- 🚀 Extra-Ordinary વિકલ્પ: રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર ---
+# --- 🚀 Extra-Ordinary વિકલ્પ: રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર (માત્ર ૨–૩ પ્રાકૃતિક ઉપાયો + પાકની ઉંમર/દિવસો) ---
 st.markdown("<div class='booster-card'>", unsafe_allow_html=True)
 st.markdown("<div class='booster-title'>🚀 રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર</div>", unsafe_allow_html=True)
-st.caption("રોગ આવ્યા પછીના ઉપાય ઉપરાંત પાકની કુદરતી પ્રતિકારશક્તિ અને ઉત્પાદન ક્ષમતા વધારવા માટે તબક્કા-વાર પ્રાકૃતિક બૂસ્ટર પ્લાન (હવામાન, ૧૫-લિટર પંપ/૧-વીઘા માપ અને પશુ સુરક્ષા સાથે).")
+st.caption("માત્ર પ્રાકૃતિક ઉપાયો (૨ થી ૩ શ્રેષ્ઠ વિકલ્પો): પાકની ઉંમર (દિવસો) મુજબ રોગ પ્રતિકારક શક્તિ અને ઉત્પાદન બૂસ્ટર પ્લાન — ૧૫-લિટર પંપ/૧-વીઘા માપ, હવામાન અને પશુ સુરક્ષા સાથે.")
 
 col_b1, col_b2 = st.columns(2)
 with col_b1:
     booster_crop = st.selectbox(
         "પાક પસંદ કરો:",
-        ["ઘઉં (Wheat)", "કપાસ (Cotton)", "મકાઈ (Maize)", "બાજરી (Millet)", "સોયાબીન (Soybean)", "અન્ય પાક / બાગાયત"],
+        [
+            "મગફળી (Groundnut)",
+            "કઠોળ — તુવેર / મગ / અડદ / ચણા (Pulses)",
+            "ઘઉં (Wheat)",
+            "કપાસ (Cotton)",
+            "ડાંગર (Paddy)",
+            "મકાઈ (Maize)",
+            "બાજરી (Millet)",
+            "સોયાબીન (Soybean)",
+            "એરંડા (Castor)",
+            "શાકભાજી — ટામેટા / મરચાં / રીંગણ / ભીંડા / દૂધી-કારેલા",
+            "અન્ય પાક / બાગાયત"
+        ],
         key="booster_crop_select"
     )
 with col_b2:
-    booster_stage = st.selectbox(
-        "પાકનો તબક્કો (Growth Stage):",
-        ["શરૂઆત / વૃદ્ધિ અવસ્થા", "ફૂલ / ખંખર / ડોડવા અવસ્થા", "દાણા / કંટી / ફળ ભરાવવાની અવસ્થા"],
-        key="booster_stage_select"
+    crop_age_choice = st.selectbox(
+        "પાકની ઉંમર (દિવસોમાં):",
+        [
+            "૧૫–૨૦ દિવસનો પાક",
+            "૨૫–૩૦ દિવસનો પાક",
+            "૩૫–૪૫ દિવસનો પાક",
+            "૫૦–૬૫+ દિવસનો પાક",
+            "ચોક્કસ દિવસ જાતે લખવા છે"
+        ],
+        key="booster_age_select"
     )
+
+custom_days = ""
+if crop_age_choice == "ચોક્કસ દિવસ જાતે લખવા છે":
+    custom_days_num = st.number_input("પાક કેટલા દિવસનો થયો છે? (દિવસો):", min_value=1, max_value=365, value=25, step=1, key="booster_custom_days")
+    custom_days = f"{custom_days_num} દિવસનો પાક"
+
+effective_crop_age = custom_days if custom_days else crop_age_choice
 
 booster_goal = st.selectbox(
     "મુખ્ય લક્ષ્ય:",
-    ["રોગ પ્રતિકારક શક્તિ + ખંખર/ફૂલ ખરતું અટકાવવું", "દાણા/કંટી/ડોડવાનો ભરાવો અને ઉત્પાદન વૃદ્ધિ", "નબળા પાકની ઝડપી રિકવરી અને જમીન જીવંતતા"],
+    [
+        "રોગ પ્રતિકારક શક્તિ + ફૂલ/ખંખર/શિંગ ખરતું અટકાવવું",
+        "દાણા/કંટી/ડોડવા/શિંગનો ભરાવો અને ઉત્પાદન વૃદ્ધિ",
+        "નબળા પાકની ઝડપી રિકવરી અને જમીન જીવંતતા"
+    ],
     key="booster_goal_select"
 )
 
-booster_photo = st.file_uploader("પાકનો ફોટો (વૈકલ્પિક — તબક્કો/લીલાશ ચકાસવા માટે)", type=["jpg", "jpeg", "png"], key="booster_photo_uploader")
+booster_photo = st.file_uploader("પાકનો ફોટો (વૈકલ્પિક — ઉંમર/લીલાશ ચકાસવા માટે)", type=["jpg", "jpeg", "png"], key="booster_photo_uploader")
 if booster_photo is not None:
     st.image(booster_photo, caption="બૂસ્ટર માટે પાકનો ફોટો", use_container_width=True)
 
-if st.button("⚡ બૂસ્ટર પ્લાન તૈયાર કરો", key="btn_generate_booster"):
-    with st.spinner("🌱 પાકના તબક્કા અને હવામાન મુજબ બૂસ્ટર પ્લાન તૈયાર થઈ રહ્યો છે..."):
+if st.button("⚡ પ્રાકૃતિક બૂસ્ટર પ્લાન તૈયાર કરો", key="btn_generate_booster"):
+    with st.spinner("🌱 પાકની ઉંમર અને હવામાન મુજબ પ્રાકૃતિક બૂસ્ટર પ્લાન તૈયાર થઈ રહ્યો છે..."):
         b_weather = resolve_coords_and_weather(
             st.session_state.live_location,
             st.session_state.live_lat,
             st.session_state.live_lon
         )
+        pulse_note = (
+            "If the crop is Pulses/કઠોળ (તુવેર, મગ, અડદ, ચણા), provide a consistent, scientifically aligned growth/pod-filling timeline and timing for pulses (noting similar flowering-to-pod development logic, root nodule/Rhizobium care, and avoiding excess waterlogging or harsh midday spraying)."
+            if "કઠોળ" in booster_crop or "Pulses" in booster_crop
+            else "Tailor the advice specifically to the selected crop and exact crop age in days."
+        )
         booster_prompt = f"""
         You are an Expert Natural Farming & Crop Physiology Scientist presenting at a District-Level Science Fair (Kathlal).
-        Create a crisp, practical, high-impact response in {target_lang_name} for:
+        STRICT RULE: Recommend ONLY 2 to 3 NATURAL / ORGANIC remedies (પ્રાકૃતિક ઉપાયો — NO chemical fertilizers or chemical pesticides). Let the farmer choose whichever of the 2–3 suits them best.
+
+        Create a crisp, accurate, practical, high-impact response in {target_lang_name} for:
         - Crop: {booster_crop}
-        - Growth Stage: {booster_stage}
+        - Crop Age (દિવસો): {effective_crop_age}
         - Goal: {booster_goal}
         - Location & Weather: {st.session_state.live_location} | {b_weather.get("summary", "N/A")}
+        - Special guidance: {pulse_note}
 
-        Include these exact points clearly:
-        1. **પ્રાકૃતિક બૂસ્ટર ટોનિક અને ૧૫ લિટર પંપ / ૧ વીઘા (૨૪ ગુંઠા) માપ:** Exact organic tonic (e.g., ખાટી છાશ-ગોળ ટોનિક, જીવામૃત, પંચગવ્ય) suitable for this stage, per 15-liter pump and 1 Bigha (3 pumps = 45 liters water).
-        2. **છંટકાવનો યોગ્ય સમય અને હવામાન જોડાણ:** How weather, humidity, and rain probability determine spraying time.
-        3. **સંભવિત ફાયદો (વાસ્તવિક વૈજ્ઞાનિક મર્યાદા સાથે):** Note that under favorable weather/soil/management, organic immunity & yield boosters may support roughly 20–50%+ improvement potential in vigor/stress resilience/yield quality (state clearly this is an estimated potential, not a guaranteed number).
-        4. **પશુ સુરક્ષા અને ચારાની સાવચેતી (Livestock Safety):** Clear warning regarding fodder/grazing safety after spraying.
+        Include these exact sections clearly:
+        1. **ઉંમર ({effective_crop_age}) મુજબ વૃદ્ધિ તબક્કાની સ્થિતિ:** Explain what the plant/crop at this age ({effective_crop_age}) needs most right now.
+        2. **માત્ર ૨ થી ૩ શ્રેષ્ઠ પ્રાકૃતિક બૂસ્ટર ઉપાયો (૧૫ લિટર પંપ અને ૧ વીઘા = ૨૪ ગુંઠા માપ સાથે):** List ONLY 2 or 3 natural remedies (e.g., જીવામૃત, ખાટી છાશ-ગોળ ટોનિક, પંચગવ્ય, ઘનજીવામૃત), each with exact measurement for ONE 15-liter pump and 1 Bigha (3 pumps = 45 liters water), plus how/when to apply.
+        3. **હવામાન, ભેજ અને છંટકાવનો યોગ્ય સમય:** How rain probability, humidity, and temperature affect spraying effectiveness.
+        4. **સંભવિત ફાયદો (વાસ્તવિક મર્યાદા સાથે):** Note that under favorable weather, soil moisture, and management, natural immunity & yield boosters may support roughly 20–50%+ improvement potential (state clearly this is an estimated potential, not a guaranteed number).
+        5. **પશુ સુરક્ષા અને ચારાની સાવચેતી (Livestock Safety):** Clear warning regarding fodder/grazing/crop-residue safety after spraying.
         """
         b_parts = [{"type": "text", "text": booster_prompt}]
         if booster_photo is not None:
@@ -678,7 +716,7 @@ if st.button("⚡ બૂસ્ટર પ્લાન તૈયાર કરો",
             b_resp = requests.post(
                 "https://api.openai.com/v1/chat/completions",
                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
-                json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": b_parts}], "max_tokens": 1100, "temperature": 0.3},
+                json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": b_parts}], "max_tokens": 1200, "temperature": 0.3},
                 timeout=25
             )
             if b_resp.status_code == 200:
