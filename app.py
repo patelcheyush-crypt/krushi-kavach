@@ -1,6 +1,3 @@
-બરાબર છે, ચેયુષભાઈ! તારીખ વારંવાર બદલાતી હોવાથી મેળાના વિગત કાર્ડમાંથી તારીખનો ભાગ (`📅 તારીખ: ...`) સંપૂર્ણપણે કાઢી નાખ્યો છે, અને **જિલ્લા કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭** તથા **📍 સ્થળ: કઠલાલ** યથાવત રાખ્યા છે — બાકીના બધા ફ્યુચર્સ (Guardrail, વરસાદની શક્યતા + હવાનો ભેજ + છંટકાવનો સમય, વૈકલ્પિક સેટેલાઇટ + AI ફોટો સોઈલ મોઈસ્ચર, પ્રાકૃતિક દવાઓના માપ અને YouTube બટનો) એવા જ રહેશે.
-
-```python
 import streamlit as st
 import requests
 import base64
@@ -135,6 +132,22 @@ def get_auto_location():
 
 def resolve_coords_and_weather(location_text, lat=None, lon=None):
     """Open-Meteo પરથી વરસાદની શક્યતા, હવાનો ભેજ (Humidity) અને સેટેલાઇટ Soil Moisture મેળવે છે."""
+    cache_key = f"{location_text}_{lat}_{lon}"
+    if st.session_state.get("weather_cache_key") == cache_key and st.session_state.get("weather_cache_data"):
+        return st.session_state["weather_cache_data"]
+
+    result_data = {
+        "lat": lat,
+        "lon": lon,
+        "today_rain": None,
+        "max_rain": None,
+        "humidity": None,
+        "temp": None,
+        "wind": None,
+        "sat_soil_pct": None,
+        "summary": "લોકેશનની ચોક્કસ હવામાન માહિતી હાલ ઉપલબ્ધ નથી."
+    }
+
     try:
         if lat is None or lon is None:
             geo_res = requests.get(
@@ -149,7 +162,7 @@ def resolve_coords_and_weather(location_text, lat=None, lon=None):
             w_res = requests.get(
                 f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
                 f"&current=relative_humidity_2m,temperature_2m,wind_speed_10m"
-                f"&hourly=soil_moisture_0_to_1cm,relative_humidity_2m"
+                f"&hourly=soil_moisture_0_to_1cm"
                 f"&daily=precipitation_probability_max&timezone=auto&forecast_days=3",
                 timeout=6
             ).json()
@@ -180,7 +193,7 @@ def resolve_coords_and_weather(location_text, lat=None, lon=None):
                 f"આજે વરસાદની શક્યતા {today_rain}% (આવતીકાલે {tomorrow_rain}%, 3 દિવસમાં મહત્તમ {max_rain}%), "
                 f"હાલ હવાનો ભેજ {humidity_str}, તાપમાન {temp_str} અને પવન {wind_str} છે."
             )
-            return {
+            result_data = {
                 "lat": lat,
                 "lon": lon,
                 "today_rain": today_rain,
@@ -193,17 +206,10 @@ def resolve_coords_and_weather(location_text, lat=None, lon=None):
             }
     except Exception:
         pass
-    return {
-        "lat": lat,
-        "lon": lon,
-        "today_rain": None,
-        "max_rain": None,
-        "humidity": None,
-        "temp": None,
-        "wind": None,
-        "sat_soil_pct": None,
-        "summary": "લોકેશનની ચોક્કસ હવામાન માહિતી હાલ ઉપલબ્ધ નથી."
-    }
+
+    st.session_state["weather_cache_key"] = cache_key
+    st.session_state["weather_cache_data"] = result_data
+    return result_data
 
 if 'live_location' not in st.session_state:
     st.session_state.live_location = get_auto_location()
@@ -223,6 +229,21 @@ languages = {
 selected_lang = st.selectbox("તમારી ભાષા પસંદ કરો (Select Language):", list(languages.keys()), label_visibility="collapsed")
 target_lang_code = languages[selected_lang]
 target_lang_name = selected_lang.split(' ')[0]
+
+how_to_make_phrase_map = {
+    "gu": "કેવી રીતે બનાવવું",
+    "hi": "कैसे बनाएं",
+    "mr": "कसे बनवायचे",
+    "bn": "কীভাবে তৈরি করবেন",
+    "te": "ఎలా తయారు చేయాలి",
+    "ta": "எப்படி செய்வது",
+    "kn": "ಹೇಗೆ ತಯಾರಿಸುವುದು",
+    "or": "କିପରି ପ୍ରସ୍ତୁତ କରିବେ",
+    "ml": "എങ്ങനെ ഉണ്ടാക്കാം",
+    "pa": "ਕਿਵੇਂ ਬਣਾਈਏ",
+    "en": "how to make"
+}
+how_to_make_phrase = how_to_make_phrase_map.get(target_lang_code, "how to make")
 
 ui_dict = {
     "gu": {
@@ -377,8 +398,8 @@ if uploaded_files:
         ### ૩. હવામાન, ભેજ અને છંટકાવનો શ્રેષ્ઠ સમય ({st.session_state.live_location}):
         ({weather_details} {sat_soil_info}
         Clearly state:
-        - વરસાદની શક્યતા (Rain probability) અને હવામાં ભેજ (Humidity %) ની સ્થિતિ.
-        - જીવામૃત, નીમાસ્ત્ર, લીંબડાસ્ત્ર, ખાટી છાશ અને હિંગના સ્પ્રે કે અન્ય દવા છાંટવા માટે "હવે છાંટવું યોગ્ય છે કે ટાળવું" અને સૌથી વધુ અસરકારક (Most Effective) સમય કયો રહેશે.)
+- વરસાદની શક્યતા (Rain probability) અને હવામાં ભેજ (Humidity %) ની સ્થિતિ.
+- જીવામૃત, નીમાસ્ત્ર, લીંબડાસ્ત્ર, ખાટી છાશ અને હિંગના સ્પ્રે કે અન્ય દવા છાંટવા માટે "હવે છાંટવું યોગ્ય છે કે ટાળવું" અને સૌથી વધુ અસરકારક (Most Effective) સમય કયો રહેશે.)
         
         ### ૪. રોગ મુજબ સચોટ પ્રાકૃતિક/ઓર્ગેનિક ખેતી ઉપાય (છંટકાવની રીત અને ૧ વીઘાના માપ સાથે):
         STRICT SCIENTIFIC MATCHING RULE (DO NOT REPEAT GENERIC REMEDIES FOR EVERY DISEASE):
@@ -407,7 +428,7 @@ if uploaded_files:
         
         STRICT YOUTUBE TUTORIAL RULE (MUST FOLLOW ON THE VERY LAST LINE ONLY):
         For EVERY SINGLE organic/natural remedy you actually recommended in Section 4 (ONLY those exact 2 to 3 remedies, NOTHING extra), generate ONE exact "how to make" YouTube search query in {target_lang_name} language inside a single tag separated by the pipe symbol `|`.
-        Format: [YT_SEARCH: <Exact Remedy 1 from Section 4> કેવી રીતે બનાવવું | <Exact Remedy 2 from Section 4> કેવી રીતે બનાવવું]
+        Format: [YT_SEARCH: <Exact Remedy 1 from Section 4> {how_to_make_phrase} | <Exact Remedy 2 from Section 4> {how_to_make_phrase}]
         CRITICAL: Do NOT copy any default remedy unless you actually wrote it in Section 4. Match Section 4 100%. Use {target_lang_name} phrasing for "how to make". Put this tag on the very last line ONLY.
         """
 
@@ -533,5 +554,3 @@ if uploaded_files:
         except Exception as e:
             scanner_placeholder.empty()
             st.error(f"⚠️ Internet Connection Error: {e}")
-
-```
