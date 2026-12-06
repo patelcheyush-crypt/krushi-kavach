@@ -60,13 +60,13 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# --- વિજ્ઞાન મેળાની વિગતો (નવી તારીખ: ૦૫/૧૨/૨૦૨૬) ---
+# --- વિજ્ઞાન મેળાની વિગતો (જિલ્લા કક્ષા - સ્થળ: કઠલાલ, તારીખ વિના) ---
 st.markdown("""
 <div class="info-card">
     <div class="info-title">શ્રી ચિત્રાસર પ્રાથમિક શાળા</div>
     <div class="info-text">મુ. ચિત્રાસર, તા. ખેડા, જી. ખેડા</div>
-    <div class="info-highlight">તાલુકા કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭</div>
-    <div class="info-date-venue">📍 સ્થળ: ખેડા કેમ્પ &nbsp;|&nbsp; 📅 તારીખ: ૦૫/૧૨/૨૦૨૬</div>
+    <div class="info-highlight">જિલ્લા કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭</div>
+    <div class="info-date-venue">📍 સ્થળ: કઠલાલ</div>
     <hr style='border: 1px dashed #e0e0e0; margin: 15px 0;'>
     <div class="info-text"><b>મુખ્ય વિષય:</b> ટકાઉ અને વિકસિત ભારત માટે વિજ્ઞાન, ટેકનોલોજી અને ઈનોવેશન</div>
     <div style="display: flex; justify-content: space-around; flex-wrap: wrap; text-align: left; background: #f9fbe7; padding: 15px; border-radius: 10px; margin-top:15px;">
@@ -129,6 +129,78 @@ def get_auto_location():
     except:
         pass
     return "Kheda, Gujarat"
+
+def resolve_coords_and_weather(location_text, lat=None, lon=None):
+    """Open-Meteo પરથી વરસાદની શક્યતા, હવાનો ભેજ (Humidity) અને સેટેલાઇટ Soil Moisture મેળવે છે."""
+    try:
+        if lat is None or lon is None:
+            geo_res = requests.get(
+                f"https://geocoding-api.open-meteo.com/v1/search?name={urllib.parse.quote(location_text)}&count=1",
+                timeout=5
+            ).json()
+            if "results" in geo_res and len(geo_res["results"]) > 0:
+                lat = geo_res["results"][0]["latitude"]
+                lon = geo_res["results"][0]["longitude"]
+
+        if lat is not None and lon is not None:
+            w_res = requests.get(
+                f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
+                f"&current=relative_humidity_2m,temperature_2m,wind_speed_10m"
+                f"&hourly=soil_moisture_0_to_1cm,relative_humidity_2m"
+                f"&daily=precipitation_probability_max&timezone=auto&forecast_days=3",
+                timeout=6
+            ).json()
+
+            today_rain = w_res.get("daily", {}).get("precipitation_probability_max", [0, 0, 0])[0]
+            tomorrow_rain = w_res.get("daily", {}).get("precipitation_probability_max", [0, 0, 0])[1]
+            day_after_rain = w_res.get("daily", {}).get("precipitation_probability_max", [0, 0, 0])[2]
+            max_rain = max(today_rain, tomorrow_rain, day_after_rain)
+
+            curr = w_res.get("current", {})
+            curr_humidity = curr.get("relative_humidity_2m")
+            curr_temp = curr.get("temperature_2m")
+            curr_wind = curr.get("wind_speed_10m")
+
+            soil_list = w_res.get("hourly", {}).get("soil_moisture_0_to_1cm", [])
+            sat_soil_pct = None
+            if soil_list:
+                valid_soil = [x for x in soil_list[:6] if x is not None]
+                if valid_soil:
+                    avg_m3 = sum(valid_soil) / len(valid_soil)
+                    sat_soil_pct = round(min(max(avg_m3 * 100 * 1.8, 5.0), 95.0), 1)
+
+            humidity_str = f"{curr_humidity}%" if curr_humidity is not None else "ઉપલબ્ધ નથી"
+            temp_str = f"{curr_temp}°C" if curr_temp is not None else "N/A"
+            wind_str = f"{curr_wind} km/h" if curr_wind is not None else "N/A"
+
+            summary = (
+                f"આજે વરસાદની શક્યતા {today_rain}% (આવતીકાલે {tomorrow_rain}%, 3 દિવસમાં મહત્તમ {max_rain}%), "
+                f"હાલ હવાનો ભેજ {humidity_str}, તાપમાન {temp_str} અને પવન {wind_str} છે."
+            )
+            return {
+                "lat": lat,
+                "lon": lon,
+                "today_rain": today_rain,
+                "max_rain": max_rain,
+                "humidity": curr_humidity,
+                "temp": curr_temp,
+                "wind": curr_wind,
+                "sat_soil_pct": sat_soil_pct,
+                "summary": summary
+            }
+    except Exception:
+        pass
+    return {
+        "lat": lat,
+        "lon": lon,
+        "today_rain": None,
+        "max_rain": None,
+        "humidity": None,
+        "temp": None,
+        "wind": None,
+        "sat_soil_pct": None,
+        "summary": "લોકેશનની ચોક્કસ હવામાન માહિતી હાલ ઉપલબ્ધ નથી."
+    }
 
 if 'live_location' not in st.session_state:
     st.session_state.live_location = get_auto_location()
@@ -222,6 +294,17 @@ st.markdown("</div>", unsafe_allow_html=True)
 st.markdown(f"<div class='custom-card'><div class='section-title'>{ui['photo']}</div>", unsafe_allow_html=True)
 st.info(ui['help'])
 uploaded_files = st.file_uploader(ui['btn_up'], type=["jpg", "jpeg", "png"], accept_multiple_files=True, label_visibility="collapsed")
+
+# 🌱 વૈકલ્પિક સોઈલ મોઈસ્ચર (Optional Satellite + AI Soil Photo)
+with st.expander("🌱 વૈકલ્પિક: જમીનનો ભેજ (Soil Moisture — Satellite + Photo AI) જુઓ"):
+    st.caption("વૈકલ્પિક વિભાગ: મુખ્ય સ્કેન ઝડપી રહે તે માટે આ વિભાગ અલગ રાખ્યો છે. ઈચ્છો તો સેટેલાઇટ ડેટા અને/અથવા માટીનો ફોટો ઉમેરી શકો છો.")
+    soil_photo = st.file_uploader("માટીનો ફોટો અપલોડ કરો (વૈકલ્પિક)", type=["jpg", "jpeg", "png"], key="optional_soil_photo")
+    w_preview = resolve_coords_and_weather(st.session_state.live_location, st.session_state.live_lat, st.session_state.live_lon)
+    if w_preview.get("sat_soil_pct") is not None:
+        st.info(f"🛰️ સેટેલાઇટ અંદાજિત સપાટી ભેજ (0–1 cm): **~{w_preview['sat_soil_pct']}%** | હવાનો ભેજ: **{w_preview.get('humidity', 'N/A')}%**")
+    if soil_photo is not None:
+        st.image(soil_photo, caption="માટીનો ફોટો (Optional Soil Photo)", use_container_width=True)
+
 st.markdown("</div>", unsafe_allow_html=True)
 
 # --- પ્રોસેસિંગ (ChatGPT GPT-4o-Mini) ---
@@ -253,39 +336,31 @@ if uploaded_files:
         """
         scanner_placeholder.markdown(scanner_html, unsafe_allow_html=True)
 
-        # 🌦️ હવામાનની માહિતી
-        weather_details = "લોકેશનની ચોક્કસ માહિતી ઉપલબ્ધ નથી."
-        try:
-            lat, lon = st.session_state.live_lat, st.session_state.live_lon
-            if (lat is None or lon is None) and st.session_state.live_location:
-                geo_res = requests.get(
-                    f"https://geocoding-api.open-meteo.com/v1/search?name={urllib.parse.quote(st.session_state.live_location)}&count=1",
-                    timeout=5
-                ).json()
-                if "results" in geo_res and len(geo_res["results"]) > 0:
-                    lat, lon = geo_res["results"][0]["latitude"], geo_res["results"][0]["longitude"]
+        # 🌦️ હવામાન, વરસાદની શક્યતા, હવાનો ભેજ અને સેટેલાઇટ સોઈલ મોઈસ્ચર
+        weather_pack = resolve_coords_and_weather(
+            st.session_state.live_location,
+            st.session_state.live_lat,
+            st.session_state.live_lon
+        )
+        weather_details = weather_pack["summary"]
+        sat_soil_info = (
+            f"સેટેલાઇટ સપાટી ભેજ અંદાજ ~{weather_pack['sat_soil_pct']}% છે."
+            if weather_pack.get("sat_soil_pct") is not None
+            else "સેટેલાઇટ Soil Moisture ડેટા ઉપલબ્ધ નથી."
+        )
+        has_soil_photo = soil_photo is not None
 
-            if lat is not None and lon is not None:
-                w_res = requests.get(
-                    f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=precipitation_probability_max&timezone=auto&forecast_days=3",
-                    timeout=5
-                ).json()
-                
-                today = w_res["daily"]["precipitation_probability_max"][0]
-                tomorrow = w_res["daily"]["precipitation_probability_max"][1]
-                day_after = w_res["daily"]["precipitation_probability_max"][2]
-                
-                max_rain = max(today, tomorrow, day_after)
-                weather_details = f"આજે વરસાદની શક્યતા {today}% છે. 3 દિવસમાં વધુમાં વધુ વરસાદની શક્યતા {max_rain}% છે."
-        except:
-            pass
-
-        # 🌟 માસ્ટર પ્રોમ્પ્ટ: રોગ મુજબ સચોટ પ્રાકૃતિક ઉપાય + દરેક ઉપાય નીચે છંટકાવ અને વીઘાની પૂરી વિગત 🌟
+        # 🌟 માસ્ટર પ્રોમ્પ્ટ: Guardrail + હવામાન/ભેજ/છંટકાવ સમય + વૈકલ્પિક સોઈલ મોઈસ્ચર + પ્રાકૃતિક ઉપાય 🌟
         smart_prompt = f"""
-        CRITICAL INSTRUCTION: You are an Expert Agriculture Scientist participating in a School Science Fair Demonstration. 
-        IMPORTANT: The user might upload images of PRINTED PHOTOS ON PAPER, drawings, or pictures on a computer/mobile screen to demonstrate plant diseases. YOU MUST NOT REFUSE TO ANSWER. DO NOT say "I cannot assist with that". Treat any image of a plant/leaf as a REAL plant and analyze it completely.
+        CRITICAL INSTRUCTION: You are an Expert Agriculture Scientist participating in a District-Level School Science Fair Demonstration (Kathlal).
+        IMPORTANT: The user might upload images of PRINTED PHOTOS ON PAPER, drawings, or pictures on a computer/mobile screen to demonstrate plant diseases. Treat any plant/leaf image as a REAL plant and analyze it completely.
 
-        Analyze ALL provided images together. Determine if it is a 'Farm Crop' or 'Home/Garden Plant'.
+        MANDATORY CROP/PLANT GUARDRAIL (ANTI-SKIN / NON-AGRICULTURE FILTER):
+        First inspect the primary plant/crop images. If the image is clearly HUMAN SKIN (hand, face, arm, body), a person, a cartoon, a mobile phone UI/meme, or completely NON-AGRICULTURAL with NO crop/plant/leaf/soil visible:
+        DO NOT diagnose any disease or recommend any remedy/medicine!
+        Instead, respond strictly with a polite warning in {target_lang_name} stating that this app analyzes ONLY crops, leaves, plants, and agricultural soil (not human skin or unrelated images), and ask the user to upload a clear crop/leaf photo.
+
+        If it IS a crop/plant/leaf image, analyze ALL provided images together. Determine if it is a 'Farm Crop' or 'Home/Garden Plant'.
         Provide response STRICTLY and HIGHLY DETAILED in {target_lang_name} language. 
         
         FORMATTING: Use proper Markdown Headings (###) and clean bullet points.
@@ -296,23 +371,26 @@ if uploaded_files:
         ### ૨. રોગની અસર, તબક્કો (Stage) અને ચેતવણી (Severity %): 
         (Provide exact percentage of damage. IF initial stage, give STRICT WARNING to treat immediately. If Farm Crop damage >= 80%, advise PMFBY).
         
-        ### ૩. હવામાન અને છંટકાવની સલાહ ({st.session_state.live_location}):
-        ({weather_details}. Based on this, explain clearly when is the exact best time to spray).
+        ### ૩. હવામાન, ભેજ અને છંટકાવનો શ્રેષ્ઠ સમય ({st.session_state.live_location}):
+        ({weather_details} {sat_soil_info}
+        Clearly state:
+        - વરસાદની શક્યતા (Rain probability) અને હવામાં ભેજ (Humidity %) ની સ્થિતિ.
+        - જીવામૃત, નીમાસ્ત્ર, લીંબડાસ્ત્ર, ખાટી છાશ અને હિંગના સ્પ્રે કે અન્ય દવા છાંટવા માટે "હવે છાંટવું યોગ્ય છે કે ટાળવું" અને સૌથી વધુ અસરકારક (Most Effective) સમય કયો રહેશે.)
         
         ### ૪. રોગ મુજબ સચોટ પ્રાકૃતિક/ઓર્ગેનિક ખેતી ઉપાય (છંટકાવની રીત અને ૧ વીઘાના માપ સાથે):
         STRICT SCIENTIFIC MATCHING RULE (DO NOT REPEAT GENERIC REMEDIES FOR EVERY DISEASE):
         Select ONLY 2 to 3 organic remedies that are SCIENTIFICALLY EFFECTIVE specifically for the exact problem identified in Section 1. DO NOT suggest irrelevant remedies just to fill space:
-        - If FUNGAL disease (blight, leaf spot, powdery mildew, rust, rot): Choose from ખાટી છાશ (તાંબાના વાસણમાં રાખેલી), સુંઠાસ્ત્ર, ટ્રાઇકોડર્મા વિરિડી (Trichoderma viride), ગૌમૂત્ર + ખાટી છાશ, હિંગ-હળદર-છાશનું દ્રાવણ. (Do NOT recommend Brahmastra/Agniastra for fungus).
-        - If SUCKING PESTS (aphids/મોલોમશી, thrips/થ્રિપ્સ, whitefly/સફેદ માખી, jassids/તડતડિયા, mites/પાનકથીરી): Choose from નીમાસ્ત્ર, લીમડાનું તેલ (Neem Oil 1500 ppm), દશપર્ણી અર્ક, ગૌમૂત્ર + છાશ + તમાકુ/મરચાનું દ્રાવણ, પીળા/ભૂરા ચીકણા પિંજરા (Sticky Traps).
-        - If CHEWING PESTS / CATERPILLARS / BORERS (ઈયળ, પાંદડા કાપતી જીવાત): Choose from બ્રહ્માસ્ત્ર, અગ્નિઅસ્ત્ર, દશપર્ણી અર્ક, લીંબોળીનો અર્ક (NSKE 5%), બ્યુવેરિયા બાસિયાના (Beauveria bassiana) / Bt પાવડર.
-        - If NUTRIENT DEFICIENCY / YELLOWING / WEAK GROWTH (પોષક તત્વોની ઊણપ, પીળાશ, નબળી વૃદ્ધિ): Choose from જીવામૃત (ONLY recommend Jeevamrut when growth/nutrition/immunity/soil health is actually needed!), પંચગવ્ય, ઘનજીવામૃત, ખાટી છાશ + ગોળનું ટોનિક.
-        - If VIRAL / BACTERIAL disease (કોકડવા/Leaf Curl, Mosaic, Bacterial Blight): Advise removing severely infected leaves/plants + controlling vector insects (using નીમાસ્ત્ર / લીમડાનું તેલ) + હળદર-હિંગ-ખાટી છાશ કે સ્યુડોમોનાસ (Pseudomonas fluorescens).
+- If FUNGAL disease (blight, leaf spot, powdery mildew, rust, rot): Choose from ખાટી છાશ (તાંબાના વાસણમાં રાખેલી), સુંઠાસ્ત્ર, ટ્રાઇકોડર્મા વિરિડી (Trichoderma viride), ગૌમૂત્ર + ખાટી છાશ, હિંગ-હળદર-છાશનું દ્રાવણ. (Do NOT recommend Brahmastra/Agniastra for fungus).
+- If SUCKING PESTS (aphids/મોલોમશી, thrips/થ્રિપ્સ, whitefly/સફેદ માખી, jassids/તડતડિયા, mites/પાનકથીરી): Choose from નીમાસ્ત્ર, લીમડાનું તેલ (Neem Oil 1500 ppm), દશપર્ણી અર્ક, ગૌમૂત્ર + છાશ + તમાકુ/મરચાનું દ્રાવણ, પીળા/ભૂરા ચીકણા પિંજરા (Sticky Traps).
+- If CHEWING PESTS / CATERPILLARS / BORERS (ઈયળ, પાંદડા કાપતી જીવાત): Choose from બ્રહ્માસ્ત્ર, અગ્નિઅસ્ત્ર, દશપર્ણી અર્ક, લીંબોળીનો અર્ક (NSKE 5%), બ્યુવેરિયા બાસિયાના (Beauveria bassiana) / Bt પાવડર.
+- If NUTRIENT DEFICIENCY / YELLOWING / WEAK GROWTH (પોષક તત્વોની ઊણપ, પીળાશ, નબળી વૃદ્ધિ): Choose from જીવામૃત (ONLY recommend Jeevamrut when growth/nutrition/immunity/soil health is actually needed!), પંચગવ્ય, ઘનજીવામૃત, ખાટી છાશ + ગોળનું ટોનિક.
+- If VIRAL / BACTERIAL disease (કોકડવા/Leaf Curl, Mosaic, Bacterial Blight): Advise removing severely infected leaves/plants + controlling vector insects (using નીમાસ્ત્ર / લીમડાનું તેલ) + હળદર-હિંગ-ખાટી છાશ કે સ્યુડોમોનાસ (Pseudomonas fluorescens).
 
         MANDATORY DETAIL FORMAT UNDER EVERY SINGLE REMEDY LISTED IN SECTION 4:
         For EACH remedy you recommend, you MUST write these exact bullet points directly underneath its name:
-        - **બનાવવાની રીત અને ૧૫ લિટર પંપનું માપ:** Exact step-by-step preparation and exact quantity to mix in ONE 15-liter spray pump (if it is an indoor/potted home plant, give 1-liter spray bottle measurement instead).
-        - **છંટકાવ કેવી રીતે અને ક્યારે કરવો:** Exact practical spraying method (e.g., filter cleanly with cotton cloth so pump nozzle doesn't clog, spray thoroughly on both upper and lower sides of leaves, spray early morning before 9 AM or evening after 4 PM, and exact gap in days before repeating spray).
-        - **૧ વીઘા (૨૪ ગુંઠા) માટે કુલ જથ્થો અને પંપની ગણતરી:** For Farm Crop, calculate the EXACT total quantity of this remedy and water needed for 1 Bigha based on the rule "1 Bigha = 3 pumps of 15 liters = 45 liters water" (Example: if 1 pump takes 1 liter remedy, clearly write "૧ વીઘા માટે કુલ ૩ પંપ (૪૫ લિટર પાણી) + કુલ ૩ લિટર દવા જોઈશે"). For Home Plant, state how many plants 1 liter spray covers.
+- **બનાવવાની રીત અને ૧૫ લિટર પંપનું માપ:** Exact step-by-step preparation and exact quantity to mix in ONE 15-liter spray pump (if it is an indoor/potted home plant, give 1-liter spray bottle measurement instead).
+- **છંટકાવ કેવી રીતે અને ક્યારે કરવો:** Exact practical spraying method (e.g., filter cleanly with cotton cloth so pump nozzle doesn't clog, spray thoroughly on both upper and lower sides of leaves, spray early morning before 9 AM or evening after 4 PM, and exact gap in days before repeating spray).
+- **૧ વીઘા (૨૪ ગુંઠા) માટે કુલ જથ્થો અને પંપની ગણતરી:** For Farm Crop, calculate the EXACT total quantity of this remedy and water needed for 1 Bigha based on the rule "1 Bigha = 3 pumps of 15 liters = 45 liters water" (Example: if 1 pump takes 1 liter remedy, clearly write "૧ વીઘા માટે કુલ ૩ પંપ (૪૫ લિટર પાણી) + કુલ ૩ લિટર દવા જોઈશે"). For Home Plant, state how many plants 1 liter spray covers.
         
         ### ૫. રાસાયણિક દવા (વૈકલ્પિક - ૨ થી ૩ વિકલ્પો અને ખર્ચની બચતની સરખામણી):
         (Provide 2 to 3 DIFFERENT disease-specific chemical options (molecules/brands) for this exact disease. 
@@ -320,124 +398,6 @@ if uploaded_files:
         
         ### ૬. દવાની ગણતરી અને સાવચેતી (ખેડૂતનું દેશી માપ): 
         (CRITICAL: IF it is a 'Farm Crop', strictly state that for "1 Bigha (૧ વીઘા = ૨૪ ગુંઠા) land, 3 pumps of 15-liters (કુલ ૪૫ લિટર પાણી) are required". Explain essential safety precautions like mask, gloves, spraying in wind direction, and washing hands.)
-        
-        STRICT YOUTUBE TUTORIAL RULE (MUST FOLLOW ON THE VERY LAST LINE ONLY):
-        For EVERY SINGLE organic/natural remedy you actually recommended in Section 4 (ONLY those exact 2 to 3 remedies, NOTHING extra), generate ONE exact "how to make" YouTube search query in {target_lang_name} language inside a single tag separated by the pipe symbol `|`.
-        Format: [YT_SEARCH: <Exact Remedy 1 from Section 4> કેવી રીતે બનાવવું | <Exact Remedy 2 from Section 4> કેવી રીતે બનાવવું]
-        CRITICAL: Do NOT copy any default remedy unless you actually wrote it in Section 4. Match Section 4 100%. Use {target_lang_name} phrasing for "how to make". Put this tag on the very last line ONLY.
-        """
 
-        contents_parts = [{"type": "text", "text": smart_prompt}]
-        for file in uploaded_files:
-            b64_img = base64.b64encode(file.getvalue()).decode('utf-8')
-            m_type = "image/jpeg" if file.name.endswith(('jpg', 'jpeg')) else "image/png"
-            contents_parts.append({
-                "type": "image_url",
-                "image_url": {"url": f"data:{m_type};base64,{b64_img}"}
-            })
-
-        data = {
-            "model": "gpt-4o-mini",
-            "messages": [{"role": "user", "content": contents_parts}],
-            "max_tokens": 3000,
-            "temperature": 0.3
-        }
-        headers = {"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}
-        url = "https://api.openai.com/v1/chat/completions"
-        
-        try:
-            response = requests.post(url, headers=headers, json=data)
-            if response.status_code == 200:
-                text_response = response.json()['choices'][0]['message']['content']
-                scanner_placeholder.empty()
-                
-                # 🎥 દરેક પ્રાકૃતિક ઉપાયના સચોટ YouTube સર્ચ કીવર્ડ અલગ તારવવા
-                yt_keywords = []
-                yt_match = re.search(r'\[YT_SEARCH:\s*(.*?)\]', text_response, re.DOTALL)
-                if yt_match:
-                    raw_yt = yt_match.group(1)
-                    sep = '|' if '|' in raw_yt else ','
-                    for kw in raw_yt.split(sep):
-                        clean_kw = kw.strip().strip('"\'*•- <>')
-                        if clean_kw:
-                            yt_keywords.append(clean_kw)
-                    text_response = re.sub(r'\[YT_SEARCH:\s*.*?\]', '', text_response, flags=re.DOTALL).strip()
-                
-                clean_text_for_sharing = re.sub(r'<[^>]+>', '', text_response).strip()
-                whatsapp_msg = f"🛡️ AI કૃષિ કવચ - સ્માર્ટ રિપોર્ટ ({st.session_state.live_location}) 🛡️\n\n{clean_text_for_sharing}\n\nસૌજન્ય: ચિત્રાસર પ્રાથમિક શાળા પ્રોજેક્ટ"
-                
-                st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
-                
-                if voice_enabled:
-                    audio_clean_text = clean_text_for_sharing
-                    for char in ['*', '#', '_', '-', '🚨', '💡', '🌿', '🧪', '🌾', '📊', '🌦️', '🧮', '📞', '📍', '💬', '📺', '💦', '▶️', '[', ']']:
-                        audio_clean_text = audio_clean_text.replace(char, '')
-                    
-                    try:
-                        tts = gTTS(text=f"નમસ્કાર ખેડૂત મિત્ર. તમારો રિપોર્ટ આ મુજબ છે. {audio_clean_text}", lang=target_lang_code)
-                        fp = io.BytesIO()
-                        tts.write_to_fp(fp)
-                        fp.seek(0)
-                        audio_b64 = base64.b64encode(fp.read()).decode()
-                        st.markdown(f'''<audio autoplay controls><source src="data:audio/mp3;base64,{audio_b64}" type="audio/mp3"></audio>''', unsafe_allow_html=True)
-                    except:
-                        pass
-                
-                st.markdown(text_response)
-                
-                # 🎥 પ્રાકૃતિક દવા બનાવવાના સીધા અને સચોટ YouTube વિડિયો બટનો
-                yt_context_map = {
-                    "gu": "પ્રાકૃતિક ખેતી",
-                    "hi": "प्राकृतिक खेती",
-                    "mr": "नैसर्गिक शेती",
-                    "en": "natural farming"
-                }
-                yt_context = yt_context_map.get(target_lang_code, "natural farming")
-
-                if yt_keywords:
-                    st.markdown("---")
-                    st.markdown(f"<h4 style='text-align: center; color: #b71c1c;'>{ui['yt_title']}</h4>", unsafe_allow_html=True)
-                    yt_buttons_html = '<div class="action-container">'
-                    for kw in yt_keywords:
-                        full_search_term = kw if yt_context.lower() in kw.lower() else f"{kw} {yt_context}"
-                        yt_query = urllib.parse.quote(full_search_term)
-                        yt_url = f"https://www.youtube.com/results?search_query={yt_query}&sp=EgIQAQ%3D%3D"
-                        yt_buttons_html += f'<a href="{yt_url}" target="_blank" class="action-btn btn-yt">▶️ {kw}</a>'
-                    yt_buttons_html += '</div>'
-                    st.markdown(yt_buttons_html, unsafe_allow_html=True)
-                
-                # 🛠️ ખેડૂત હેલ્પલાઇન ડેશબોર્ડ
-                st.markdown("---")
-                st.markdown(f"<h4 style='text-align: center; color: #1b5e20;'>{ui['dash']}</h4>", unsafe_allow_html=True)
-                
-                html_buttons = '<div class="action-container">'
-                encoded_msg = urllib.parse.quote(whatsapp_msg)
-                
-                html_buttons += f'<div style="flex: 1 1 200px;"><a href="https://api.whatsapp.com/send?text={encoded_msg}" target="_blank" class="action-btn btn-wa" style="display:block; width:100%;">{ui["wa"]}</a><div class="wa-note">{ui["wa_note"]}</div></div>'
-                
-                maps_url = "https://www.google.com/maps/search/Agro+center+near+me"
-                html_buttons += f'<a href="{maps_url}" target="_blank" class="action-btn btn-map">{ui["agro"]}</a>'
-                html_buttons += f'<a href="tel:1551" class="action-btn btn-call">{ui["call"]}</a>'
-                html_buttons += f'<a href="https://pmfby.gov.in/" target="_blank" class="action-btn btn-pm">{ui["pm"]}</a>'
-                html_buttons += '</div>'
-                
-                st.markdown(html_buttons, unsafe_allow_html=True)
-                
-                st.write("") 
-                st.download_button(
-                    label=ui["dl"],
-                    data=whatsapp_msg,
-                    file_name="Crop_Shield_Report.txt",
-                    mime="text/plain",
-                    use_container_width=True
-                )
-                
-                st.markdown("</div>", unsafe_allow_html=True)
-                st.balloons()
-            else:
-                scanner_placeholder.empty()
-                error_msg = response.json().get('error', {}).get('message', 'Unknown Error')
-                st.error(f"⚠️ OpenAI Server Error: {error_msg}")
-        except Exception as e:
-            scanner_placeholder.empty()
-            st.error(f"⚠️ Internet Connection Error: {e}")
+        ### ૭. વૈકલ્પિક સોઈલ મોઈસ્ચર (Optional Satellite + Photo Combination):
+        (If
