@@ -57,26 +57,220 @@ div.stButton > button:first-child:hover { transform: scale(1.02); }
 </style>
 """, unsafe_allow_html=True)
 
+# 🌟 ભાષા પસંદગી 🌟
+languages = {
+    "ગુજરાતી (Gujarati)": "gu", "हिंदी (Hindi)": "hi", "English": "en",
+    "मराठी (Marathi)": "mr", "বাংলা (Bengali)": "bn", "తెలుగు (Telugu)": "te",
+    "தமிழ் (Tamil)": "ta", "ಕನ್ನಡ (Kannada)": "kn", "ଓଡ଼ିଆ (Odia)": "or",
+    "മലയാളം (Malayalam)": "ml", "ਪੰਜਾਬੀ (Punjabi)": "pa"
+}
+selected_lang = st.selectbox("Select Language / भाषा चुनें / ભાષા પસંદ કરો:", list(languages.keys()), label_visibility="collapsed")
+target_lang_code = languages[selected_lang]
+target_lang_name = selected_lang.split(' ')[0]
+
+how_to_make_phrase_map = {
+    "gu": "કેવી રીતે બનાવવું",
+    "hi": "कैसे बनाएं",
+    "en": "how to make",
+    "mr": "कसे बनवायचे",
+    "bn": "কীভাবে তৈরি করবেন",
+    "te": "ఎలా తయారు చేయాలి",
+    "ta": "எப்படி செய்வது",
+    "kn": "ಹೇಗೆ ತಯಾರಿಸುವುದು",
+    "or": "କିପରି ପ୍ରସ୍ତୁତ କରିବେ",
+    "ml": "എങ്ങനെ ഉണ്ടാക്കാം",
+    "pa": "ਕਿਵੇਂ ਬਣਾਈਏ"
+}
+how_to_make_phrase = how_to_make_phrase_map.get(target_lang_code, "how to make")
+
+tts_greeting_map = {
+    "gu": "નમસ્કાર ખેડૂત મિત્ર. તમારો રિપોર્ટ આ મુજબ છે.",
+    "hi": "नमस्कार किसान मित्र। आपकी रिपोर्ट इस प्रकार है।",
+    "en": "Hello farmer friend. Here is your crop report.",
+    "mr": "नमस्कार शेतकरी मित्र. तुमचा अहवाल खालीलप्रमाणे आहे.",
+    "bn": "নমস্কার কৃষক বন্ধু। আপনার রিপোর্ট নিচে দেওয়া হলো।",
+    "te": "నమస్కారం రైతు మిత్రమా. మీ నివేదిక ఇలా ఉంది.",
+    "ta": "வணக்கம் விவசாய நண்பரே. உங்கள் அறிக்கை இதோ.",
+    "kn": "ನಮಸ್ಕಾರ ರೈತ ಮಿತ್ರರೇ. ನಿಮ್ಮ ವರದಿ ಹೀಗಿದೆ.",
+    "or": "ନମସ୍କାର କୃଷକ ବନ୍ଧୁ। ଆପଣଙ୍କ ରିପୋର୍ଟ ନିମ୍ନରେ ଅଛି।",
+    "ml": "നമസ്കാരം കർഷക സുഹൃത്തേ. നിങ്ങളുടെ റിപ്പോർട്ട് ഇതാണ്.",
+    "pa": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਕਿਸਾਨ ਵੀਰੋ। ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਇਸ ਤਰ੍ਹਾਂ ਹੈ।"
+}
+
+ui_dict = {
+    "gu": {
+        "app_title": "🛡️ AI કૃષિ કવચ",
+        "app_sub": "પ્રાકૃતિકની પહેલથી પાક, પ્રકૃતિ અને પૈસાનો રક્ષક",
+        "school_name": "શ્રી ચિત્રાસર પ્રાથમિક શાળા",
+        "school_addr": "મુ. ચિત્રાસર, તા. ખેડા, જી. ખેડા",
+        "fair_title": "જિલ્લા કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭",
+        "venue": "📍 સ્થળ: કઠલાલ",
+        "main_topic_lbl": "મુખ્ય વિષય:",
+        "main_topic": "ટકાઉ અને વિકસિત ભારત માટે વિજ્ઞાન, ટેકનોલોજી અને ઈનોવેશન",
+        "students_lbl": "👨‍🎓 બાળ વૈજ્ઞાનિકો:",
+        "student1": "૧. મેઘાબેન દશરથભાઈ સોઢાપરમાર",
+        "student2": "૨. ડિમ્પલબેન કાનજીભાઈ ઠાકોર",
+        "guide_lbl": "👨‍🏫 માર્ગદર્શક શિક્ષક:",
+        "guide_name": "ચેયુષભાઈ એન પટેલ",
+        "loc": "📍 લાઈવ લોકેશન:",
+        "gps_hint": "📡 સાચું લાઈવ GPS લોકેશન મેળવવા બાજુના બટન પર ક્લિક કરો:",
+        "manual_loc_ph": "જો લોકેશનમાં ભૂલ હોય તો અહીં સુધારો:",
+        "photo": "📸 પાક/છોડનો ફોટો પાડો",
+        "help": "💡 શ્રેષ્ઠ નિદાન માટે: પાંદડા દેખાતા હોય તેવા બીમાર પાંદડાનો અને આખા છોડનો એમ ૨-૩ ફોટા પાડો.",
+        "btn_up": "અહીં ક્લિક કરી ફોટો પાડો",
+        "btn_scan": "🚀 વિશ્લેષણ કરો",
+        "scan_msg": "🔍 AI સ્કેન કરી રહ્યું છે...",
+        "yt_title": "🎥 સૂચવેલી પ્રાકૃતિક દવા બનાવવાના સીધા YouTube વિડિયો",
+        "dash": "🛠️ ખેડૂત/ગાર્ડન હેલ્પલાઇન ડેશબોર્ડ",
+        "wa": "💬 WhatsApp માં શેર કરો",
+        "wa_note": "(નોંધ: ફોટો તમારે જાતે એટેચ કરવો પડશે)",
+        "agro": "📍 નજીકનો એગ્રો/નર્સરી સ્ટોર",
+        "call": "📞 કિસાન કોલ સેન્ટર",
+        "pm": "🌾 પાક વીમા યોજના",
+        "dl": "📄 રિપોર્ટ સેવ કરો",
+        "audio": "🔊 ઓડિયો રિપોર્ટ સાંભળો",
+        "visitors": "👁️ કુલ મુલાકાતીઓ:",
+        "soil_q_title": "🌱 શું તમારે તમારી જમીનમાં રહેલો ભેજ (Soil Moisture) પણ જાણવો છે?",
+        "soil_q_desc": "દવા કે પ્રાકૃતિક દ્રાવણ છાંટવાની માહિતી તો તમને મળી ગઈ, પરંતુ જો તમે <b>સેટેલાઇટ ડેટા + માટીનો ફોટો</b> આપો તો હું જમીનના ભેજનો અંદાજ પણ જણાવી શકું — જેથી તમને <b>દવા છાંટવાની ચોકસાઈ (Spray Accuracy)</b> ની વધુ સારી ખબર પડે. (આ વિકલ્પ વૈકલ્પિક છે)",
+        "soil_exp": "🛰️📸 જમીનનો ભેજ (Satellite + માટીનો ફોટો) તપાસો",
+        "soil_up": "ખેતરની માટીનો ફોટો અપલોડ કરો",
+        "soil_btn": "🌱 જમીન ભેજ અને છંટકાવ ચોકસાઈ જાણો",
+        "npk_title": "🧪 લક્ષણો અને પાક મુજબ NPK ખ્યાલ અને પ્રાકૃતિક ઉપાય",
+        "npk_sub": "ફોટો અને API ખર્ચ વગર: પાક અને દેખાતા લક્ષણો પસંદ કરો — કયું તત્વ (N, P કે K) વધુ જરૂરી રહે છે અને કયા પ્રાકૃતિક ઉપાયો યોગ્ય છે તે તરત જાણો.",
+        "npk_crop_lbl": "પાક પસંદ કરો:",
+        "npk_sym_lbl": "પાક/છોડમાં દેખાતા મુખ્ય લક્ષણો:",
+        "npk_btn": "🧪 NPK ખ્યાલ અને પ્રાકૃતિક ઉપાય જુઓ",
+        "booster_title": "🚀 રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર",
+        "booster_sub": "માત્ર પ્રાકૃતિક ઉપાયો (૨ થી ૩ શ્રેષ્ઠ વિકલ્પો): પાકની ઉંમર (દિવસો) મુજબ રોગ પ્રતિકારક શક્તિ અને ઉત્પાદન બૂસ્ટર પ્લાન — ૧૫-લિટર પંપ/૧-વીઘા માપ, હવામાન અને પશુ સુરક્ષા સાથે.",
+        "booster_crop_lbl": "પાક પસંદ કરો:",
+        "booster_age_lbl": "પાકની ઉંમર (દિવસોમાં):",
+        "booster_goal_lbl": "મુખ્ય લક્ષ્ય:",
+        "booster_photo_lbl": "પાકનો ફોટો (વૈકલ્પિક — ઉંમર/લીલાશ ચકાસવા માટે)",
+        "booster_btn": "⚡ પ્રાકૃતિક બૂસ્ટર પ્લાન તૈયાર કરો"
+    },
+    "hi": {
+        "app_title": "🛡️ AI कृषि कवच",
+        "app_sub": "प्राकृतिक पहल से फसल, प्रकृति और पैसे का रक्षक",
+        "school_name": "श्री चित्रासर प्राथमिक शाला",
+        "school_addr": "मु. चित्रासर, ता. खेड़ा, जिला खेड़ा",
+        "fair_title": "जिला स्तरीय विज्ञान, गणित और पर्यावरण प्रदर्शनी : 2026-27",
+        "venue": "📍 स्थान: कठलाल",
+        "main_topic_lbl": "मुख्य विषय:",
+        "main_topic": "टिकाऊ और विकसित भारत के लिए विज्ञान, प्रौद्योगिकी और नवाचार",
+        "students_lbl": "👨‍🎓 बाल वैज्ञानिक:",
+        "student1": "1. मेघाबेन दशरथभाई सोढापरमार",
+        "student2": "2. डिम्पलबेन कानजीभाई ठाकोर",
+        "guide_lbl": "👨‍🏫 मार्गदर्शक शिक्षक:",
+        "guide_name": "चेयुषभाई एन पटेल",
+        "loc": "📍 लाइव लोकेशन:",
+        "gps_hint": "📡 सटीक लाइव GPS लोकेशन के लिए बटन पर क्लिक करें:",
+        "manual_loc_ph": "यदि लोकेशन में सुधार करना हो तो यहाँ लिखें:",
+        "photo": "📸 फसल/पौधे की फोटो लें",
+        "help": "💡 सर्वोत्तम निदान के लिए: पत्तों सहित बीमार पत्ते और पूरे पौधे की 2-3 फोटो लें।",
+        "btn_up": "फोटो अपलोड करने के लिए क्लिक करें",
+        "btn_scan": "🚀 विश्लेषण करें",
+        "scan_msg": "🔍 AI स्कैन कर रहा है...",
+        "yt_title": "🎥 सुझाई गई प्राकृतिक दवा बनाने के सीधे YouTube वीडियो",
+        "dash": "🛠️ किसान/गार्डन हेल्पलाइन डैशबोर्ड",
+        "wa": "💬 WhatsApp पर शेयर करें",
+        "wa_note": "(नोट: फोटो आपको खुद अटैच करना होगा)",
+        "agro": "📍 नजदीकी एग्रो/नर्सरी स्टोर",
+        "call": "📞 किसान कॉल सेंटर",
+        "pm": "🌾 फसल बीमा योजना",
+        "dl": "📄 रिपोर्ट सेव करें",
+        "audio": "🔊 ऑडियो रिपोर्ट सुनें",
+        "visitors": "👁️ कुल विज़िटर:",
+        "soil_q_title": "🌱 क्या आप अपनी मिट्टी की नमी (Soil Moisture) भी जानना चाहते हैं?",
+        "soil_q_desc": "दवा या प्राकृतिक घोल के छिड़काव की जानकारी तो मिल गई, लेकिन यदि आप <b>सैटेलाइट डेटा + मिट्टी की फोटो</b> दें तो मिट्टी की नमी का अनुमान भी मिल सकता है — जिससे <b>छिड़काव की सटीकता (Spray Accuracy)</b> बेहतर समझ आती है। (यह विकल्प वैकल्पिक है)",
+        "soil_exp": "🛰️📸 मिट्टी की नमी (Satellite + मिट्टी की फोटो) जांचें",
+        "soil_up": "खेत की मिट्टी की फोटो अपलोड करें",
+        "soil_btn": "🌱 मिट्टी नमी और छिड़काव सटीकता जानें",
+        "npk_title": "🧪 लक्षण और फसल अनुसार NPK समझ व प्राकृतिक उपाय",
+        "npk_sub": "बिना फोटो और API लागत के: फसल और दिखने वाले लक्षण चुनें — किस तत्व (N, P या K) की अधिक आवश्यकता है और कौन से प्राकृतिक उपाय उपयुक्त हैं तुरंत जानें।",
+        "npk_crop_lbl": "फसल चुनें:",
+        "npk_sym_lbl": "फसल/पौधे में दिखने वाले मुख्य लक्षण:",
+        "npk_btn": "🧪 NPK समझ और प्राकृतिक उपाय देखें",
+        "booster_title": "🚀 रोग प्रतिरोधक शक्तिवर्धक और उत्पादन बूस्टर",
+        "booster_sub": "केवल प्राकृतिक उपाय (2 से 3 सर्वश्रेष्ठ विकल्प): फसल की उम्र (दिनों) के अनुसार रोग प्रतिरोधक क्षमता और उत्पादन बूस्टर योजना — 15-लीटर पंप/1-बीघा माप, मौसम और पशु सुरक्षा सहित।",
+        "booster_crop_lbl": "फसल चुनें:",
+        "booster_age_lbl": "फसल की उम्र (दिनों में):",
+        "booster_goal_lbl": "मुख्य लक्ष्य:",
+        "booster_photo_lbl": "फसल की फोटो (वैकल्पिक — उम्र/हरियाली जांचने के लिए)",
+        "booster_btn": "⚡ प्राकृतिक बूस्टर योजना तैयार करें"
+    },
+    "en": {
+        "app_title": "🛡️ AI Krushi Kavach",
+        "app_sub": "Protector of Crop, Nature and Money through Natural Initiative",
+        "school_name": "Shri Chitrasar Primary School",
+        "school_addr": "Mo. Chitrasar, Tal. Kheda, Dist. Kheda",
+        "fair_title": "District-Level Science, Mathematics & Environment Exhibition : 2026-27",
+        "venue": "📍 Venue: Kathlal",
+        "main_topic_lbl": "Main Theme:",
+        "main_topic": "Science, Technology and Innovation for a Sustainable and Developed India",
+        "students_lbl": "👨‍🎓 Young Scientists:",
+        "student1": "1. Meghaben Dashrathbhai Sodhaparmar",
+        "student2": "2. Dimpalben Kanjibhai Thakor",
+        "guide_lbl": "👨‍🏫 Guide Teacher:",
+        "guide_name": "Cheyushbhai N Patel",
+        "loc": "📍 Live Location:",
+        "gps_hint": "📡 Tap the button to detect your exact live GPS location:",
+        "manual_loc_ph": "Edit location manually if needed:",
+        "photo": "📸 Take Crop/Plant Photo",
+        "help": "💡 For best diagnosis: Take 2-3 photos showing leaves, affected leaf, and whole plant.",
+        "btn_up": "Click here to upload photo",
+        "btn_scan": "🚀 Analyze Plant",
+        "scan_msg": "🔍 AI is scanning...",
+        "yt_title": "🎥 Direct YouTube Videos for Recommended Organic Remedies",
+        "dash": "🛠️ Farmer/Garden Helpline Dashboard",
+        "wa": "💬 Share on WhatsApp",
+        "wa_note": "(Note: Attach photo manually in WhatsApp)",
+        "agro": "📍 Nearby Agro/Nursery Store",
+        "call": "📞 Kisan Call Center",
+        "pm": "🌾 Crop Insurance (PMFBY)",
+        "dl": "📄 Save Report",
+        "audio": "🔊 Listen to Audio Report",
+        "visitors": "👁️ Total Visitors:",
+        "soil_q_title": "🌱 Would you also like to check your Soil Moisture?",
+        "soil_q_desc": "You already have the remedy and spraying guidance, and if you provide <b>Satellite Data + Soil Photo</b>, you can also estimate soil moisture — helping understand <b>Spray Accuracy</b> better. (This option is optional)",
+        "soil_exp": "🛰️📸 Check Soil Moisture (Satellite + Soil Photo)",
+        "soil_up": "Upload a photo of farm soil",
+        "soil_btn": "🌱 Check Soil Moisture & Spray Accuracy",
+        "npk_title": "🧪 Symptom & Crop-Based NPK Insight and Natural Remedies",
+        "npk_sub": "Zero extra photo/API cost: Select crop and visible symptoms to see which nutrient (N, P, or K) needs more focus and which natural remedies fit best.",
+        "npk_crop_lbl": "Select Crop:",
+        "npk_sym_lbl": "Main Symptoms Seen on Crop/Plant:",
+        "npk_btn": "🧪 View NPK Insight & Natural Remedies",
+        "booster_title": "🚀 Immunity & Yield Booster",
+        "booster_sub": "Natural remedies only (2 to 3 best options): Crop-age (days) based immunity and yield booster plan with 15L pump / 1-Bigha measurements, weather, and livestock safety.",
+        "booster_crop_lbl": "Select Crop:",
+        "booster_age_lbl": "Crop Age (in Days):",
+        "booster_goal_lbl": "Main Goal:",
+        "booster_photo_lbl": "Crop Photo (Optional — to check age/greenness)",
+        "booster_btn": "⚡ Generate Natural Booster Plan"
+    }
+}
+ui = ui_dict.get(target_lang_code, ui_dict["en"])
+
 # --- App Header ---
-st.markdown("""
+st.markdown(f"""
 <div class="app-header">
-    <h1>🛡️ AI કૃષિ કવચ</h1>
-    <p>પ્રાકૃતિકની પહેલથી પાક, પ્રકૃતિ અને પૈસાનો રક્ષક</p>
+    <h1>{ui['app_title']}</h1>
+    <p>{ui['app_sub']}</p>
 </div>
 """, unsafe_allow_html=True)
 
 # --- વિજ્ઞાન મેળાની વિગતો (જિલ્લા કક્ષા - સ્થળ: કઠલાલ, તારીખ વિના) ---
-st.markdown("""
+st.markdown(f"""
 <div class="info-card">
-    <div class="info-title">શ્રી ચિત્રાસર પ્રાથમિક શાળા</div>
-    <div class="info-text">મુ. ચિત્રાસર, તા. ખેડા, જી. ખેડા</div>
-    <div class="info-highlight">જિલ્લા કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭</div>
-    <div class="info-date-venue">📍 સ્થળ: કઠલાલ</div>
+    <div class="info-title">{ui['school_name']}</div>
+    <div class="info-text">{ui['school_addr']}</div>
+    <div class="info-highlight">{ui['fair_title']}</div>
+    <div class="info-date-venue">{ui['venue']}</div>
     <hr style='border: 1px dashed #e0e0e0; margin: 15px 0;'>
-    <div class="info-text"><b>મુખ્ય વિષય:</b> ટકાઉ અને વિકસિત ભારત માટે વિજ્ઞાન, ટેકનોલોજી અને ઈનોવેશન</div>
+    <div class="info-text"><b>{ui['main_topic_lbl']}</b> {ui['main_topic']}</div>
     <div style="display: flex; justify-content: space-around; flex-wrap: wrap; text-align: left; background: #f9fbe7; padding: 15px; border-radius: 10px; margin-top:15px;">
-        <div style="margin-bottom: 10px;"><b>👨‍🎓 બાળ વૈજ્ઞાનિકો:</b><br>૧. મેઘાબેન દશરથભાઈ સોઢાપરમાર<br>૨. ડિમ્પલબેન કાનજીભાઈ ઠાકોર</div>
-        <div><b>👨‍🏫 માર્ગદર્શક શિક્ષક:</b><br>ચેયુષભાઈ એન પટેલ</div>
+        <div style="margin-bottom: 10px;"><b>{ui['students_lbl']}</b><br>{ui['student1']}<br>{ui['student2']}</div>
+        <div><b>{ui['guide_lbl']}</b><br>{ui['guide_name']}</div>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -84,12 +278,11 @@ st.markdown("""
 try:
     API_KEY = st.secrets["OPENAI_API_KEY"]
 except:
-    st.error("⚠️ API Key મળતી નથી! કૃપા કરીને Streamlit ના સિક્યોરિટી સેટિંગમાં 'OPENAI_API_KEY' ઉમેરો.")
+    st.error("⚠️ API Key missing! Add 'OPENAI_API_KEY' in Streamlit secrets.")
     st.stop()
 
 # 🌟 સુધારેલી લાઈવ લોકેશન સિસ્ટમ (GPS + ઇન્ડિયા ફિલ્ટર) 🌟
 def get_location_from_coords(lat, lon):
-    """GPS ના અક્ષાંશ-રેખાંશ (lat, lon) પરથી ગામ/શહેરનું સાચું નામ મેળવે છે."""
     try:
         res = requests.get(
             f"https://api.bigdatacloud.net/data/reverse-geocode-client?latitude={lat}&longitude={lon}&localityLanguage=en",
@@ -120,7 +313,6 @@ def get_location_from_coords(lat, lon):
     return f"{lat:.4f}, {lon:.4f}"
 
 def get_auto_location():
-    """ફક્ત ભારતનું IP હોય તો જ સ્વીકારશે, નહીંતર અમેરિકા/ડલ્લાસના બદલે Kheda, Gujarat સેટ કરશે."""
     try:
         res = requests.get('https://ipapi.co/json/', timeout=3).json()
         if res.get('country_code') == 'IN' and res.get('city'):
@@ -136,7 +328,6 @@ def get_auto_location():
     return "Kheda, Gujarat"
 
 def resolve_coords_and_weather(location_text, lat=None, lon=None):
-    """Open-Meteo પરથી વરસાદની શક્યતા, હવાનો ભેજ (Humidity) અને સેટેલાઇટ Soil Moisture મેળવે છે."""
     cache_key = f"{location_text}_{lat}_{lon}"
     if st.session_state.get("weather_cache_key") == cache_key and st.session_state.get("weather_cache_data"):
         return st.session_state["weather_cache_data"]
@@ -150,7 +341,7 @@ def resolve_coords_and_weather(location_text, lat=None, lon=None):
         "temp": None,
         "wind": None,
         "sat_soil_pct": None,
-        "summary": "લોકેશનની ચોક્કસ હવામાન માહિતી હાલ ઉપલબ્ધ નથી."
+        "summary": "Weather details are currently unavailable for this location."
     }
 
     try:
@@ -190,13 +381,13 @@ def resolve_coords_and_weather(location_text, lat=None, lon=None):
                     avg_m3 = sum(valid_soil) / len(valid_soil)
                     sat_soil_pct = round(min(max(avg_m3 * 100 * 1.8, 5.0), 95.0), 1)
 
-            humidity_str = f"{curr_humidity}%" if curr_humidity is not None else "ઉપલબ્ધ નથી"
+            humidity_str = f"{curr_humidity}%" if curr_humidity is not None else "N/A"
             temp_str = f"{curr_temp}°C" if curr_temp is not None else "N/A"
             wind_str = f"{curr_wind} km/h" if curr_wind is not None else "N/A"
 
             summary = (
-                f"આજે વરસાદની શક્યતા {today_rain}% (આવતીકાલે {tomorrow_rain}%, 3 દિવસમાં મહત્તમ {max_rain}%), "
-                f"હાલ હવાનો ભેજ {humidity_str}, તાપમાન {temp_str} અને પવન {wind_str} છે."
+                f"Today rain probability {today_rain}% (tomorrow {tomorrow_rain}%, 3-day max {max_rain}%), "
+                f"current air humidity {humidity_str}, temperature {temp_str}, wind {wind_str}."
             )
             result_data = {
                 "lat": lat,
@@ -216,65 +407,159 @@ def resolve_coords_and_weather(location_text, lat=None, lon=None):
     st.session_state["weather_cache_data"] = result_data
     return result_data
 
-# 🧪 પાક મુજબ NPK માંથી કયું તત્વ વધુ જરૂરી રહે છે તેની પ્રાથમિક માર્ગદર્શિકા (કોઈ API કોલ વગર)
-CROP_NPK_PRIORITY = {
-    "મગફળી (Groundnut)": ("ફોસ્ફરસ (P) અને કેલ્શિયમ/પોટાશ (K)", "મૂળ, ફૂલ-ખંખર અને ડોડવા/શિંગના વિકાસ માટે ફોસ્ફરસ (P) અને પોટાશ (K) ની ભૂમિકા વધુ મહત્વની રહે છે; શરૂઆતની વૃદ્ધિ માટે હળવો નાઈટ્રોજન (N) પૂરતો રહે છે."),
-    "કઠોળ — તુવેર / મગ / અડદ / ચણા (Pulses)": ("ફોસ્ફરસ (P) અને પોટાશ (K)", "કઠોળ પાકમાં મૂળની ગાંઠો (Rhizobium) વાતાવરણનો નાઈટ્રોજન સ્થિર કરવામાં મદદ કરે છે; તેથી ફૂલ-શિંગ બનવા અને દાણા ભરાવા માટે ફોસ્ફરસ (P) અને પોટાશ (K) પર વધુ ધ્યાન રાખવું યોગ્ય રહે છે."),
-    "ઘઉં (Wheat)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "લીલાશ, ફૂટ/વૃદ્ધિ માટે નાઈટ્રોજન (N) અને દાણા ભરાવા/દાંડીની મજબૂતી માટે પોટાશ (K) તથા મૂળ માટે ફોસ્ફરસ (P) જરૂરી રહે છે."),
-    "કપાસ (Cotton)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "શાખા/વૃદ્ધિ માટે નાઈટ્રોજન (N) અને જીંડવા/ફૂલ ખરતું અટકાવવા તથા ગુણવત્તા માટે પોટાશ (K) ખૂબ મહત્વનો રહે છે."),
-    "ડાંગર (Paddy)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "કંટી/ફૂટ અને લીલાશ માટે નાઈટ્રોજન (N) તથા દાણાના ભરાવા અને રોગ-પ્રતિકાર માટે પોટાશ (K) વધુ અગત્યના રહે છે."),
-    "મકાઈ (Maize)": ("નાઈટ્રોજન (N) અને ફોસ્ફરસ (P)", "ઝડપી વૃદ્ધિ અને કંટીના વિકાસ માટે નાઈટ્રોજન (N) અને ફોસ્ફરસ (P) ની જરૂરિયાત વધુ રહે છે."),
-    "બાજરી (Millet)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "વૃદ્ધિ અને ડુંડા/દાણા ભરાવા માટે નાઈટ્રોજન (N) તથા ભેજ/તણાવ સામે ટકી રહેવા પોટાશ (K) ઉપયોગી રહે છે."),
-    "સોયાબીન (Soybean)": ("ફોસ્ફરસ (P) અને પોટાશ (K)", "શિંગ બનવા અને દાણા ભરાવા માટે ફોસ્ફરસ (P) અને પોટાશ (K) મહત્વના રહે છે."),
-    "એરંડા (Castor)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "માળ/શાખા વિકાસ અને બીજના તેલ/ભરાવા માટે નાઈટ્રોજન (N) અને પોટાશ (K) પર ધ્યાન આપવું યોગ્ય રહે છે."),
-    "શાકભાજી — ટામેટા / મરચાં / રીંગણ / ભીંડા / દૂધી-કારેલા": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "સતત ફૂલ-ફળ બેસવા અને ગુણવત્તા માટે નાઈટ્રોજન (N) અને પોટાશ (K) તથા મૂળ માટે ફોસ્ફરસ (P) સંતુલિત રીતે જરૂરી રહે છે."),
-    "અન્ય પાક / બાગાયત": ("નાઈટ્રોજન (N), ફોસ્ફરસ (P) અને પોટાશ (K)", "પાકના તબક્કા મુજબ વૃદ્ધિ માટે N, મૂળ/ફૂલ માટે P અને ફળ/દાણા/મજબૂતી માટે K જરૂરી રહે છે.")
+# 🧪 પાક મુજબ NPK પ્રાથમિકતા (ગુજરાતી, હિન્દી અને અંગ્રેજીમાં)
+CROP_NPK_PRIORITY_BY_LANG = {
+    "gu": {
+        "મગફળી (Groundnut)": ("ફોસ્ફરસ (P) અને પોટાશ (K)", "મૂળ, ફૂલ-ખંખર અને ડોડવા/શિંગના વિકાસ માટે ફોસ્ફરસ (P) અને પોટાશ (K) ની ભૂમિકા વધુ મહત્વની રહે છે."),
+        "કઠોળ — તુવેર / મગ / અડદ / ચણા (Pulses)": ("ફોસ્ફરસ (P) અને પોટાશ (K)", "મૂળની ગાંઠો નાઈટ્રોજન સ્થિર કરવામાં મદદ કરે છે; ફૂલ-શિંગ અને દાણા ભરાવા માટે P અને K પર વધુ ધ્યાન રાખવું યોગ્ય છે."),
+        "ઘઉં (Wheat)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "વૃદ્ધિ/લીલાશ માટે નાઈટ્રોજન (N) અને દાણા ભરાવા/દાંડીની મજબૂતી માટે પોટાશ (K) જરૂરી રહે છે."),
+        "કપાસ (Cotton)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "શાખા/વૃદ્ધિ માટે નાઈટ્રોજન (N) અને જીંડવા/ફૂલ ખરતું અટકાવવા પોટાશ (K) મહત્વનો રહે છે."),
+        "ડાંગર (Paddy)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "ફૂટ/લીલાશ માટે નાઈટ્રોજન (N) અને દાણાના ભરાવા માટે પોટાશ (K) જરૂરી રહે છે."),
+        "મકાઈ (Maize)": ("નાઈટ્રોજન (N) અને ફોસ્ફરસ (P)", "વૃદ્ધિ અને કંટીના વિકાસ માટે નાઈટ્રોજન (N) અને ફોસ્ફરસ (P) ની જરૂરિયાત વધુ રહે છે."),
+        "બાજરી (Millet)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "વૃદ્ધિ માટે નાઈટ્રોજન (N) અને ભેજ/તણાવ સામે ટકી રહેવા પોટાશ (K) ઉપયોગી રહે છે."),
+        "સોયાબીન (Soybean)": ("ફોસ્ફરસ (P) અને પોટાશ (K)", "શિંગ બનવા અને દાણા ભરાવા માટે ફોસ્ફરસ (P) અને પોટાશ (K) મહત્વના રહે છે."),
+        "એરંડા (Castor)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "માળ/શાખા વિકાસ અને બીજના ભરાવા માટે નાઈટ્રોજન (N) અને પોટાશ (K) પર ધ્યાન આપવું યોગ્ય રહે છે."),
+        "શાકભાજી (Vegetables)": ("નાઈટ્રોજન (N) અને પોટાશ (K)", "સતત ફૂલ-ફળ બેસવા અને ગુણવત્તા માટે નાઈટ્રોજન (N) અને પોટાશ (K) જરૂરી રહે છે.")
+    },
+    "hi": {
+        "मूंगफली (Groundnut)": ("फॉस्फोरस (P) और पोटाश (K)", "जड़, फूल-खंखर और फली/दाने के विकास के लिए फॉस्फोरस (P) और पोटाश (K) अधिक महत्वपूर्ण रहते हैं।"),
+        "दलहन — तुअर / मूंग / उड़द / चना (Pulses)": ("फॉस्फोरस (P) और पोटाश (K)", "जड़ की ग्रंथियां नाइट्रोजन स्थिर करती हैं; फूल-फली और दाना भराव के लिए P और K पर अधिक ध्यान देना उचित है।"),
+        "गेहूं (Wheat)": ("नाइट्रोजन (N) और पोटाश (K)", "वृद्धि/हरियाली के लिए नाइट्रोजन (N) और दाना भराव/मजबूती के लिए पोटाश (K) आवश्यक है।"),
+        "कपास (Cotton)": ("नाइट्रोजन (N) और पोटाश (K)", "शाखा/वृद्धि के लिए नाइट्रोजन (N) और फल/फूल झड़ने से बचाने व गुणवत्ता के लिए पोटाश (K) महत्वपूर्ण है।"),
+        "धान (Paddy)": ("नाइट्रोजन (N) और पोटाश (K)", "कल्ले/हरियाली के लिए नाइट्रोजन (N) और दाना भराव के लिए पोटाश (K) आवश्यक है।"),
+        "मक्का (Maize)": ("नाइट्रोजन (N) और फॉस्फोरस (P)", "वृद्धि और भुट्टे के विकास के लिए नाइट्रोजन (N) और फॉस्फोरस (P) की आवश्यकता अधिक रहती है।"),
+        "बाजरा (Millet)": ("नाइट्रोजन (N) और पोटाश (K)", "वृद्धि के लिए नाइट्रोजन (N) और तनाव सहनशीलता के लिए पोटाश (K) उपयोगी है।"),
+        "सोयाबीन (Soybean)": ("फॉस्फोरस (P) और पोटाश (K)", "फली बनने और दाना भराव के लिए फॉस्फोरस (P) और पोटाश (K) महत्वपूर्ण हैं।"),
+        "अरंडी (Castor)": ("नाइट्रोजन (N) और पोटाश (K)", "शाखा विकास और बीज भराव के लिए नाइट्रोजन (N) और पोटाश (K) पर ध्यान देना उचित है।"),
+        "सब्जियां (Vegetables)": ("नाइट्रोजन (N) और पोटाश (K)", "लगातार फूल-फल बनने और गुणवत्ता के लिए नाइट्रोजन (N) और पोटाश (K) आवश्यक हैं।")
+    },
+    "en": {
+        "Groundnut": ("Phosphorus (P) and Potash (K)", "P and K play a key role in root growth, pegging/flowering, and pod filling."),
+        "Pulses — Pigeon Pea / Mung / Urad / Gram": ("Phosphorus (P) and Potash (K)", "Root nodules support nitrogen fixation; focus more on P and K for pod set and grain filling."),
+        "Wheat": ("Nitrogen (N) and Potash (K)", "N supports vegetative growth/greenness, while K supports grain filling and stem strength."),
+        "Cotton": ("Nitrogen (N) and Potash (K)", "N supports canopy growth, while K helps boll retention and fiber/seed quality."),
+        "Paddy": ("Nitrogen (N) and Potash (K)", "N supports tillering/greenness, and K supports grain filling and stress resilience."),
+        "Maize": ("Nitrogen (N) and Phosphorus (P)", "N and P are especially important for early vigor and cob development."),
+        "Millet": ("Nitrogen (N) and Potash (K)", "N supports growth and K supports moisture/heat stress resilience."),
+        "Soybean": ("Phosphorus (P) and Potash (K)", "P and K are key for pod formation and seed filling."),
+        "Castor": ("Nitrogen (N) and Potash (K)", "N and K support spike/branch growth and seed filling."),
+        "Vegetables": ("Nitrogen (N) and Potash (K)", "N and K support continuous flowering, fruiting, and produce quality.")
+    }
 }
 
-def build_symptom_npk_advice(crop_name, symptom_choice):
-    """લક્ષણો અને પસંદ કરેલા પાક પરથી NPK ઊણપનો ખ્યાલ અને પ્રાકૃતિક ઉપાયો આપે છે (Zero API Cost)."""
-    top_elem, crop_note = CROP_NPK_PRIORITY.get(
-        crop_name,
-        ("નાઈટ્રોજન (N), ફોસ્ફરસ (P) અને પોટાશ (K)", "પાકના તબક્કા મુજબ સંતુલિત પોષણ જરૂરી રહે છે.")
-    )
+def build_symptom_npk_advice(crop_name, symptom_choice, lang_code):
+    crop_map = CROP_NPK_PRIORITY_BY_LANG.get(lang_code, CROP_NPK_PRIORITY_BY_LANG["en"])
+    top_elem, crop_note = crop_map.get(crop_name, ("N, P, K", "Balanced nutrition matters across growth stages."))
 
-    if "નાઈટ્રોજન" in symptom_choice or "પીળાશ" in symptom_choice or "ધીમી" in symptom_choice:
+    if lang_code == "hi":
+        if "नाइट्रोजन" in symptom_choice or "पीलापन" in symptom_choice:
+            def_title = "नाइट्रोजन (N) की संभावित कमी का संकेत"
+            def_reason = "पुरानी पत्तियों में पीलापन या धीमी बढ़वार नाइट्रोजन (N) की कमी का संकेत हो सकता है।"
+            remedies = (
+                "1. **जीवामृत:** 15 लीटर पंप में 1–1.5 लीटर छना जीवामृत (1 बीघा = 3 पंप = 45 लीटर पानी में कुल 3–4.5 लीटर)।\n"
+                "2. **पंचगव्य / गोमूत्र घोल:** 15 लीटर पंप में 250–300 मिली पंचगव्य या 500 मिली छना गोमूत्र (1 बीघा = 3 पंप अनुसार कुल मात्रा)।"
+            )
+        elif "फॉस्फोरस" in symptom_choice or "जड़" in symptom_choice:
+            def_title = "फॉस्फोरस (P) की संभावित कमी का संकेत"
+            def_reason = "कमजोर जड़ विकास या फूल/फली बनने में देरी फॉस्फोरस (P) की कमी का संकेत हो सकता है।"
+            remedies = (
+                "1. **PSB + अच्छी सड़ी गोबर खाद/कम्पोस्ट:** जड़ व पोषण उपलब्धता के लिए PSB और जैविक खाद दें।\n"
+                "2. **जीवामृत:** 15 लीटर पंप में 1 लीटर जीवामृत (1 बीघा = 3 पंप = 45 लीटर पानी में कुल 3 लीटर)।"
+            )
+        elif "पोटाश" in symptom_choice or "भराव" in symptom_choice:
+            def_title = "पोटाश (K) की संभावित कमी का संकेत"
+            def_reason = "दाना/फली भराव कम होना या डंठल कमजोर होना पोटाश (K) की कमी का संकेत हो सकता है।"
+            remedies = (
+                "1. **शुद्ध लकड़ी/वनस्पति की राख (उचित मात्रा में):** क्षारीय/खारी मिट्टी में अधिक राख से बचते हुए नियंत्रित मात्रा में उपयोग करें।\n"
+                "2. **पंचगव्य / प्राकृतिक बायो-पोटाश टॉनिक:** 15 लीटर पंप में 250–300 मिली पंचगव्य (1 बीघा = 3 पंप अनुसार कुल मात्रा)।"
+            )
+        else:
+            def_title = "N, P, K संतुलन और प्राथमिक लक्षण समझ"
+            def_reason = "लक्षणों के अनुसार N, P और K का संतुलित प्राकृतिक प्रबंधन करें।"
+            remedies = (
+                "1. **जीवामृत:** 15 लीटर पंप में 1 लीटर (1 बीघा = 3 पंप में कुल 3 लीटर)।\n"
+                "2. **पंचगव्य:** 15 लीटर पंप में 250 मिली (1 बीघा = 3 पंप में कुल 750 मिली)।"
+            )
+        return (
+            f"**फसल:** {crop_name}\n\n"
+            f"**इस फसल में सामान्यतः अधिक ध्यान देने योग्य तत्व:** **{top_elem}** — {crop_note}\n\n"
+            f"**{def_title}:** {def_reason}\n\n"
+            f"**प्राकृतिक उपाय (15 लीटर पंप और 1 बीघा = 24 गुंठा अनुसार):**\n{remedies}\n\n"
+            f"*नोट: यह लक्षणों पर आधारित त्वरित अनुमान है; सटीक मिट्टी जांच के लिए कृषि केंद्र/लैब से संपर्क करें।*"
+        )
+
+    if lang_code == "en":
+        if "Nitrogen" in symptom_choice or "Yellowing" in symptom_choice:
+            def_title = "Possible Nitrogen (N) Deficiency Signal"
+            def_reason = "Older leaf yellowing or slow growth can indicate low Nitrogen (N)."
+            remedies = (
+                "1. **Jeevamrut:** 1–1.5 L strained Jeevamrut per 15L pump (3 pumps = 45L water per Bigha -> 3–4.5 L total).\n"
+                "2. **Panchagavya / Filtered Cow Urine:** 250–300 ml Panchagavya or 500 ml filtered cow urine per 15L pump."
+            )
+        elif "Phosphorus" in symptom_choice or "Root" in symptom_choice:
+            def_title = "Possible Phosphorus (P) Deficiency Signal"
+            def_reason = "Weak root growth or delayed flowering/pod set can indicate low Phosphorus (P)."
+            remedies = (
+                "1. **PSB + Well-decomposed Compost/FYM:** Supports phosphorus availability and root development.\n"
+                "2. **Jeevamrut:** 1 L per 15L pump (3 pumps = 45L water per Bigha -> 3 L total)."
+            )
+        elif "Potash" in symptom_choice or "Filling" in symptom_choice:
+            def_title = "Possible Potash (K) Deficiency Signal"
+            def_reason = "Poor grain/pod filling or weak stems can indicate low Potash (K)."
+            remedies = (
+                "1. **Clean Wood/Plant Ash (Controlled Amount):** Avoid excess ash on alkaline/saline soils.\n"
+                "2. **Panchagavya / Natural Bio-Potash Tonic:** 250–300 ml per 15L pump (scaled across 3 pumps per Bigha)."
+            )
+        else:
+            def_title = "N, P, K Balance & Symptom Note"
+            def_reason = "Review N, P, and K needs alongside crop stage and soil health."
+            remedies = (
+                "1. **Jeevamrut:** 1 L per 15L pump (3 L across 3 pumps per Bigha).\n"
+                "2. **Panchagavya:** 250 ml per 15L pump (750 ml across 3 pumps per Bigha)."
+            )
+        return (
+            f"**Crop:** {crop_name}\n\n"
+            f"**Higher-priority nutrient focus for this crop:** **{top_elem}** — {crop_note}\n\n"
+            f"**{def_title}:** {def_reason}\n\n"
+            f"**Natural Remedies (per 15L Pump & 1 Bigha = 24 Gundha):**\n{remedies}\n\n"
+            f"*Note: This is a preliminary symptom-based guide, not a substitute for laboratory soil testing.*"
+        )
+
+    # Default Gujarati ("gu")
+    if "નાઈટ્રોજન" in symptom_choice or "પીળાશ" in symptom_choice:
         def_title = "નાઈટ્રોજન (N) ની સંભવિત ઊણપનો ખ્યાલ"
-        def_reason = "જૂના પાંદડામાં પીળાશ, છોડની વૃદ્ધિ ધીમી પડવી કે ઝાંખી લીલાશ એ સામાન્ય રીતે **નાઈટ્રોજન (N)** ની ઘટનો સંકેત હોઈ શકે છે."
+        def_reason = "જૂના પાંદડામાં પીળાશ, વૃદ્ધિ ધીમી પડવી કે ઝાંખી લીલાશ એ નાઈટ્રોજન (N) ની ઘટનો સંકેત હોઈ શકે છે."
         remedies = (
-            "1. **જીવામૃત (દ્રાવણ / પિયત અથવા છંટકાવ):** ૧૫ લિટર પંપમાં ૧ થી ૧.૫ લિટર ગાળેલું જીવામૃત (૧ વીઘા = ૨૪ ગુંઠા માટે ૩ પંપ = ૪૫ લિટર પાણીમાં કુલ ૩ થી ૪.૫ લિટર જીવામૃત).\n"
-            "2. **પંચગવ્ય / ગૌમૂત્ર આધારિત ટોનિક:** ૧૫ લિટર પંપમાં ૨૫૦–૩૦૦ મિલી પંચગવ્ય અથવા ૫૦૦ મિલી ગાળેલું ગૌમૂત્ર (૧ વીઘા માટે ૩ પંપ મુજબ કુલ માપ).\n"
-            "3. **કઠોળ આંતરપાક / સેન્દ્રિય ખાતર:** જમીનમાં સેન્દ્રિય તત્વ વધારવા સારું કોહવાયેલું છાણિયું ખાતર કે લીલો પડવાશ અપનાવો."
+            "1. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧–૧.૫ લિટર ગાળેલું જીવામૃત (૧ વીઘા = ૨૪ ગુંઠા માટે ૩ પંપ = ૪૫ લિટર પાણીમાં કુલ ૩–૪.૫ લિટર).\n"
+            "2. **પંચગવ્ય / ગૌમૂત્ર દ્રાવણ:** ૧૫ લિટર પંપમાં ૨૫૦–૩૦૦ મિલી પંચગવ્ય અથવા ૫૦૦ મિલી ગાળેલું ગૌમૂત્ર (૧ વીઘા = ૩ પંપ મુજબ)."
         )
-    elif "ફોસ્ફરસ" in symptom_choice or "મૂળ" in symptom_choice or "ફૂલ" in symptom_choice or "શિંગ" in symptom_choice:
+    elif "ફોસ્ફરસ" in symptom_choice or "મૂળ" in symptom_choice:
         def_title = "ફોસ્ફરસ (P) ની સંભવિત ઊણપનો ખ્યાલ"
-        def_reason = "નબળો મૂળ વિકાસ, ઠીંગણો છોડ, જાંબલી/ઘેરી ઝાંય કે ફૂલ/શિંગ/ખંખર બનવામાં વિલંબ એ **ફોસ્ફરસ (P)** ની ઘટનો સંકેત હોઈ શકે છે."
+        def_reason = "નબળો મૂળ વિકાસ કે ફૂલ/શિંગ/ખંખર બનવામાં વિલંબ એ ફોસ્ફરસ (P) ની ઘટનો સંકેત હોઈ શકે છે."
         remedies = (
-            "1. **PSB (સ્ફુરદ્રાવક જીવાણુ) + સારું કમ્પોસ્ટ/ઘનજીવામૃત:** જમીનમાં બંધાયેલા ફોસ્ફરસને છોડને ઉપલબ્ધ કરાવવા PSB કલ્ચર અને સારી રીતે કોહવાયેલું સેન્દ્રિય ખાતર આપો.\n"
-            "2. **જીવામૃત + છાણિયું ખાતર:** ૧૫ લિટર પંપમાં ૧ લિટર જીવામૃત (૧ વીઘા = ૩ પંપ = ૪૫ લિટર પાણીમાં કુલ ૩ લિટર જીવામૃત) અને મૂળ પાસે ભેજ જાળવો."
+            "1. **PSB + સારું કમ્પોસ્ટ / છાણિયું ખાતર:** ફોસ્ફરસની ઉપલબ્ધતા અને મૂળના વિકાસ માટે PSB અને સેન્દ્રિય ખાતર આપો.\n"
+            "2. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર જીવામૃત (૧ વીઘા = ૩ પંપ = ૪૫ લિટર પાણીમાં કુલ ૩ લિટર)."
         )
-    elif "પોટાશ" in symptom_choice or "ભરાવો" in symptom_choice or "નબળી દાંડી" in symptom_choice:
+    elif "પોટાશ" in symptom_choice or "ભરાવો" in symptom_choice:
         def_title = "પોટાશ (K) ની સંભવિત ઊણપનો ખ્યાલ"
-        def_reason = "દાણા/કંટી/ડોડવા/શિંગ/ફળના ભરાવામાં ઘટાડો, દાંડી નબળી પડવી કે રોગ સામે પ્રતિકાર ઘટવો એ **પોટાશ (K)** ની ઘટનો સંકેત હોઈ શકે છે."
+        def_reason = "દાણા/શિંગ/ડોડવા/ફળના ભરાવામાં ઘટાડો કે દાંડી નબળી પડવી એ પોટાશ (K) ની ઘટનો સંકેત હોઈ શકે છે."
         remedies = (
-            "1. **શુદ્ધ લાકડાની / વનસ્પતિની રાખ (Wood/Plant Ash — યોગ્ય માપમાં):** પોટાશના પ્રાકૃતિક સ્ત્રોત તરીકે નિયંત્રિત માત્રામાં વાપરો (ક્ષારીય/ભારે જમીનમાં વધુ પડતી રાખ ટાળવી).\n"
-            "2. **પ્રાકૃતિક બાયો-પોટાશ ટોનિક / પંચગવ્ય:** ૧૫ લિટર પંપમાં ૨૫૦–૩૦૦ મિલી પંચગવ્ય અથવા વનસ્પતિ આધારિત ફર્મેન્ટેડ ટોનિક (૧ વીઘા = ૩ પંપ = ૪૫ લિટર પાણી મુજબ)."
+            "1. **શુદ્ધ લાકડાની / વનસ્પતિની રાખ (યોગ્ય માપમાં):** ક્ષારીય/ભારે જમીનમાં વધુ પડતી રાખ ટાળી નિયંત્રિત માત્રામાં વાપરો.\n"
+            "2. **પંચગવ્ય / પ્રાકૃતિક બાયો-પોટાશ ટોનિક:** ૧૫ લિટર પંપમાં ૨૫૦–૩૦૦ મિલી પંચગવ્ય (૧ વીઘા = ૩ પંપ મુજબ)."
         )
     else:
         def_title = "N, P, K સંતુલન અને પ્રાથમિક લક્ષણ ખ્યાલ"
-        def_reason = "પસંદ કરેલા લક્ષણો મુજબ શરૂઆતમાં **N (વૃદ્ધિ), P (મૂળ/ફૂલ) અને K (ભરાવો/મજબૂતી)** ત્રણેયનો લક્ષણ-આધારિત તાળમેળ તપાસવો યોગ્ય રહે છે."
+        def_reason = "લક્ષણો મુજબ N, P અને K નો સંતુલિત પ્રાકૃતિક અભિગમ રાખવો યોગ્ય રહે છે."
         remedies = (
-            "1. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર જીવામૃત (૧ વીઘા = ૩ પંપ = ૪૫ લિટર પાણીમાં કુલ ૩ લિટર).\n"
-            "2. **પંચગવ્ય:** ૧૫ લિટર પંપમાં ૨૫૦ મિલી પંચગવ્ય (૧ વીઘા = ૩ પંપ મુજબ કુલ ૭૫૦ મિલી).\n"
-            "3. **PSB / સેન્દ્રિય ખાતર:** મૂળ અને ભરાવાના તબક્કા માટે સેન્દ્રિય ખાતર અને PSB નો ઉપયોગ કરો."
+            "1. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર (૧ વીઘા = ૩ પંપમાં કુલ ૩ લિટર).\n"
+            "2. **પંચગવ્ય:** ૧૫ લિટર પંપમાં ૨૫૦ મિલી (૧ વીઘા = ૩ પંપમાં કુલ ૭૫૦ મિલી)."
         )
-
     return (
         f"**પાક:** {crop_name}\n\n"
-        f"**આ પાકમાં સામાન્ય રીતે કયું તત્વ વધુ જરૂરી રહે છે?** **{top_elem}** — {crop_note}\n\n"
+        f"**આ પાકમાં સામાન્ય રીતે વધુ ધ્યાન રાખવા જેવું તત્વ:** **{top_elem}** — {crop_note}\n\n"
         f"**{def_title}:** {def_reason}\n\n"
         f"**પ્રાકૃતિક ઉપાયો (૧૫ લિટર પંપ અને ૧ વીઘા = ૨૪ ગુંઠા મુજબ):**\n{remedies}\n\n"
-        f"*નોંધ: આ લક્ષણો પરથી ઝડપી પ્રાથમિક ખ્યાલ છે; ચોક્કસ માટી પરીક્ષણ માટે નજીકના કૃષિ કેન્દ્ર/લેબનો સંપર્ક કરવો.*"
+        f"*નોંધ: આ લક્ષણો પરથી ઝડપી પ્રાથમિક ખ્યાલ છે; ચોક્કસ માટી પરીક્ષણ માટે કૃષિ કેન્દ્ર/લેબનો સંપર્ક કરવો.*"
     )
 
 if 'live_location' not in st.session_state:
@@ -300,65 +585,6 @@ if 'booster_result' not in st.session_state:
 if 'npk_result' not in st.session_state:
     st.session_state.npk_result = None
 
-# 🌟 ભાષા પસંદગી 🌟
-languages = {
-    "ગુજરાતી (Gujarati)": "gu", "हिंदी (Hindi)": "hi", "मराठी (Marathi)": "mr", "বাংলা (Bengali)": "bn",
-    "తెలుగు (Telugu)": "te", "தமிழ் (Tamil)": "ta", "ಕನ್ನಡ (Kannada)": "kn", "ଓଡ଼ିଆ (Odia)": "or",
-    "മലയാളം (Malayalam)": "ml", "ਪੰਜਾਬੀ (Punjabi)": "pa", "English": "en"
-}
-selected_lang = st.selectbox("તમારી ભાષા પસંદ કરો (Select Language):", list(languages.keys()), label_visibility="collapsed")
-target_lang_code = languages[selected_lang]
-target_lang_name = selected_lang.split(' ')[0]
-
-how_to_make_phrase_map = {
-    "gu": "કેવી રીતે બનાવવું",
-    "hi": "कैसे बनाएं",
-    "mr": "कसे बनवायचे",
-    "bn": "কীভাবে তৈরি করবেন",
-    "te": "ఎలా తయారు చేయాలి",
-    "ta": "எப்படி செய்வது",
-    "kn": "ಹೇಗೆ ತಯಾರಿಸುವುದು",
-    "or": "କିପରି ପ୍ରସ୍ତୁତ କରିବେ",
-    "ml": "എങ്ങനെ ഉണ്ടാക്കാം",
-    "pa": "ਕਿਵੇਂ ਬਣਾਈਏ",
-    "en": "how to make"
-}
-how_to_make_phrase = how_to_make_phrase_map.get(target_lang_code, "how to make")
-
-ui_dict = {
-    "gu": {
-        "loc": "📍 લાઈવ લોકેશન:", "gps_hint": "📡 સાચું લાઈવ GPS લોકેશન મેળવવા બાજુના બટન પર ક્લિક કરો:",
-        "photo": "📸 પાક/છોડનો ફોટો પાડો", "help": "💡 શ્રેષ્ઠ નિદાન માટે: પાંદડા દેખાતા હોય તેવા બીમાર પાંદડાનો અને આખા છોડનો એમ ૨-૩ ફોટા પાડો.",
-        "btn_up": "અહીં ક્લિક કરી ફોટો પાડો", "btn_scan": "🚀 વિશ્લેષણ કરો", "scan_msg": "🔍 AI સ્કેન કરી રહ્યું છે...",
-        "yt_title": "🎥 સૂચવેલી પ્રાકૃતિક દવા બનાવવાના સીધા YouTube વિડિયો",
-        "dash": "🛠️ ખેડૂત/ગાર્ડન હેલ્પલાઇન ડેશબોર્ડ", "wa": "💬 WhatsApp માં શેર કરો",
-        "wa_note": "(નોંધ: ફોટો તમારે જાતે એટેચ કરવો પડશે)", "agro": "📍 નજીકનો એગ્રો/નર્સરી સ્ટોર",
-        "call": "📞 કિસાન કોલ સેન્ટર", "pm": "🌾 પાક વીમા યોજના", "dl": "📄 રિપોર્ટ સેવ કરો",
-        "audio": "🔊 ઓડિયો રિપોર્ટ સાંભળો", "visitors": "👁️ કુલ મુલાકાતીઓ:"
-    },
-    "hi": {
-        "loc": "📍 लाइव लोकेशन:", "gps_hint": "📡 सटीक लाइव GPS लोकेशन के लिए बटन पर क्लिक करें:",
-        "photo": "📸 फसल/पौधे की फोटो लें", "help": "💡 सर्वोत्तम निदान के लिए: पत्तों सहित बीमार पत्ते और पूरे पौधे की 2-3 फोटो लें।",
-        "btn_up": "फोटो अपलोड करने के लिए क्लिक करें", "btn_scan": "🚀 विश्लेषण करें", "scan_msg": "🔍 AI स्कैन कर रहा है...",
-        "yt_title": "🎥 सुझाई गई प्राकृतिक दवा बनाने के सीधे YouTube वीडियो",
-        "dash": "🛠️ हेल्पलाइन डैशबोर्ड", "wa": "💬 WhatsApp पर शेयर करें",
-        "wa_note": "(नोट: फोटो आपको खुद अटैच करना होगा)", "agro": "📍 नजदीकी एग्रो/नर्सरी स्टोर",
-        "call": "📞 किसान कॉल सेंटर", "pm": "🌾 फसल बीमा योजना", "dl": "📄 रिपोर्ट सेव करें",
-        "audio": "🔊 ऑडियो रिपोर्ट सुनें", "visitors": "👁️ कुल विज़िटर:"
-    },
-    "en": {
-        "loc": "📍 Live Location:", "gps_hint": "📡 Tap the button to detect your exact live GPS location:",
-        "photo": "📸 Take Crop/Plant Photo", "help": "💡 For best diagnosis: Take 2-3 photos showing leaves, affected leaf, and whole plant.",
-        "btn_up": "Click here to upload photo", "btn_scan": "🚀 Analyze Plant", "scan_msg": "🔍 AI is scanning...",
-        "yt_title": "🎥 Direct YouTube Videos for Recommended Organic Remedies",
-        "dash": "🛠️ Action Dashboard", "wa": "💬 Share on WhatsApp",
-        "wa_note": "(Note: Attach photo manually in WhatsApp)", "agro": "📍 Find Agro/Nursery Store",
-        "call": "📞 Kisan Call Center", "pm": "🌾 Crop Insurance (PMFBY)", "dl": "📄 Save Report",
-        "audio": "🔊 Enable Audio Report", "visitors": "👁️ Total Visitors:"
-    }
-}
-ui = ui_dict.get(target_lang_code, ui_dict["en"])
-
 st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
 
 # 📡 લાઈવ GPS બટન સેક્શન
@@ -378,7 +604,7 @@ if HAS_GEOLOCATION:
             st.session_state.live_location = get_location_from_coords(lat, lon)
 
 st.success(f"{ui['loc']} **{st.session_state.live_location}**")
-manual_loc = st.text_input("જો લોકેશનમાં ભૂલ હોય તો અહીં સુધારો:", value=st.session_state.live_location, label_visibility="collapsed")
+manual_loc = st.text_input(ui['manual_loc_ph'], value=st.session_state.live_location, label_visibility="collapsed")
 if manual_loc != st.session_state.live_location:
     st.session_state.live_location = manual_loc
     st.session_state.live_lat = None
@@ -440,62 +666,50 @@ if uploaded_files:
         CRITICAL INSTRUCTION: You are an Expert Agriculture Scientist participating in a District-Level School Science Fair Demonstration (Kathlal).
 
         STRICT VALIDATION GUARDRAIL (MUST CHECK FIRST BEFORE ANY ANALYSIS):
-        Inspect ALL provided images carefully. To perform crop/plant disease & remedy analysis, the image MUST clearly show a living/growing crop or plant WITH LEAVES (પાંદડા અને છોડ સાથે પાંદડા સ્પષ્ટ દેખાવા જ જોઈએ).
+        Inspect ALL provided images carefully. To perform crop/plant disease & remedy analysis, the image MUST clearly show a living/growing crop or plant WITH LEAVES.
         REJECT AND DO NOT ANALYZE (output NO disease diagnosis, NO remedies, NO medicines, and NO [YT_SEARCH:] tag) if the image is ANY of the following:
-        1. Bare wood, cut timber/log, tree trunk/stump, or dry leafless stick/twig WITHOUT clear leaves (ખાલી લાકડાનો કે ઠૂંઠાનો ફોટો / પાંદડા વગરનો ભાગ).
-        2. Human skin, hand, face, arm, leg, or any part of a human body (સ્કિન / માનવ શરીરનો ફોટો).
-        3. A photo of a mobile/computer screen, UI, screenshot, cartoon, toy, document, or completely non-plant object (સ્ક્રીન કે અન્ય કોઈ બિન-ખેતી વસ્તુનો ફોટો).
+        1. Bare wood, cut timber/log, tree trunk/stump, or dry leafless stick/twig WITHOUT clear leaves.
+        2. Human skin, hand, face, arm, leg, or any part of a human body.
+        3. A photo of a mobile/computer screen, UI, screenshot, cartoon, toy, document, or completely non-plant object.
 
         If REJECTED by the guardrail above:
         Start the response with `[GUARDRAIL_BLOCKED]` on the first line, followed by a clear, firm, polite notice in {target_lang_name} explaining that analysis is NOT provided for bare wood/stumps without leaves, human skin, screens, or unrelated objects, and instruct the user to upload a clear photo of a crop/plant WITH leaves.
 
         ONLY IF the image clearly shows a crop/plant WITH leaves:
         Analyze ALL provided images together. Determine if it is a 'Farm Crop' or 'Home/Garden Plant'.
-        Provide response STRICTLY and HIGHLY DETAILED in {target_lang_name} language. 
-        
+        Write the ENTIRE response purely in {target_lang_name} language (do not mix Gujarati words when responding in Hindi or English).
+
         FORMATTING: Use proper Markdown Headings (###) and clean bullet points.
-        
-        ### ૧. પાક/છોડ અને રોગની સંપૂર્ણ ઓળખ: 
-        (Provide accurate name of the crop/plant and exact disease/pest/deficiency. Classify clearly whether it is: Fungal / Bacterial / Viral / Sucking Pest / Chewing Pest / Nutrient Deficiency. Detail the exact symptoms visible on the leaf.)
-        
-        ### ૨. રોગની અસર, તબક્કો (Stage) અને ચેતવણી (Severity %): 
-        (Provide exact percentage of damage. IF initial stage, give STRICT WARNING to treat immediately. If Farm Crop damage >= 80%, advise PMFBY).
-        
-        ### ૩. હવામાન, ભેજ અને છંટકાવનો શ્રેષ્ઠ સમય ({st.session_state.live_location}):
-        ({weather_details}
-        Clearly state:
-        - વરસાદની શક્યતા (Rain probability) અને હવામાં ભેજ (Humidity %) ની સ્થિતિ.
-        - જીવામૃત, નીમાસ્ત્ર, લીંબડાસ્ત્ર, ખાટી છાશ અને હિંગના સ્પ્રે કે અન્ય દવા છાંટવા માટે "હવે છાંટવું યોગ્ય છે કે ટાળવું" અને સૌથી વધુ અસરકારક (Most Effective) સમય કયો રહેશે.)
-        
-        ### ૪. રોગ મુજબ સચોટ પ્રાકૃતિક/ઓર્ગેનિક ખેતી ઉપાય (છંટકાવની રીત અને ૧ વીઘાના માપ સાથે):
-        STRICT SCIENTIFIC MATCHING RULE (DO NOT REPEAT GENERIC REMEDIES FOR EVERY DISEASE):
-        Select ONLY 2 to 3 organic remedies that are SCIENTIFICALLY EFFECTIVE specifically for the exact problem identified in Section 1. DO NOT suggest irrelevant remedies just to fill space:
-        - If FUNGAL disease (blight, leaf spot, powdery mildew, rust, rot): Choose from ખાટી છાશ (તાંબાના વાસણમાં રાખેલી), સુંઠાસ્ત્ર, ટ્રાઇકોડર્મા વિરિડી (Trichoderma viride), ગૌમૂત્ર + ખાટી છાશ, હિંગ-હળદર-છાશનું દ્રાવણ. (Do NOT recommend Brahmastra/Agniastra for fungus).
-        - If SUCKING PESTS (aphids/મોલોમશી, thrips/થ્રિપ્સ, whitefly/સફેદ માખી, jassids/તડતડિયા, mites/પાનકથીરી): Choose from નીમાસ્ત્ર, લીમડાનું તેલ (Neem Oil 1500 ppm), દશપર્ણી અર્ક, ગૌમૂત્ર + છાશ + તમાકુ/મરચાનું દ્રાવણ, પીળા/ભૂરા ચીકણા પિંજરા (Sticky Traps).
-        - If CHEWING PESTS / CATERPILLARS / BORERS (ઈયળ, પાંદડા કાપતી જીવાત): Choose from બ્રહ્માસ્ત્ર, અગ્નિઅસ્ત્ર, દશપર્ણી અર્ક, લીંબોળીનો અર્ક (NSKE 5%), બ્યુવેરિયા બાસિયાના (Beauveria bassiana) / Bt પાવડર.
-        - If NUTRIENT DEFICIENCY / YELLOWING / WEAK GROWTH (પોષક તત્વોની ઊણપ, પીળાશ, નબળી વૃદ્ધિ): Choose from જીવામૃત (ONLY recommend Jeevamrut when growth/nutrition/immunity/soil health is actually needed!), પંચગવ્ય, ઘનજીવામૃત, ખાટી છાશ + ગોળનું ટોનિક.
-        - If VIRAL / BACTERIAL disease (કોકડવા/Leaf Curl, Mosaic, Bacterial Blight): Advise removing severely infected leaves/plants + controlling vector insects (using નીમાસ્ત્ર / લીમડાનું તેલ) + હળદર-હિંગ-ખાટી છાશ કે સ્યુડોમોનાસ (Pseudomonas fluorescens).
 
-        MANDATORY DETAIL FORMAT UNDER EVERY SINGLE REMEDY LISTED IN SECTION 4:
-        For EACH remedy you recommend, you MUST write these exact bullet points directly underneath its name:
-        - **બનાવવાની રીત અને ૧૫ લિટર પંપનું માપ:** Exact step-by-step preparation and exact quantity to mix in ONE 15-liter spray pump (if it is an indoor/potted home plant, give 1-liter spray bottle measurement instead).
-        - **છંટકાવ કેવી રીતે અને ક્યારે કરવો:** Exact practical spraying method (e.g., filter cleanly with cotton cloth so pump nozzle doesn't clog, spray thoroughly on both upper and lower sides of leaves, spray early morning before 9 AM or evening after 4 PM, and exact gap in days before repeating spray).
-        - **૧ વીઘા (૨૪ ગુંઠા) માટે કુલ જથ્થો અને પંપની ગણતરી:** For Farm Crop, calculate the EXACT total quantity of this remedy and water needed for 1 Bigha based on the rule "1 Bigha = 3 pumps of 15 liters = 45 liters water" (Example: if 1 pump takes 1 liter remedy, clearly write "૧ વીઘા માટે કુલ ૩ પંપ (૪૫ લિટર પાણી) + કુલ ૩ લિટર દવા જોઈશે"). For Home Plant, state how many plants 1 liter spray covers.
-        
-        ### ૫. પાન અને છોડની સ્થિતિ પરથી NPK (નાઈટ્રોજન, ફોસ્ફરસ, પોટાશ) ઊણપ ખ્યાલ અને પ્રાકૃતિક ઉપાય:
-        (From the visible leaf color/greenness/yellowing/spots/margins and plant vigor in the uploaded photo, estimate any likely deficiency among Nitrogen [N], Phosphorus [P], and Potash [K]. State clearly that visual leaf/plant estimation is a preliminary indicator rather than a lab soil test, and give ONLY 100% NATURAL / ORGANIC options for any suspected N, P, or K deficiency with 15-liter pump and 1 Bigha = 3 pumps = 45 liters water measurements).
+        ### 1. Crop/Plant & Disease Identification:
+        (Accurate crop/plant name and exact disease/pest/deficiency; classify Fungal / Bacterial / Viral / Sucking Pest / Chewing Pest / Nutrient Deficiency; describe visible leaf symptoms.)
 
-        ### ૬. રાસાયણિક દવા (વૈકલ્પિક - ૨ થી ૩ વિકલ્પો અને ખર્ચની બચતની સરખામણી):
-        (Provide 2 to 3 DIFFERENT disease-specific chemical options (molecules/brands) for this exact disease. 
-        CRITICAL: Compare their estimated market prices. Explain how choosing a generic/cheaper alternative with the SAME technical content SAVES money compared to expensive branded medicines. Provide exact dosage per 15-Liters for all options).
-        
-        ### ૭. દવાની ગણતરી અને સાવચેતી (ખેડૂતનું દેશી માપ): 
-        (CRITICAL: IF it is a 'Farm Crop', strictly state that for "1 Bigha (૧ વીઘા = ૨૪ ગુંઠા) land, 3 pumps of 15-liters (કુલ ૪૫ લિટર પાણી) are required". Explain essential safety precautions like mask, gloves, spraying in wind direction, and washing hands.)
-        
+        ### 2. Disease Severity, Stage & Warning (%):
+        (Estimated damage %, early-stage immediate action warning, and PMFBY note if farm crop damage >= 80%.)
+
+        ### 3. Weather, Humidity & Best Spray Time ({st.session_state.live_location}):
+        ({weather_details} Explain rain probability, humidity %, and when spraying organic/natural solutions like Jeevamrut, Nimastra, Limdastra, sour buttermilk + asafoetida spray, or other remedies is best or should be avoided.)
+
+        ### 4. Targeted Natural/Organic Remedies (Spraying Method & 1-Bigha Measurement):
+        Select ONLY 2 to 3 organic remedies scientifically suited to the identified problem.
+        Under EACH remedy write:
+        - Preparation & 15-liter pump measurement (or 1L bottle for potted/home plants).
+        - How & when to spray (filtering, upper/lower leaf coverage, morning/evening timing, spray interval).
+        - Total quantity & pump count for 1 Bigha (24 Gundha) using "1 Bigha = 3 pumps of 15 liters = 45 liters water".
+
+        ### 5. Leaf & Plant Condition NPK Deficiency Insight & Natural Options:
+        (From visible leaf/plant condition in the photo, estimate any likely deficiency among Nitrogen [N], Phosphorus [P], and Potash [K], state clearly that visual leaf/plant estimation is a preliminary indicator rather than a lab test, and provide 100% natural/organic options with 15L pump and 1-Bigha = 3 pumps = 45L water measurements.)
+
+        ### 6. Chemical Remedies (Optional - 2 to 3 Options & Cost Comparison):
+        (2 to 3 disease-specific chemical options with estimated market price comparison and generic/same-molecule cost-saving note, plus 15L pump dosage.)
+
+        ### 7. Measurement Calculation & Safety Precautions:
+        (State clearly for farm crops: "1 Bigha = 24 Gundha, 3 pumps of 15 liters = 45 liters water", plus mask, gloves, wind direction, and washing hands.)
+
         STRICT YOUTUBE TUTORIAL RULE (MUST FOLLOW ON THE VERY LAST LINE ONLY WHEN NOT BLOCKED):
-        For EVERY SINGLE organic/natural remedy you actually recommended in Section 4 (ONLY those exact 2 to 3 remedies, NOTHING extra), generate ONE exact "how to make" YouTube search query in {target_lang_name} language inside a single tag separated by the pipe symbol `|`.
+        For EVERY SINGLE organic/natural remedy recommended in Section 4 (ONLY those exact 2 to 3 remedies), generate ONE exact "how to make" YouTube search query in {target_lang_name} language separated by `|`.
         Format: [YT_SEARCH: <Exact Remedy 1 from Section 4> {how_to_make_phrase} | <Exact Remedy 2 from Section 4> {how_to_make_phrase}]
-        CRITICAL: Do NOT copy any default remedy unless you actually wrote it in Section 4. Match Section 4 100%. Use {target_lang_name} phrasing for "how to make". Put this tag on the very last line ONLY.
+        Put this tag on the very last line ONLY.
         """
 
         contents_parts = [{"type": "text", "text": smart_prompt}]
@@ -564,20 +778,20 @@ if st.session_state.last_analysis_report:
         st.markdown("</div>", unsafe_allow_html=True)
     else:
         clean_text_for_sharing = re.sub(r'<[^>]+>', '', text_response).strip()
-        whatsapp_msg = f"🛡️ AI કૃષિ કવચ - સ્માર્ટ રિપોર્ટ ({st.session_state.live_location}) 🛡️\n\n{clean_text_for_sharing}\n\nસૌજન્ય: ચિત્રાસર પ્રાથમિક શાળા પ્રોજેક્ટ (જિલ્લા કક્ષા - કઠલાલ)"
+        whatsapp_msg = f"🛡️ {ui['app_title']} ({st.session_state.live_location})\n\n{clean_text_for_sharing}\n\n{ui['school_name']} — {ui['venue']}"
 
         if voice_enabled:
-            audio_clean_text = clean_text_for_sharing
-            for char in ['*', '#', '_', '-', '🚨', '💡', '🌿', '🧪', '🌾', '📊', '🌦️', '🧮', '📞', '📍', '💬', '📺', '💦', '▶️', '[', ']']:
-                audio_clean_text = audio_clean_text.replace(char, '')
+            audio_clean_text = re.sub(r'[#*_`~\[\]<>|•▶🛡️📸🌱🧪⚡📍💬📺💦▶️]+', ' ', clean_text_for_sharing)
+            audio_clean_text = re.sub(r'\s+', ' ', audio_clean_text).strip()
+            greeting = tts_greeting_map.get(target_lang_code, tts_greeting_map["en"])
             try:
-                tts = gTTS(text=f"નમસ્કાર ખેડૂત મિત્ર. તમારો રિપોર્ટ આ મુજબ છે. {audio_clean_text}", lang=target_lang_code)
+                tts = gTTS(text=f"{greeting} {audio_clean_text[:2800]}", lang=target_lang_code)
                 fp = io.BytesIO()
                 tts.write_to_fp(fp)
                 fp.seek(0)
                 audio_b64 = base64.b64encode(fp.read()).decode()
                 st.markdown(f'''<audio autoplay controls><source src="data:audio/mp3;base64,{audio_b64}" type="audio/mp3"></audio>''', unsafe_allow_html=True)
-            except:
+            except Exception:
                 pass
 
         st.markdown(text_response)
@@ -585,8 +799,15 @@ if st.session_state.last_analysis_report:
         yt_context_map = {
             "gu": "પ્રાકૃતિક ખેતી",
             "hi": "प्राकृतिक खेती",
+            "en": "natural farming",
             "mr": "नैसर्गिक शेती",
-            "en": "natural farming"
+            "bn": "প্রাকৃতিক কৃষি",
+            "te": "సహజ వ్యవసాయం",
+            "ta": "இயற்கை விவசாயம்",
+            "kn": "ನೈಸರ್ಗಿಕ ಕೃಷಿ",
+            "or": "ପ୍ରାକୃତିକ କୃଷି",
+            "ml": "പ്രകൃതി കൃഷി",
+            "pa": "ਕੁਦਰਤੀ ਖੇਤੀ"
         }
         yt_context = yt_context_map.get(target_lang_code, "natural farming")
 
@@ -625,40 +846,36 @@ if st.session_state.last_analysis_report:
         )
 
         # 🌱 એનાલિસિસ પછી નીચે વૈકલ્પિક સોઈલ મોઈસ્ચર (Satellite + માટીનો ફોટો)
-        st.markdown("""
+        st.markdown(f"""
         <div class="soil-prompt-box">
             <div style="font-weight: 800; color: #1b5e20; font-size: 17px; margin-bottom: 6px;">
-                🌱 શું તમારે તમારી જમીનમાં રહેલો ભેજ (Soil Moisture) પણ જાણવો છે?
+                {ui['soil_q_title']}
             </div>
             <div style="font-size: 14px; color: #37474f; line-height: 1.5;">
-                દવા કે પ્રાકૃતિક દ્રાવણ છાંટવાની માહિતી તો તમને મળી ગઈ, પરંતુ જો તમે <b>સેટેલાઇટ ડેટા + માટીનો ફોટો</b> આપો તો હું જમીનના ભેજનો અંદાજ પણ જણાવી શકું — જેથી તમને <b>દવા છાંટવાની ચોકસાઈ (Spray Accuracy)</b> ની વધુ સારી ખબર પડે. (આ વિકલ્પ વૈકલ્પિક છે)
+                {ui['soil_q_desc']}
             </div>
         </div>
         """, unsafe_allow_html=True)
 
-        with st.expander("🛰️📸 જમીનનો ભેજ (Satellite + માટીનો ફોટો) તપાસો"):
+        with st.expander(ui['soil_exp']):
             sat_val = weather_pack.get("sat_soil_pct")
             if sat_val is not None:
-                st.info(f"🛰️ સેટેલાઇટ સપાટી ભેજ અંદાજ (0–1 cm): **~{sat_val}%**")
-            else:
-                st.info("🛰️ સેટેલાઇટ સપાટી ભેજ ડેટા હાલ લોકેશન મુજબ ચકાસાશે.")
+                st.info(f"🛰️ ~{sat_val}%")
 
-            post_soil_photo = st.file_uploader("ખેતરની માટીનો ફોટો અપલોડ કરો", type=["jpg", "jpeg", "png"], key="post_report_soil_photo")
+            post_soil_photo = st.file_uploader(ui['soil_up'], type=["jpg", "jpeg", "png"], key="post_report_soil_photo")
             if post_soil_photo is not None:
-                st.image(post_soil_photo, caption="માટીનો ફોટો", use_container_width=True)
+                st.image(post_soil_photo, use_container_width=True)
 
-            if st.button("🌱 જમીન ભેજ અને છંટકાવ ચોકસાઈ જાણો", key="btn_check_soil"):
-                with st.spinner("🛰️ સેટેલાઇટ અને માટીના ફોટાનું વિશ્લેષણ થઈ રહ્યું છે..."):
+            if st.button(ui['soil_btn'], key="btn_check_soil"):
+                with st.spinner(ui['scan_msg']):
                     soil_prompt = f"""
-                    You are an Expert Agriculture Scientist. Based on:
-                    1. Location: {st.session_state.live_location}
-                    2. Weather summary: {weather_pack.get("summary", "N/A")}
-                    3. Satellite surface soil moisture estimate (0-1 cm): {sat_val if sat_val is not None else "N/A"}%
-                    4. {"A soil photo is attached showing soil color, moisture, and texture." if post_soil_photo is not None else "No soil photo was uploaded; rely on satellite estimate and weather."}
+                    You are an Expert Agriculture Scientist. Write strictly in {target_lang_name}.
+                    Location: {st.session_state.live_location}
+                    Weather summary: {weather_pack.get("summary", "N/A")}
+                    Satellite surface soil moisture estimate (0-1 cm): {sat_val if sat_val is not None else "N/A"}%
+                    Soil photo attached: {"Yes" if post_soil_photo is not None else "No"}
 
-                    Provide a concise, clear, practical response in {target_lang_name} covering:
-                    - જમીનનો ભેજ (Satellite + Photo combination; note ~75-88% estimated accuracy when combined with soil photo).
-                    - દવા કે પ્રાકૃતિક દ્રાવણ (જીવામૃત, નીમાસ્ત્ર, લીંબડાસ્ત્ર, ખાટી છાશ-હિંગ) છાંટવાની ચોકસાઈ અને પિયત/ભેજ અંગે સીધી સલાહ.
+                    Explain estimated soil moisture (noting ~75-88% estimated accuracy when combining satellite + soil photo) and practical spray/irrigation timing advice.
                     """
                     soil_parts = [{"type": "text", "text": soil_prompt}]
                     if post_soil_photo is not None:
@@ -676,7 +893,7 @@ if st.session_state.last_analysis_report:
                         if s_resp.status_code == 200:
                             st.session_state.soil_moisture_result = s_resp.json()["choices"][0]["message"]["content"]
                         else:
-                            st.error("⚠️ સોઈલ મોઈસ્ચર વિશ્લેષણમાં ભૂલ આવી.")
+                            st.error("⚠️ API Error")
                     except Exception as e:
                         st.error(f"⚠️ Error: {e}")
 
@@ -689,123 +906,155 @@ if st.session_state.last_analysis_report:
 
 # --- 🧪 લક્ષણો અને પાક મુજબ NPK (નાઈટ્રોજન, ફોસ્ફરસ, પોટાશ) ખ્યાલ — ZERO Paid API Cost ---
 st.markdown("<div class='npk-card'>", unsafe_allow_html=True)
-st.markdown("<div class='npk-title'>🧪 લક્ષણો અને પાક મુજબ NPK ખ્યાલ અને પ્રાકૃતિક ઉપાય</div>", unsafe_allow_html=True)
-st.caption("ફોટો અને API ખર્ચ વગર: પાક અને દેખાતા લક્ષણો પસંદ કરો — કયું તત્વ (N, P કે K) વધુ જરૂરી રહે છે અને કયા પ્રાકૃતિક ઉપાયો યોગ્ય છે તે તરત જાણો.")
+st.markdown(f"<div class='npk-title'>{ui['npk_title']}</div>", unsafe_allow_html=True)
+st.caption(ui['npk_sub'])
+
+crop_options_npk = list(CROP_NPK_PRIORITY_BY_LANG.get(target_lang_code, CROP_NPK_PRIORITY_BY_LANG["en"]).keys())
+symptom_options_map = {
+    "gu": [
+        "જૂના પાંદડામાં પીળાશ / વૃદ્ધિ ધીમી (નાઈટ્રોજન ઘટ સંકેત)",
+        "મૂળ/વૃદ્ધિ નબળી / ફૂલ-ખંખર-શિંગ બનવામાં વિલંબ (ફોસ્ફરસ ઘટ સંકેત)",
+        "દાંડી નબળી / દાણા-શિંગ-ફળના ભરાવામાં ઘટાડો (પોટાશ ઘટ સંકેત)",
+        "સામાન્ય / મિશ્ર લક્ષણો"
+    ],
+    "hi": [
+        "पुरानी पत्तियों में पीलापन / धीमी बढ़वार (नाइट्रोजन कमी संकेत)",
+        "कमजोर जड़ / फूल-फली बनने में देरी (फॉस्फोरस कमी संकेत)",
+        "कमजोर डंठल / दाना या फली भराव में कमी (पोटाश कमी संकेत)",
+        "सामान्य / मिश्रित लक्षण"
+    ],
+    "en": [
+        "Older leaf yellowing / slow growth (Nitrogen deficiency sign)",
+        "Weak root / delayed flowering or pod set (Phosphorus deficiency sign)",
+        "Weak stem / reduced grain or pod filling (Potash deficiency sign)",
+        "General / mixed symptoms"
+    ]
+}
+symptom_options_npk = symptom_options_map.get(target_lang_code, symptom_options_map["en"])
 
 npk_col1, npk_col2 = st.columns(2)
 with npk_col1:
-    npk_crop = st.selectbox(
-        "પાક પસંદ કરો:",
-        list(CROP_NPK_PRIORITY.keys()),
-        key="npk_crop_select"
-    )
+    npk_crop = st.selectbox(ui['npk_crop_lbl'], crop_options_npk, key=f"npk_crop_{target_lang_code}")
 with npk_col2:
-    npk_symptom = st.selectbox(
-        "પાક/છોડમાં દેખાતા મુખ્ય લક્ષણો:",
-        [
-            "જૂના પાંદડામાં પીળાશ / વૃદ્ધિ ધીમી (નાઈટ્રોજન ઘટ સંકેત)",
-            "મૂળ/વૃદ્ધિ નબળી / ફૂલ-ખંખર-શિંગ બનવામાં વિલંબ (ફોસ્ફરસ ઘટ સંકેત)",
-            "દાંડી નબળી / દાણા-શિંગ-ફળના ભરાવામાં ઘટાડો (પોટાશ ઘટ સંકેત)",
-            "સામાન્ય / મિશ્ર લક્ષણો"
-        ],
-        key="npk_symptom_select"
-    )
+    npk_symptom = st.selectbox(ui['npk_sym_lbl'], symptom_options_npk, key=f"npk_sym_{target_lang_code}")
 
-if st.button("🧪 NPK ખ્યાલ અને પ્રાકૃતિક ઉપાય જુઓ", key="btn_analyze_npk"):
-    st.session_state.npk_result = build_symptom_npk_advice(npk_crop, npk_symptom)
+if st.button(ui['npk_btn'], key="btn_analyze_npk"):
+    st.session_state.npk_result = build_symptom_npk_advice(npk_crop, npk_symptom, target_lang_code)
 
 if st.session_state.npk_result:
     st.markdown(f"<div class='npk-box'>{st.session_state.npk_result.replace(chr(10), '<br>')}</div>", unsafe_allow_html=True)
 
 st.markdown("</div>", unsafe_allow_html=True)
 
-# --- 🚀 Extra-Ordinary વિકલ્પ: રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર (માત્ર ૨–૩ પ્રાકૃતિક ઉપાયો + પાકની ઉંમર/દિવસો) ---
+# --- 🚀 Extra-Ordinary વિકલ્પ: રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર ---
 st.markdown("<div class='booster-card'>", unsafe_allow_html=True)
-st.markdown("<div class='booster-title'>🚀 રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર</div>", unsafe_allow_html=True)
-st.caption("માત્ર પ્રાકૃતિક ઉપાયો (૨ થી ૩ શ્રેષ્ઠ વિકલ્પો): પાકની ઉંમર (દિવસો) મુજબ રોગ પ્રતિકારક શક્તિ અને ઉત્પાદન બૂસ્ટર પ્લાન — ૧૫-લિટર પંપ/૧-વીઘા માપ, હવામાન અને પશુ સુરક્ષા સાથે.")
+st.markdown(f"<div class='booster-title'>{ui['booster_title']}</div>", unsafe_allow_html=True)
+st.caption(ui['booster_sub'])
 
-col_b1, col_b2 = st.columns(2)
-with col_b1:
-    booster_crop = st.selectbox(
-        "પાક પસંદ કરો:",
-        [
-            "મગફળી (Groundnut)",
-            "કઠોળ — તુવેર / મગ / અડદ / ચણા (Pulses)",
-            "ઘઉં (Wheat)",
-            "કપાસ (Cotton)",
-            "ડાંગર (Paddy)",
-            "મકાઈ (Maize)",
-            "બાજરી (Millet)",
-            "સોયાબીન (Soybean)",
-            "એરંડા (Castor)",
-            "શાકભાજી — ટામેટા / મરચાં / રીંગણ / ભીંડા / દૂધી-કારેલા",
-            "અન્ય પાક / બાગાયત"
-        ],
-        key="booster_crop_select"
-    )
-with col_b2:
-    crop_age_choice = st.selectbox(
-        "પાકની ઉંમર (દિવસોમાં):",
-        [
-            "૧૫–૨૦ દિવસનો પાક",
-            "૨૫–૩૦ દિવસનો પાક",
-            "૩૫–૪૫ દિવસનો પાક",
-            "૫૦–૬૫+ દિવસનો પાક",
-            "ચોક્કસ દિવસ જાતે લખવા છે"
-        ],
-        key="booster_age_select"
-    )
-
-custom_days = ""
-if crop_age_choice == "ચોક્કસ દિવસ જાતે લખવા છે":
-    custom_days_num = st.number_input("પાક કેટલા દિવસનો થયો છે? (દિવસો):", min_value=1, max_value=365, value=25, step=1, key="booster_custom_days")
-    custom_days = f"{custom_days_num} દિવસનો પાક"
-
-effective_crop_age = custom_days if custom_days else crop_age_choice
-
-booster_goal = st.selectbox(
-    "મુખ્ય લક્ષ્ય:",
-    [
+booster_crops_map = {
+    "gu": [
+        "મગફળી (Groundnut)",
+        "કઠોળ — તુવેર / મગ / અડદ / ચણા (Pulses)",
+        "ઘઉં (Wheat)",
+        "કપાસ (Cotton)",
+        "ડાંગર (Paddy)",
+        "મકાઈ (Maize)",
+        "બાજરી (Millet)",
+        "સોયાબીન (Soybean)",
+        "એરંડા (Castor)",
+        "શાકભાજી — ટામેટા / મરચાં / રીંગણ / ભીંડા / દૂધી-કારેલા"
+    ],
+    "hi": [
+        "मूंगफली (Groundnut)",
+        "दलहन — तुअर / मूंग / उड़द / चना (Pulses)",
+        "गेहूं (Wheat)",
+        "कपास (Cotton)",
+        "धान (Paddy)",
+        "मक्का (Maize)",
+        "बाजरा (Millet)",
+        "सोयाबीन (Soybean)",
+        "अरंडी (Castor)",
+        "सब्जियां — टमाटर / मिर्च / बैंगन / भिंडी / लौकी-करेला"
+    ],
+    "en": [
+        "Groundnut",
+        "Pulses — Pigeon Pea / Mung / Urad / Gram",
+        "Wheat",
+        "Cotton",
+        "Paddy",
+        "Maize",
+        "Millet",
+        "Soybean",
+        "Castor",
+        "Vegetables — Tomato / Chilli / Brinjal / Okra / Gourd"
+    ]
+}
+booster_ages_map = {
+    "gu": ["૧૫–૨૦ દિવસનો પાક", "૨૫–૩૦ દિવસનો પાક", "૩૫–૪૫ દિવસનો પાક", "૫૦–૬૫+ દિવસનો પાક", "ચોક્કસ દિવસ જાતે લખવા છે"],
+    "hi": ["15–20 दिन की फसल", "25–30 दिन की फसल", "35–45 दिन की फसल", "50–65+ दिन की फसल", "सटीक दिन स्वयं लिखें"],
+    "en": ["15–20 days crop", "25–30 days crop", "35–45 days crop", "50–65+ days crop", "Enter exact days"]
+}
+booster_goals_map = {
+    "gu": [
         "રોગ પ્રતિકારક શક્તિ + ફૂલ/ખંખર/શિંગ ખરતું અટકાવવું",
         "દાણા/કંટી/ડોડવા/શિંગનો ભરાવો અને ઉત્પાદન વૃદ્ધિ",
         "નબળા પાકની ઝડપી રિકવરી અને જમીન જીવંતતા"
     ],
-    key="booster_goal_select"
-)
+    "hi": [
+        "रोग प्रतिरोधक क्षमता + फूल/खंखर/फली झड़ना रोकना",
+        "दाना/भुट्टा/फली भराव और उत्पादन वृद्धि",
+        "कमजोर फसल की त्वरित रिकवरी और मिट्टी जीवंतता"
+    ],
+    "en": [
+        "Immunity + prevent flower/bud/pod drop",
+        "Grain/cob/pod filling and yield improvement",
+        "Weak crop recovery and soil vitality"
+    ]
+}
 
-booster_photo = st.file_uploader("પાકનો ફોટો (વૈકલ્પિક — ઉંમર/લીલાશ ચકાસવા માટે)", type=["jpg", "jpeg", "png"], key="booster_photo_uploader")
+col_b1, col_b2 = st.columns(2)
+with col_b1:
+    booster_crop = st.selectbox(ui['booster_crop_lbl'], booster_crops_map.get(target_lang_code, booster_crops_map["en"]), key=f"b_crop_{target_lang_code}")
+with col_b2:
+    age_list = booster_ages_map.get(target_lang_code, booster_ages_map["en"])
+    crop_age_choice = st.selectbox(ui['booster_age_lbl'], age_list, key=f"b_age_{target_lang_code}")
+
+custom_days = ""
+if crop_age_choice == age_list[-1]:
+    custom_days_num = st.number_input("Days:", min_value=1, max_value=365, value=25, step=1, key="booster_custom_days")
+    custom_days = f"{custom_days_num} days"
+
+effective_crop_age = custom_days if custom_days else crop_age_choice
+
+booster_goal = st.selectbox(ui['booster_goal_lbl'], booster_goals_map.get(target_lang_code, booster_goals_map["en"]), key=f"b_goal_{target_lang_code}")
+
+booster_photo = st.file_uploader(ui['booster_photo_lbl'], type=["jpg", "jpeg", "png"], key="booster_photo_uploader")
 if booster_photo is not None:
-    st.image(booster_photo, caption="બૂસ્ટર માટે પાકનો ફોટો", use_container_width=True)
+    st.image(booster_photo, use_container_width=True)
 
-if st.button("⚡ પ્રાકૃતિક બૂસ્ટર પ્લાન તૈયાર કરો", key="btn_generate_booster"):
-    with st.spinner("🌱 પાકની ઉંમર અને હવામાન મુજબ પ્રાકૃતિક બૂસ્ટર પ્લાન તૈયાર થઈ રહ્યો છે..."):
+if st.button(ui['booster_btn'], key="btn_generate_booster"):
+    with st.spinner(ui['scan_msg']):
         b_weather = resolve_coords_and_weather(
             st.session_state.live_location,
             st.session_state.live_lat,
             st.session_state.live_lon
         )
-        pulse_note = (
-            "If the crop is Pulses/કઠોળ (તુવેર, મગ, અડદ, ચણા), provide a consistent, scientifically aligned growth/pod-filling timeline and timing for pulses (noting similar flowering-to-pod development logic, root nodule/Rhizobium care, and avoiding excess waterlogging or harsh midday spraying)."
-            if "કઠોળ" in booster_crop or "Pulses" in booster_crop
-            else "Tailor the advice specifically to the selected crop and exact crop age in days."
-        )
         booster_prompt = f"""
         You are an Expert Natural Farming & Crop Physiology Scientist presenting at a District-Level Science Fair (Kathlal).
-        STRICT RULE: Recommend ONLY 2 to 3 NATURAL / ORGANIC remedies (પ્રાકૃતિક ઉપાયો — NO chemical fertilizers or chemical pesticides). Let the farmer choose whichever of the 2–3 suits them best.
+        Write the ENTIRE response purely in {target_lang_name} language.
+        STRICT RULE: Recommend ONLY 2 to 3 NATURAL / ORGANIC remedies (NO chemical fertilizers or chemical pesticides).
 
-        Create a crisp, accurate, practical, high-impact response in {target_lang_name} for:
         - Crop: {booster_crop}
-        - Crop Age (દિવસો): {effective_crop_age}
+        - Crop Age: {effective_crop_age}
         - Goal: {booster_goal}
         - Location & Weather: {st.session_state.live_location} | {b_weather.get("summary", "N/A")}
-        - Special guidance: {pulse_note}
 
-        Include these exact sections clearly:
-        1. **ઉંમર ({effective_crop_age}) મુજબ વૃદ્ધિ તબક્કાની સ્થિતિ:** Explain what the plant/crop at this age ({effective_crop_age}) needs most right now.
-        2. **માત્ર ૨ થી ૩ શ્રેષ્ઠ પ્રાકૃતિક બૂસ્ટર ઉપાયો (૧૫ લિટર પંપ અને ૧ વીઘા = ૨૪ ગુંઠા માપ સાથે):** List ONLY 2 or 3 natural remedies (e.g., જીવામૃત, ખાટી છાશ-ગોળ ટોનિક, પંચગવ્ય, ઘનજીવામૃત), each with exact measurement for ONE 15-liter pump and 1 Bigha (3 pumps = 45 liters water), plus how/when to apply.
-        3. **હવામાન, ભેજ અને છંટકાવનો યોગ્ય સમય:** How rain probability, humidity, and temperature affect spraying effectiveness.
-        4. **સંભવિત ફાયદો (વાસ્તવિક મર્યાદા સાથે):** Note that under favorable weather, soil moisture, and management, natural immunity & yield boosters may support roughly 20–50%+ improvement potential (state clearly this is an estimated potential, not a guaranteed number).
-        5. **પશુ સુરક્ષા અને ચારાની સાવચેતી (Livestock Safety):** Clear warning regarding fodder/grazing/crop-residue safety after spraying.
+        Include clearly:
+        1. Growth stage needs for the selected crop and age ({effective_crop_age}).
+        2. ONLY 2 to 3 natural booster remedies with exact 15-liter pump and 1-Bigha (24 Gundha = 3 pumps = 45L water) measurements and application method.
+        3. Weather/humidity/rain timing for spraying.
+        4. Estimated potential benefit (~20–50%+ under favorable conditions, not a guaranteed number).
+        5. Livestock and fodder safety note after application.
         """
         b_parts = [{"type": "text", "text": booster_prompt}]
         if booster_photo is not None:
@@ -823,7 +1072,7 @@ if st.button("⚡ પ્રાકૃતિક બૂસ્ટર પ્લાન
             if b_resp.status_code == 200:
                 st.session_state.booster_result = b_resp.json()["choices"][0]["message"]["content"]
             else:
-                st.error("⚠️ બૂસ્ટર પ્લાન બનાવવામાં ભૂલ આવી.")
+                st.error("⚠️ API Error")
         except Exception as e:
             st.error(f"⚠️ Error: {e}")
 
