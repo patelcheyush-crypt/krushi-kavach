@@ -32,10 +32,11 @@ header {visibility: hidden;}
 .info-text { font-size: clamp(14px, 3vw, 16px); color: #424242; margin-bottom: 5px; line-height: 1.5; }
 .info-date-venue { color: #d32f2f; font-weight: 900; font-size: clamp(15px, 3vw, 17px); margin-bottom: 10px; background-color: #ffebee; padding: 6px 12px; border-radius: 8px; display: inline-block; }
 .custom-card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); margin-bottom: 25px; border-top: 5px solid #4caf50; }
+.booster-card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); margin-bottom: 25px; border-top: 5px solid #ef6c00; }
 .section-title { color: #1b5e20; font-size: clamp(18px, 4vw, 22px); font-weight: bold; margin-bottom: 15px; border-bottom: 2px dashed #c8e6c9; padding-bottom: 10px; }
+.booster-title { color: #e65100; font-size: clamp(18px, 4vw, 22px); font-weight: bold; margin-bottom: 12px; border-bottom: 2px dashed #ffe0b2; padding-bottom: 10px; }
 div.stButton > button:first-child { background: linear-gradient(90deg, #43a047, #2e7d32); color: white; border-radius: 50px; font-size: clamp(16px, 4vw, 20px); font-weight: bold; padding: 12px 20px; border: none; box-shadow: 0 6px 15px rgba(46, 125, 50, 0.4); transition: 0.3s; width: 100%; }
 div.stButton > button:first-child:hover { transform: scale(1.02); }
-.report-greeting { font-size: clamp(20px, 4.5vw, 24px); color: #e65100; font-weight: bold; text-align: center; margin-bottom: 15px; border-bottom: 2px solid #ffe0b2; padding-bottom: 10px; }
 .action-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 15px; }
 .action-btn { padding: 12px 15px; border-radius: 12px; text-decoration: none !important; font-weight: bold; font-size: clamp(14px, 3vw, 16px); flex: 1 1 200px; text-align: center; color: white !important; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: 0.3s; }
 .action-btn:hover { opacity: 0.92; transform: translateY(-2px); }
@@ -230,6 +231,8 @@ if 'last_is_blocked' not in st.session_state:
     st.session_state.last_is_blocked = False
 if 'soil_moisture_result' not in st.session_state:
     st.session_state.soil_moisture_result = None
+if 'booster_result' not in st.session_state:
+    st.session_state.booster_result = None
 
 # 🌟 ભાષા પસંદગી 🌟
 languages = {
@@ -249,7 +252,7 @@ how_to_make_phrase_map = {
     "te": "ఎలా తయారు చేయాలి",
     "ta": "எப்படி செய்வது",
     "kn": "ಹೇಗೆ ತಯಾರಿಸುವುದು",
-    "or": "କିପରି ପ୍ରସ୍ତୁତ କରିବେ",
+    "or": "କିପରି ପ୍ରସ୍ତୁત କରିବେ",
     "ml": "എങ്ങനെ ഉണ്ടാക്കാം",
     "pa": "ਕਿਵੇਂ ਬਣਾਈਏ",
     "en": "how to make"
@@ -614,3 +617,79 @@ if st.session_state.last_analysis_report:
 
         st.markdown("</div>", unsafe_allow_html=True)
         st.balloons()
+
+# --- 🚀 Extra-Ordinary વિકલ્પ: રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર ---
+st.markdown("<div class='booster-card'>", unsafe_allow_html=True)
+st.markdown("<div class='booster-title'>🚀 રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર</div>", unsafe_allow_html=True)
+st.caption("રોગ આવ્યા પછીના ઉપાય ઉપરાંત પાકની કુદરતી પ્રતિકારશક્તિ અને ઉત્પાદન ક્ષમતા વધારવા માટે તબક્કા-વાર પ્રાકૃતિક બૂસ્ટર પ્લાન (હવામાન, ૧૫-લિટર પંપ/૧-વીઘા માપ અને પશુ સુરક્ષા સાથે).")
+
+col_b1, col_b2 = st.columns(2)
+with col_b1:
+    booster_crop = st.selectbox(
+        "પાક પસંદ કરો:",
+        ["ઘઉં (Wheat)", "કપાસ (Cotton)", "મકાઈ (Maize)", "બાજરી (Millet)", "સોયાબીન (Soybean)", "અન્ય પાક / બાગાયત"],
+        key="booster_crop_select"
+    )
+with col_b2:
+    booster_stage = st.selectbox(
+        "પાકનો તબક્કો (Growth Stage):",
+        ["શરૂઆત / વૃદ્ધિ અવસ્થા", "ફૂલ / ખંખર / ડોડવા અવસ્થા", "દાણા / કંટી / ફળ ભરાવવાની અવસ્થા"],
+        key="booster_stage_select"
+    )
+
+booster_goal = st.selectbox(
+    "મુખ્ય લક્ષ્ય:",
+    ["રોગ પ્રતિકારક શક્તિ + ખંખર/ફૂલ ખરતું અટકાવવું", "દાણા/કંટી/ડોડવાનો ભરાવો અને ઉત્પાદન વૃદ્ધિ", "નબળા પાકની ઝડપી રિકવરી અને જમીન જીવંતતા"],
+    key="booster_goal_select"
+)
+
+booster_photo = st.file_uploader("પાકનો ફોટો (વૈકલ્પિક — તબક્કો/લીલાશ ચકાસવા માટે)", type=["jpg", "jpeg", "png"], key="booster_photo_uploader")
+if booster_photo is not None:
+    st.image(booster_photo, caption="બૂસ્ટર માટે પાકનો ફોટો", use_container_width=True)
+
+if st.button("⚡ બૂસ્ટર પ્લાન તૈયાર કરો", key="btn_generate_booster"):
+    with st.spinner("🌱 પાકના તબક્કા અને હવામાન મુજબ બૂસ્ટર પ્લાન તૈયાર થઈ રહ્યો છે..."):
+        b_weather = resolve_coords_and_weather(
+            st.session_state.live_location,
+            st.session_state.live_lat,
+            st.session_state.live_lon
+        )
+        booster_prompt = f"""
+        You are an Expert Natural Farming & Crop Physiology Scientist presenting at a District-Level Science Fair (Kathlal).
+        Create a crisp, practical, high-impact response in {target_lang_name} for:
+        - Crop: {booster_crop}
+        - Growth Stage: {booster_stage}
+        - Goal: {booster_goal}
+        - Location & Weather: {st.session_state.live_location} | {b_weather.get("summary", "N/A")}
+
+        Include these exact points clearly:
+        1. **પ્રાકૃતિક બૂસ્ટર ટોનિક અને ૧૫ લિટર પંપ / ૧ વીઘા (૨૪ ગુંઠા) માપ:** Exact organic tonic (e.g., ખાટી છાશ-ગોળ ટોનિક, જીવામૃત, પંચગવ્ય) suitable for this stage, per 15-liter pump and 1 Bigha (3 pumps = 45 liters water).
+        2. **છંટકાવનો યોગ્ય સમય અને હવામાન જોડાણ:** How weather, humidity, and rain probability determine spraying time.
+        3. **સંભવિત ફાયદો (વાસ્તવિક વૈજ્ઞાનિક મર્યાદા સાથે):** Note that under favorable weather/soil/management, organic immunity & yield boosters may support roughly 20–50%+ improvement potential in vigor/stress resilience/yield quality (state clearly this is an estimated potential, not a guaranteed number).
+        4. **પશુ સુરક્ષા અને ચારાની સાવચેતી (Livestock Safety):** Clear warning regarding fodder/grazing safety after spraying.
+        """
+        b_parts = [{"type": "text", "text": booster_prompt}]
+        if booster_photo is not None:
+            bp_b64 = base64.b64encode(booster_photo.getvalue()).decode("utf-8")
+            bp_mime = "image/jpeg" if booster_photo.name.endswith(("jpg", "jpeg")) else "image/png"
+            b_parts.append({"type": "image_url", "image_url": {"url": f"data:{bp_mime};base64,{bp_b64}"}})
+
+        try:
+            b_resp = requests.post(
+                "https://api.openai.com/v1/chat/completions",
+                headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
+                json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": b_parts}], "max_tokens": 1100, "temperature": 0.3},
+                timeout=25
+            )
+            if b_resp.status_code == 200:
+                st.session_state.booster_result = b_resp.json()["choices"][0]["message"]["content"]
+            else:
+                st.error("⚠️ બૂસ્ટર પ્લાન બનાવવામાં ભૂલ આવી.")
+        except Exception as e:
+            st.error(f"⚠️ Error: {e}")
+
+if st.session_state.booster_result:
+    st.markdown("---")
+    st.markdown(st.session_state.booster_result)
+
+st.markdown("</div>", unsafe_allow_html=True)
