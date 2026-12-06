@@ -1,3 +1,6 @@
+બરાબર છે, ચેયુષભાઈ! તારીખ વારંવાર બદલાતી હોવાથી મેળાના વિગત કાર્ડમાંથી તારીખનો ભાગ (`📅 તારીખ: ...`) સંપૂર્ણપણે કાઢી નાખ્યો છે, અને **જિલ્લા કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭** તથા **📍 સ્થળ: કઠલાલ** યથાવત રાખ્યા છે — બાકીના બધા ફ્યુચર્સ (Guardrail, વરસાદની શક્યતા + હવાનો ભેજ + છંટકાવનો સમય, વૈકલ્પિક સેટેલાઇટ + AI ફોટો સોઈલ મોઈસ્ચર, પ્રાકૃતિક દવાઓના માપ અને YouTube બટનો) એવા જ રહેશે.
+
+```python
 import streamlit as st
 import requests
 import base64
@@ -400,4 +403,135 @@ if uploaded_files:
         (CRITICAL: IF it is a 'Farm Crop', strictly state that for "1 Bigha (૧ વીઘા = ૨૪ ગુંઠા) land, 3 pumps of 15-liters (કુલ ૪૫ લિટર પાણી) are required". Explain essential safety precautions like mask, gloves, spraying in wind direction, and washing hands.)
 
         ### ૭. વૈકલ્પિક સોઈલ મોઈસ્ચર (Optional Satellite + Photo Combination):
-        (If
+        (If a separate soil photo is provided: combine satellite surface moisture (~{weather_pack.get('sat_soil_pct')}%) with visual soil color/texture/moisture from the soil photo, state estimated hybrid confidence ~75-88%, and explain how it helps timing Jeevamrut/spray/irrigation. If no separate soil photo is provided: briefly note satellite soil moisture estimate and mention that uploading an optional soil photo combines both satellite + AI photo for higher confidence.)
+        
+        STRICT YOUTUBE TUTORIAL RULE (MUST FOLLOW ON THE VERY LAST LINE ONLY):
+        For EVERY SINGLE organic/natural remedy you actually recommended in Section 4 (ONLY those exact 2 to 3 remedies, NOTHING extra), generate ONE exact "how to make" YouTube search query in {target_lang_name} language inside a single tag separated by the pipe symbol `|`.
+        Format: [YT_SEARCH: <Exact Remedy 1 from Section 4> કેવી રીતે બનાવવું | <Exact Remedy 2 from Section 4> કેવી રીતે બનાવવું]
+        CRITICAL: Do NOT copy any default remedy unless you actually wrote it in Section 4. Match Section 4 100%. Use {target_lang_name} phrasing for "how to make". Put this tag on the very last line ONLY.
+        """
+
+        contents_parts = [{"type": "text", "text": smart_prompt}]
+        for file in uploaded_files:
+            b64_img = base64.b64encode(file.getvalue()).decode('utf-8')
+            m_type = "image/jpeg" if file.name.endswith(('jpg', 'jpeg')) else "image/png"
+            contents_parts.append({
+                "type": "image_url",
+                "image_url": {"url": f"data:{m_type};base64,{b64_img}"}
+            })
+
+        if has_soil_photo:
+            soil_b64 = base64.b64encode(soil_photo.getvalue()).decode('utf-8')
+            soil_mime = "image/jpeg" if soil_photo.name.endswith(('jpg', 'jpeg')) else "image/png"
+            contents_parts.append({
+                "type": "image_url",
+                "image_url": {"url": f"data:{soil_mime};base64,{soil_b64}"}
+            })
+
+        data = {
+            "model": "gpt-4o-mini",
+            "messages": [{"role": "user", "content": contents_parts}],
+            "max_tokens": 3200,
+            "temperature": 0.3
+        }
+        headers = {"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}
+        url = "https://api.openai.com/v1/chat/completions"
+        
+        try:
+            response = requests.post(url, headers=headers, json=data)
+            if response.status_code == 200:
+                text_response = response.json()['choices'][0]['message']['content']
+                scanner_placeholder.empty()
+                
+                # 🎥 દરેક પ્રાકૃતિક ઉપાયના સચોટ YouTube સર્ચ કીવર્ડ અલગ તારવવા
+                yt_keywords = []
+                yt_match = re.search(r'\[YT_SEARCH:\s*(.*?)\]', text_response, re.DOTALL)
+                if yt_match:
+                    raw_yt = yt_match.group(1)
+                    sep = '|' if '|' in raw_yt else ','
+                    for kw in raw_yt.split(sep):
+                        clean_kw = kw.strip().strip('"\'*•- <>')
+                        if clean_kw:
+                            yt_keywords.append(clean_kw)
+                    text_response = re.sub(r'\[YT_SEARCH:\s*.*?\]', '', text_response, flags=re.DOTALL).strip()
+                
+                clean_text_for_sharing = re.sub(r'<[^>]+>', '', text_response).strip()
+                whatsapp_msg = f"🛡️ AI કૃષિ કવચ - સ્માર્ટ રિપોર્ટ ({st.session_state.live_location}) 🛡️\n\n{clean_text_for_sharing}\n\nસૌજન્ય: ચિત્રાસર પ્રાથમિક શાળા પ્રોજેક્ટ (જિલ્લા કક્ષા - કઠલાલ)"
+                
+                st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
+                
+                if voice_enabled:
+                    audio_clean_text = clean_text_for_sharing
+                    for char in ['*', '#', '_', '-', '🚨', '💡', '🌿', '🧪', '🌾', '📊', '🌦️', '🧮', '📞', '📍', '💬', '📺', '💦', '▶️', '[', ']']:
+                        audio_clean_text = audio_clean_text.replace(char, '')
+                    
+                    try:
+                        tts = gTTS(text=f"નમસ્કાર ખેડૂત મિત્ર. તમારો રિપોર્ટ આ મુજબ છે. {audio_clean_text}", lang=target_lang_code)
+                        fp = io.BytesIO()
+                        tts.write_to_fp(fp)
+                        fp.seek(0)
+                        audio_b64 = base64.b64encode(fp.read()).decode()
+                        st.markdown(f'''<audio autoplay controls><source src="data:audio/mp3;base64,{audio_b64}" type="audio/mp3"></audio>''', unsafe_allow_html=True)
+                    except:
+                        pass
+                
+                st.markdown(text_response)
+                
+                # 🎥 પ્રાકૃતિક દવા બનાવવાના સીધા અને સચોટ YouTube વિડિયો બટનો
+                yt_context_map = {
+                    "gu": "પ્રાકૃતિક ખેતી",
+                    "hi": "प्राकृतिक खेती",
+                    "mr": "नैसर्गिक शेती",
+                    "en": "natural farming"
+                }
+                yt_context = yt_context_map.get(target_lang_code, "natural farming")
+
+                if yt_keywords:
+                    st.markdown("---")
+                    st.markdown(f"<h4 style='text-align: center; color: #b71c1c;'>{ui['yt_title']}</h4>", unsafe_allow_html=True)
+                    yt_buttons_html = '<div class="action-container">'
+                    for kw in yt_keywords:
+                        full_search_term = kw if yt_context.lower() in kw.lower() else f"{kw} {yt_context}"
+                        yt_query = urllib.parse.quote(full_search_term)
+                        yt_url = f"https://www.youtube.com/results?search_query={yt_query}&sp=EgIQAQ%3D%3D"
+                        yt_buttons_html += f'<a href="{yt_url}" target="_blank" class="action-btn btn-yt">▶️ {kw}</a>'
+                    yt_buttons_html += '</div>'
+                    st.markdown(yt_buttons_html, unsafe_allow_html=True)
+                
+                # 🛠️ ખેડૂત હેલ્પલાઇન ડેશબોર્ડ
+                st.markdown("---")
+                st.markdown(f"<h4 style='text-align: center; color: #1b5e20;'>{ui['dash']}</h4>", unsafe_allow_html=True)
+                
+                html_buttons = '<div class="action-container">'
+                encoded_msg = urllib.parse.quote(whatsapp_msg)
+                
+                html_buttons += f'<div style="flex: 1 1 200px;"><a href="https://api.whatsapp.com/send?text={encoded_msg}" target="_blank" class="action-btn btn-wa" style="display:block; width:100%;">{ui["wa"]}</a><div class="wa-note">{ui["wa_note"]}</div></div>'
+                
+                maps_url = "https://www.google.com/maps/search/Agro+center+near+me"
+                html_buttons += f'<a href="{maps_url}" target="_blank" class="action-btn btn-map">{ui["agro"]}</a>'
+                html_buttons += f'<a href="tel:1551" class="action-btn btn-call">{ui["call"]}</a>'
+                html_buttons += f'<a href="https://pmfby.gov.in/" target="_blank" class="action-btn btn-pm">{ui["pm"]}</a>'
+                html_buttons += '</div>'
+                
+                st.markdown(html_buttons, unsafe_allow_html=True)
+                
+                st.write("") 
+                st.download_button(
+                    label=ui["dl"],
+                    data=whatsapp_msg,
+                    file_name="Crop_Shield_Report.txt",
+                    mime="text/plain",
+                    use_container_width=True
+                )
+                
+                st.markdown("</div>", unsafe_allow_html=True)
+                st.balloons()
+            else:
+                scanner_placeholder.empty()
+                error_msg = response.json().get('error', {}).get('message', 'Unknown Error')
+                st.error(f"⚠️ OpenAI Server Error: {error_msg}")
+        except Exception as e:
+            scanner_placeholder.empty()
+            st.error(f"⚠️ Internet Connection Error: {e}")
+
+```
