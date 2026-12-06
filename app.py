@@ -58,7 +58,7 @@ div.stButton > button:first-child:hover { transform: scale(1.02); }
 st.markdown("""
 <div class="app-header">
     <h1>🛡️ AI કૃષિ કવચ</h1>
-    <p>પાક, પ્રકૃતિ અને પૈસાનો રક્ષક</p>
+    <p>પ્રાકૃતિકની પહેલથી પાક, પ્રકૃતિ અને પૈસાનો રક્ષક</p>
 </div>
 """, unsafe_allow_html=True)
 
