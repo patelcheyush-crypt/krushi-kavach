@@ -54,7 +54,7 @@ div.stButton > button:first-child:hover { transform: scale(1.02); }
 @keyframes scan { 0% { top: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 .wa-note { text-align: center; font-size: 12px; color: #d32f2f; margin-top: 5px; font-weight: bold; }
 .soil-prompt-box { background: #f1f8e9; border-left: 5px solid #2e7d32; padding: 15px; border-radius: 12px; margin-top: 18px; }
-.npk-box { background: #e0f2f1; border-left: 5px solid #00695c; padding: 15px; border-radius: 12px; margin-top: 12px; line-height: 1.6; color: #1b262c; }
+.npk-box { background: #e0f2f1; border-left: 5px solid #00695c; padding: 15px; border-radius: 12px; margin-top: 12px; line-height: 1.65; color: #1b262c; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -112,7 +112,7 @@ tts_greeting_map = {
     "hi": "नमस्कार किसान मित्र। आपकी रिपोर्ट इस प्रकार है।",
     "en": "Hello farmer friend. Here is your crop report.",
     "mr": "नमस्कार शेतकरी मित्र. तुमचा अहवाल खालीलप्रमाणे आहे.",
-    "bn": "নমস্কার কৃষক বন্ধু। আপনার রিপোর্ট নিচে দেওয়া হলো।",
+    "bn": "নমস্কার কৃষক বন্ধু। আপনার রিপোর্ট নিচে দেওয়া হলো।",
     "te": "నమస్కారం రైతు మిత్రమా. మీ నివేదిక ఇలా ఉంది.",
     "ta": "வணக்கம் விவசாய நண்பரே. உங்கள் அறிக்கை இதோ.",
     "kn": "ನಮಸ್ಕಾರ ರೈತ ಮಿತ್ರರೇ. ನಿಮ್ಮ ವರದಿ ಹೀಗಿದೆ.",
@@ -128,7 +128,7 @@ report_headings_by_lang = {
         "h3": "હવામાન, ભેજ અને છંટકાવનો શ્રેષ્ઠ સમય",
         "h4": "રોગ મુજબ પ્રાકૃતિક/ઓર્ગેનિક ઉપાયો (છંટકાવ રીત અને ૧ વીઘા માપ)",
         "h5": "પાન અને છોડની સ્થિતિ પરથી NPK ઊણપ ખ્યાલ અને પ્રાકૃતિક ઉપાય",
-        "h6": "રાસાયણિક દવા (વૈકલ્પિક - ૨ થી ૩ વિકલ્પો અને ખર્ચ સરખામણી)",
+        "h6": "રાસાયણિક દવાઓ (કટોકટી/વૈકલ્પિક - કંપની, લિક્વિડ/પાવડર ફોર્મ, બજાર ભાવ અને માપ)",
         "h7": "માપની ગણતરી અને સાવચેતી (૧ વીઘા = ૨૪ ગુંઠા)"
     },
     "hi": {
@@ -137,7 +137,7 @@ report_headings_by_lang = {
         "h3": "मौसम, नमी और छिड़काव का सही समय",
         "h4": "रोग अनुसार प्राकृतिक/जैविक उपाय (छिड़काव विधि और 1 बीघा माप)",
         "h5": "पत्ते और पौधे की स्थिति से NPK कमी समझ और प्राकृतिक उपाय",
-        "h6": "रासायनिक दवा (वैकल्पिक - 2 से 3 विकल्प और लागत तुलना)",
+        "h6": "रासायनिक दवाएं (आपातकालीन/वैकल्पिक - कंपनी, लिक्विड/पाउडर रूप, बाजार भाव और मात्रा)",
         "h7": "माप की गणना और सावधानियां (1 बीघा = 24 गुंठा)"
     },
     "en": {
@@ -146,7 +146,7 @@ report_headings_by_lang = {
         "h3": "Weather, Humidity & Best Spray Time",
         "h4": "Targeted Natural/Organic Remedies (Spraying Method & 1-Bigha Measurement)",
         "h5": "Leaf & Plant Condition NPK Deficiency Insight & Natural Options",
-        "h6": "Chemical Remedies (Optional - 2 to 3 Options & Cost Comparison)",
+        "h6": "Chemical Medicines (Emergency Fallback - Brand/Company, Liquid/Powder Form, Market Price & Dosage)",
         "h7": "Measurement Calculation & Safety Precautions (1 Bigha = 24 Gundha)"
     }
 }
@@ -448,6 +448,12 @@ def resolve_coords_and_weather(location_text, lat=None, lon=None):
     st.session_state["weather_cache_data"] = result_data
     return result_data
 
+def markdown_to_simple_html(md_text):
+    """NPK બોક્સમાં **બોલ્ડ** અને *ઇટાલિક* લખાણને સાચા HTML માં ફેરવે છે."""
+    html_text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', md_text)
+    html_text = re.sub(r'\*(.+?)\*', r'<i>\1</i>', html_text)
+    return html_text.replace("\n", "<br>")
+
 # 🧪 પાક મુજબ NPK પ્રાથમિકતા (ગુજરાતી, હિન્દી અને અંગ્રેજીમાં)
 CROP_NPK_PRIORITY_BY_LANG = {
     "gu": {
@@ -618,6 +624,12 @@ if 'last_yt_keywords' not in st.session_state:
     st.session_state.last_yt_keywords = []
 if 'last_is_blocked' not in st.session_state:
     st.session_state.last_is_blocked = False
+if 'last_audio_b64' not in st.session_state:
+    st.session_state.last_audio_b64 = None
+if 'last_audio_lang' not in st.session_state:
+    st.session_state.last_audio_lang = None
+if 'just_scanned' not in st.session_state:
+    st.session_state.just_scanned = False
 if 'soil_moisture_result' not in st.session_state:
     st.session_state.soil_moisture_result = None
 if 'booster_result' not in st.session_state:
@@ -682,7 +694,7 @@ if uploaded_files:
         
         first_file = uploaded_files[0]
         base64_img_preview = base64.b64encode(first_file.getvalue()).decode('utf-8')
-        mime_type_preview = "image/jpeg" if first_file.name.endswith(('jpg', 'jpeg')) else "image/png"
+        mime_type_preview = "image/jpeg" if first_file.name.lower().endswith(('jpg', 'jpeg')) else "image/png"
         
         scanner_html = f"""
         <div class='custom-card' style='text-align:center;'>
@@ -741,7 +753,15 @@ if uploaded_files:
         (From visible leaf/plant condition in the photo, estimate any likely deficiency among Nitrogen [N], Phosphorus [P], and Potash [K], state clearly that visual leaf/plant estimation is a preliminary indicator rather than a lab test, and provide 100% natural/organic options with 15L pump and 1-Bigha = 3 pumps = 45L water measurements.)
 
         ### 6. {rep_h['h6']}:
-        (2 to 3 disease-specific chemical options with estimated market price comparison and generic/same-molecule cost-saving note, plus 15L pump dosage.)
+        CRITICAL INSTRUCTION FOR SECTION 6 (DO NOT GIVE NPK FERTILIZERS HERE — GIVE ACTUAL MARKET CHEMICAL PESTICIDES / FUNGICIDES / INSECTICIDES / BACTERICIDES):
+        Start with a clear 1-line note: "First try natural remedies in Section 4; use these chemical medicines ONLY as an emergency fallback if the disease/pest is severe and cannot be controlled naturally."
+        Then provide **2 to 3 DIFFERENT real Indian market chemical medicine options** specifically for the disease/pest identified in Section 1 (include both popular branded options and a cheaper generic alternative).
+        Under EACH of the 2 to 3 chemical options, you MUST clearly list ALL 5 bullet points:
+        - **બ્રાન્ડ અને કંપનીનું નામ (Brand & Company Name):** Real Indian agro-market brand & company (e.g., Bayer, Syngenta, UPL, Dhanuka, Indofil, Coromandel, Corteva, or Indian generic brand).
+        - **ટેકનિકલ કન્ટેન્ટ અને સ્વરૂપ (Technical Molecule & Form):** Exact chemical molecule + explicitly mention whether it comes in **લિક્વિડ ફોર્મ (Liquid - EC / SC / SL)** or **પાવડર/દાણાદાર ફોર્મ (Powder/Granules - WP / WDG / SG)**.
+        - **અંદાજિત બજાર ભાવ (Estimated Market Price):** Realistic approximate Indian agro-store price in ₹ (e.g., for 100 ml / 250 ml bottle or 250 g / 500 g pack).
+        - **૧૫ લિટર પંપ અને ૧ વીઘા (૩ પંપ) નું ચોક્કસ માપ (Exact Dosage & Purchase Quantity):** Exact ml or grams per 15-liter pump AND exact total ml/grams needed for 1 Bigha (3 pumps = 45 liters water), so the farmer knows exactly how much to buy at the shop.
+        - **ખર્ચ બચાવવાની સલાહ (Cost-Saving Comparison):** Clearly explain how choosing a generic/Indian company's product with the **EXACT SAME Technical Content** saves ₹150–₹500 compared to an expensive MNC brand.
 
         ### 7. {rep_h['h7']}:
         (State clearly for farm crops: "1 Bigha = 24 Gundha, 3 pumps of 15 liters = 45 liters water", plus mask, gloves, wind direction, and washing hands.)
@@ -755,7 +775,7 @@ if uploaded_files:
         contents_parts = [{"type": "text", "text": smart_prompt}]
         for file in uploaded_files:
             b64_img = base64.b64encode(file.getvalue()).decode('utf-8')
-            m_type = "image/jpeg" if file.name.endswith(('jpg', 'jpeg')) else "image/png"
+            m_type = "image/jpeg" if file.name.lower().endswith(('jpg', 'jpeg')) else "image/png"
             contents_parts.append({
                 "type": "image_url",
                 "image_url": {"url": f"data:{m_type};base64,{b64_img}"}
@@ -764,7 +784,7 @@ if uploaded_files:
         data = {
             "model": "gpt-4o-mini",
             "messages": [{"role": "user", "content": contents_parts}],
-            "max_tokens": 3300,
+            "max_tokens": 3800,
             "temperature": 0.2
         }
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}
@@ -795,6 +815,9 @@ if uploaded_files:
                 st.session_state.last_analysis_report = text_response
                 st.session_state.last_analysis_weather = weather_pack
                 st.session_state.last_yt_keywords = yt_keywords
+                st.session_state.last_audio_b64 = None
+                st.session_state.last_audio_lang = None
+                st.session_state.just_scanned = True
                 st.session_state.soil_moisture_result = None
             else:
                 scanner_placeholder.empty()
@@ -821,18 +844,26 @@ if st.session_state.last_analysis_report:
         whatsapp_msg = f"🛡️ {ui['school_name']} ({st.session_state.live_location})\n\n{clean_text_for_sharing}\n\n{ui['venue']}"
 
         if voice_enabled:
-            audio_clean_text = re.sub(r'[#*_`~\[\]<>|•▶🛡️📸🌱🧪⚡📍💬📺💦▶️]+', ' ', clean_text_for_sharing)
-            audio_clean_text = re.sub(r'\s+', ' ', audio_clean_text).strip()
-            greeting = tts_greeting_map.get(target_lang_code, tts_greeting_map["en"])
-            try:
-                tts = gTTS(text=f"{greeting} {audio_clean_text[:2800]}", lang=target_lang_code)
-                fp = io.BytesIO()
-                tts.write_to_fp(fp)
-                fp.seek(0)
-                audio_b64 = base64.b64encode(fp.read()).decode()
-                st.markdown(f'''<audio autoplay controls><source src="data:audio/mp3;base64,{audio_b64}" type="audio/mp3"></audio>''', unsafe_allow_html=True)
-            except Exception:
-                pass
+            if st.session_state.last_audio_b64 is None or st.session_state.last_audio_lang != target_lang_code:
+                audio_clean_text = re.sub(r'[#*_`~\[\]<>|•▶🛡️📸🌱🧪⚡📍💬📺💦▶️]+', ' ', clean_text_for_sharing)
+                audio_clean_text = re.sub(r'\s+', ' ', audio_clean_text).strip()
+                greeting = tts_greeting_map.get(target_lang_code, tts_greeting_map["en"])
+                try:
+                    tts = gTTS(text=f"{greeting} {audio_clean_text[:2800]}", lang=target_lang_code)
+                    fp = io.BytesIO()
+                    tts.write_to_fp(fp)
+                    fp.seek(0)
+                    st.session_state.last_audio_b64 = base64.b64encode(fp.read()).decode()
+                    st.session_state.last_audio_lang = target_lang_code
+                except Exception:
+                    st.session_state.last_audio_b64 = None
+
+            if st.session_state.last_audio_b64:
+                autoplay_attr = "autoplay" if st.session_state.just_scanned else ""
+                st.markdown(
+                    f'''<audio {autoplay_attr} controls><source src="data:audio/mp3;base64,{st.session_state.last_audio_b64}" type="audio/mp3"></audio>''',
+                    unsafe_allow_html=True
+                )
 
         st.markdown(text_response)
 
@@ -920,7 +951,7 @@ if st.session_state.last_analysis_report:
                     soil_parts = [{"type": "text", "text": soil_prompt}]
                     if post_soil_photo is not None:
                         s_b64 = base64.b64encode(post_soil_photo.getvalue()).decode("utf-8")
-                        s_mime = "image/jpeg" if post_soil_photo.name.endswith(("jpg", "jpeg")) else "image/png"
+                        s_mime = "image/jpeg" if post_soil_photo.name.lower().endswith(("jpg", "jpeg")) else "image/png"
                         soil_parts.append({"type": "image_url", "image_url": {"url": f"data:{s_mime};base64,{s_b64}"}})
 
                     try:
@@ -942,7 +973,9 @@ if st.session_state.last_analysis_report:
                 st.markdown(st.session_state.soil_moisture_result)
 
         st.markdown("</div>", unsafe_allow_html=True)
-        st.balloons()
+        if st.session_state.just_scanned:
+            st.balloons()
+            st.session_state.just_scanned = False
 
 # --- 🧪 લક્ષણો અને પાક મુજબ NPK (નાઈટ્રોજન, ફોસ્ફરસ, પોટાશ) ખ્યાલ — ZERO Paid API Cost ---
 st.markdown("<div class='npk-card'>", unsafe_allow_html=True)
@@ -982,7 +1015,7 @@ if st.button(ui['npk_btn'], key="btn_analyze_npk"):
     st.session_state.npk_result = build_symptom_npk_advice(npk_crop, npk_symptom, target_lang_code)
 
 if st.session_state.npk_result:
-    st.markdown(f"<div class='npk-box'>{st.session_state.npk_result.replace(chr(10), '<br>')}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='npk-box'>{markdown_to_simple_html(st.session_state.npk_result)}</div>", unsafe_allow_html=True)
 
 st.markdown("</div>", unsafe_allow_html=True)
 
@@ -1099,7 +1132,7 @@ if st.button(ui['booster_btn'], key="btn_generate_booster"):
         b_parts = [{"type": "text", "text": booster_prompt}]
         if booster_photo is not None:
             bp_b64 = base64.b64encode(booster_photo.getvalue()).decode("utf-8")
-            bp_mime = "image/jpeg" if booster_photo.name.endswith(("jpg", "jpeg")) else "image/png"
+            bp_mime = "image/jpeg" if booster_photo.name.lower().endswith(("jpg", "jpeg")) else "image/png"
             b_parts.append({"type": "image_url", "image_url": {"url": f"data:{bp_mime};base64,{bp_b64}"}})
 
         try:
