@@ -55,6 +55,12 @@ div.stButton > button:first-child:hover { transform: scale(1.02); }
 .wa-note { text-align: center; font-size: 12px; color: #d32f2f; margin-top: 5px; font-weight: bold; }
 .soil-prompt-box { background: #f1f8e9; border-left: 5px solid #2e7d32; padding: 15px; border-radius: 12px; margin-top: 18px; }
 .npk-box { background: #e0f2f1; border-left: 5px solid #00695c; padding: 15px; border-radius: 12px; margin-top: 12px; line-height: 1.65; color: #1b262c; }
+
+/* રાસાયણિક ભાવ સરખામણી ટેબલ માટે સ્વચ્છ મોબાઈલ સ્ટાઇલ */
+.stMarkdown table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.stMarkdown th { background-color: #2e7d32; color: white; padding: 10px 8px; text-align: left; font-weight: bold; }
+.stMarkdown td { padding: 9px 8px; border-bottom: 1px solid #e0e0e0; background-color: #ffffff; color: #212121; }
+.stMarkdown tr:nth-child(even) td { background-color: #f1f8e9; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -66,7 +72,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# 🌟 ભાષા પસંદગી (Language Selector — હંમેશા સ્પષ્ટ દેખાય તે રીતે) 🌟
+# 🌟 ભાષા પસંદગી 🌟
 languages = {
     "ગુજરાતી (Gujarati)": "gu",
     "हिंदी (Hindi)": "hi",
@@ -127,8 +133,8 @@ report_headings_by_lang = {
         "h2": "રોગની તીવ્રતા, તબક્કો અને ચેતવણી (%)",
         "h3": "હવામાન, ભેજ અને છંટકાવનો શ્રેષ્ઠ સમય",
         "h4": "રોગ મુજબ પ્રાકૃતિક/ઓર્ગેનિક ઉપાયો (છંટકાવ રીત અને ૧ વીઘા માપ)",
-        "h5": "પાન અને છોડની સ્થિતિ પરથી NPK ઊણપ ખ્યાલ અને પ્રાકૃતિક ઉપાય",
-        "h6": "રાસાયણિક દવાઓ (કટોકટી/વૈકલ્પિક - કંપની, લિક્વિડ/પાવડર ફોર્મ, બજાર ભાવ અને માપ)",
+        "h5": "પાન પરથી NPK ઊણપ ખ્યાલ (અલગ ખાતરની જરૂર છે કે નહીં?)",
+        "h6": "રાસાયણિક દવાઓ (કટોકટી વિકલ્પ - એક જ ટેકનિકલ, ૩ કંપનીના ઓછાથી વધુ ભાવ સરખામણી)",
         "h7": "માપની ગણતરી અને સાવચેતી (૧ વીઘા = ૨૪ ગુંઠા)"
     },
     "hi": {
@@ -136,8 +142,8 @@ report_headings_by_lang = {
         "h2": "रोग की तीव्रता, अवस्था और चेतावनी (%)",
         "h3": "मौसम, नमी और छिड़काव का सही समय",
         "h4": "रोग अनुसार प्राकृतिक/जैविक उपाय (छिड़काव विधि और 1 बीघा माप)",
-        "h5": "पत्ते और पौधे की स्थिति से NPK कमी समझ और प्राकृतिक उपाय",
-        "h6": "रासायनिक दवाएं (आपातकालीन/वैकल्पिक - कंपनी, लिक्विड/पाउडर रूप, बाजार भाव और मात्रा)",
+        "h5": "पत्ते से NPK कमी की समझ (क्या अलग खाद की आवश्यकता है?)",
+        "h6": "रासायनिक दवाएं (आपातकालीन विकल्प - एक ही टेक्निकल, 3 कंपनियों के कम से अधिक भाव तुलना)",
         "h7": "माप की गणना और सावधानियां (1 बीघा = 24 गुंठा)"
     },
     "en": {
@@ -145,8 +151,8 @@ report_headings_by_lang = {
         "h2": "Disease Severity, Stage & Warning (%)",
         "h3": "Weather, Humidity & Best Spray Time",
         "h4": "Targeted Natural/Organic Remedies (Spraying Method & 1-Bigha Measurement)",
-        "h5": "Leaf & Plant Condition NPK Deficiency Insight & Natural Options",
-        "h6": "Chemical Medicines (Emergency Fallback - Brand/Company, Liquid/Powder Form, Market Price & Dosage)",
+        "h5": "Leaf NPK Deficiency Insight (Is Extra Fertilizer Needed?)",
+        "h6": "Chemical Medicines (Emergency Fallback - Same Technical Content, 3 Companies Low-to-High Price Comparison)",
         "h7": "Measurement Calculation & Safety Precautions (1 Bigha = 24 Gundha)"
     }
 }
@@ -740,28 +746,36 @@ if uploaded_files:
         (Estimated damage %, early-stage immediate action warning, and PMFBY note if farm crop damage >= 80%.)
 
         ### 3. {rep_h['h3']} ({st.session_state.live_location}):
-        ({weather_details} Explain rain probability, humidity %, and when spraying organic/natural solutions like Jeevamrut, Nimastra, Limdastra, sour buttermilk + asafoetida spray, or other remedies is best or should be avoided.)
+        ({weather_details} Explain rain probability, humidity %, and when spraying organic/natural solutions is best or should be avoided.)
 
         ### 4. {rep_h['h4']}:
-        Select ONLY 2 to 3 organic remedies scientifically suited to the identified problem.
+        Select ONLY 2 to 3 organic remedies scientifically suited to the identified problem in Section 1.
         Under EACH remedy write:
         - Preparation & 15-liter pump measurement (or 1L bottle for potted/home plants).
         - How & when to spray (filtering, upper/lower leaf coverage, morning/evening timing, spray interval).
         - Total quantity & pump count for 1 Bigha (24 Gundha) using "1 Bigha = 3 pumps of 15 liters = 45 liters water".
 
         ### 5. {rep_h['h5']}:
-        (From visible leaf/plant condition in the photo, estimate any likely deficiency among Nitrogen [N], Phosphorus [P], and Potash [K], state clearly that visual leaf/plant estimation is a preliminary indicator rather than a lab test, and provide 100% natural/organic options with 15L pump and 1-Bigha = 3 pumps = 45L water measurements.)
+        SMART ANTI-REPETITION & CROSS-LINKING RULE (VERY IMPORTANT — DO NOT DUPLICATE SECTION 4):
+        - First, examine the leaf/plant photo for any preliminary signs of Nitrogen (N), Phosphorus (P), or Potash (K) deficiency (briefly mention that leaf inspection is a preliminary visual indicator, not a lab soil test).
+        - SECOND, compare that NPK need directly against the organic remedies you ALREADY recommended in Section 4:
+          * **CASE A — ALREADY COVERED BY SECTION 4:** If any natural spray/remedy already listed in Section 4 (such as Jeevamrut, Panchagavya, cow urine solution, sour buttermilk tonic, etc.) ALSO supplies/fulfills this visible deficiency (e.g., Nitrogen or general nutrition), **DO NOT repeat that remedy or its recipe again!** Instead, clearly reassure the farmer in {target_lang_name}: state that although leaf signs suggest [N/P/K] deficiency, applying the **[exact Section 4 remedy name]** already recommended above will naturally fulfill this deficiency too — so **no separate extra fertilizer or duplicate spray is needed**.
+          * **CASE B — NOT COVERED BY SECTION 4:** ONLY if the Section 4 remedies are strictly pest/fungus control (like Neem Oil, Sticky Traps, Agniastra) and do NOT cover the visible NPK deficiency (for example, Phosphorus or Potash deficiency), suggest 1 distinct, non-overlapping natural/organic nutrient remedy (with 15L pump and 1-Bigha = 3 pumps = 45L water measurement) to fill that specific gap.
+          * **CASE C — NO CLEAR DEFICIENCY:** If no clear NPK deficiency is seen on the leaves, state clearly that no separate fertilizer is required right now.
 
         ### 6. {rep_h['h6']}:
-        CRITICAL INSTRUCTION FOR SECTION 6 (DO NOT GIVE NPK FERTILIZERS HERE — GIVE ACTUAL MARKET CHEMICAL PESTICIDES / FUNGICIDES / INSECTICIDES / BACTERICIDES):
-        Start with a clear 1-line note: "First try natural remedies in Section 4; use these chemical medicines ONLY as an emergency fallback if the disease/pest is severe and cannot be controlled naturally."
-        Then provide **2 to 3 DIFFERENT real Indian market chemical medicine options** specifically for the disease/pest identified in Section 1 (include both popular branded options and a cheaper generic alternative).
-        Under EACH of the 2 to 3 chemical options, you MUST clearly list ALL 5 bullet points:
-        - **બ્રાન્ડ અને કંપનીનું નામ (Brand & Company Name):** Real Indian agro-market brand & company (e.g., Bayer, Syngenta, UPL, Dhanuka, Indofil, Coromandel, Corteva, or Indian generic brand).
-        - **ટેકનિકલ કન્ટેન્ટ અને સ્વરૂપ (Technical Molecule & Form):** Exact chemical molecule + explicitly mention whether it comes in **લિક્વિડ ફોર્મ (Liquid - EC / SC / SL)** or **પાવડર/દાણાદાર ફોર્મ (Powder/Granules - WP / WDG / SG)**.
-        - **અંદાજિત બજાર ભાવ (Estimated Market Price):** Realistic approximate Indian agro-store price in ₹ (e.g., for 100 ml / 250 ml bottle or 250 g / 500 g pack).
-        - **૧૫ લિટર પંપ અને ૧ વીઘા (૩ પંપ) નું ચોક્કસ માપ (Exact Dosage & Purchase Quantity):** Exact ml or grams per 15-liter pump AND exact total ml/grams needed for 1 Bigha (3 pumps = 45 liters water), so the farmer knows exactly how much to buy at the shop.
-        - **ખર્ચ બચાવવાની સલાહ (Cost-Saving Comparison):** Clearly explain how choosing a generic/Indian company's product with the **EXACT SAME Technical Content** saves ₹150–₹500 compared to an expensive MNC brand.
+        CRITICAL INSTRUCTION FOR SECTION 6 (ACTUAL MARKET CHEMICAL PESTICIDES / FUNGICIDES / INSECTICIDES ONLY — NO NPK FERTILIZERS):
+        - Start with a 1-line note: "First prioritize the natural remedies in Section 4; use chemical medicine ONLY as an emergency fallback if the problem is severe and cannot be controlled naturally."
+        - Choose ONE exact best-suited **Technical Content / Molecule** (specify exact concentration & form: **Liquid EC/SC/SL** or **Powder/Granules WP/WDG/SG**) for the disease/pest identified in Section 1.
+        - Provide **AT LEAST 3 DIFFERENT Indian market brands/companies** that contain this **EXACT SAME Technical Content** so the farmer can make a true price comparison.
+        - **STRICT PRICE SORTING ORDER (MANDATORY):** Always sort the 3 companies strictly from **LOWEST PRICE FIRST (Rank 1 — Most Economical/Generic)** → **MEDIUM PRICE (Rank 2 — Mid-Range Brand)** → **HIGHEST PRICE (Rank 3 — Expensive Premium/MNC Brand)**.
+        - Present the 3 companies in a clean Markdown Table with these columns (translated into {target_lang_name}):
+          | ક્રમ | બ્રાન્ડ અને કંપનીનું નામ | સ્વરૂપ (લિક્વિડ/પાવડર) | પેક સાઈઝ અને અંદાજિત બજાર ભાવ (₹) |
+          (Use realistic approximate Indian agro-store prices for the SAME pack size across all 3 rows, e.g., all 100 ml or all 250 ml or all 500 g, so price comparison is 100% fair and obvious!)
+        - Immediately below the table, write 3 short, clear bullet points:
+          1. **એક સરખું ટેકનિકલ કન્ટેન્ટ:** Clearly name the exact shared molecule & % present in all 3 brands above.
+          2. **ખેડૂતની સીધી બચત (₹):** Explicitly show the rupee difference saved by buying Rank #1 (lowest price) instead of Rank #3 (highest price) for the exact same technical effect.
+          3. **દુકાનેથી કેટલી દવા લાવવી (માપ):** Exact ml/grams per 15-liter pump AND exact total ml/grams required for 1 Bigha (3 pumps = 45 liters water).
 
         ### 7. {rep_h['h7']}:
         (State clearly for farm crops: "1 Bigha = 24 Gundha, 3 pumps of 15 liters = 45 liters water", plus mask, gloves, wind direction, and washing hands.)
@@ -846,6 +860,7 @@ if st.session_state.last_analysis_report:
         if voice_enabled:
             if st.session_state.last_audio_b64 is None or st.session_state.last_audio_lang != target_lang_code:
                 audio_clean_text = re.sub(r'[#*_`~\[\]<>|•▶🛡️📸🌱🧪⚡📍💬📺💦▶️]+', ' ', clean_text_for_sharing)
+                audio_clean_text = re.sub(r'-{2,}', ' ', audio_clean_text)
                 audio_clean_text = re.sub(r'\s+', ' ', audio_clean_text).strip()
                 greeting = tts_greeting_map.get(target_lang_code, tts_greeting_map["en"])
                 try:
