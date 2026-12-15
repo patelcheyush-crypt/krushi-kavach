@@ -56,7 +56,7 @@ div.stButton > button:first-child:hover { transform: scale(1.02); }
 .soil-prompt-box { background: #f1f8e9; border-left: 5px solid #2e7d32; padding: 15px; border-radius: 12px; margin-top: 18px; }
 .npk-box { background: #e0f2f1; border-left: 5px solid #00695c; padding: 15px; border-radius: 12px; margin-top: 12px; line-height: 1.65; color: #1b262c; }
 
-/* રાસાયણિક ભાવ સરખામણી ટેબલ માટે સ્વચ્છ મોબાઈલ સ્ટાઇલ */
+/* રાસાયણિક દવા ભાવ સરખામણી ટેબલ માટે સ્વચ્છ મોબાઈલ સ્ટાઇલ */
 .stMarkdown table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
 .stMarkdown th { background-color: #2e7d32; color: white; padding: 10px 8px; text-align: left; font-weight: bold; }
 .stMarkdown td { padding: 9px 8px; border-bottom: 1px solid #e0e0e0; background-color: #ffffff; color: #212121; }
@@ -134,8 +134,9 @@ report_headings_by_lang = {
         "h3": "હવામાન, ભેજ અને છંટકાવનો શ્રેષ્ઠ સમય",
         "h4": "રોગ મુજબ પ્રાકૃતિક/ઓર્ગેનિક ઉપાયો (છંટકાવ રીત અને ૧ વીઘા માપ)",
         "h5": "પાન પરથી NPK ઊણપ ખ્યાલ (અલગ ખાતરની જરૂર છે કે નહીં?)",
-        "h6": "રાસાયણિક દવાઓ (કટોકટી વિકલ્પ - એક જ ટેકનિકલ, ૩ કંપનીના ઓછાથી વધુ ભાવ સરખામણી)",
-        "h7": "માપની ગણતરી અને સાવચેતી (૧ વીઘા = ૨૪ ગુંઠા)"
+        "h6": "રાસાયણિક દવાઓ (કટોકટી વિકલ્પ — એક જ કન્ટેન્ટ, ૩ દવાના નામ, કંપની અને ઓછાથી વધુ બજાર ભાવ)",
+        "h7": "માપની ગણતરી અને સાવચેતી (૧ વીઘા = ૨૪ ગુંઠા)",
+        "t_cols": "| ક્રમ | દવાનું નામ | કંપનીનું નામ | અંદાજિત બજાર ભાવ (₹) |"
     },
     "hi": {
         "h1": "फसल/पौधे और रोग की पहचान",
@@ -143,8 +144,9 @@ report_headings_by_lang = {
         "h3": "मौसम, नमी और छिड़काव का सही समय",
         "h4": "रोग अनुसार प्राकृतिक/जैविक उपाय (छिड़काव विधि और 1 बीघा माप)",
         "h5": "पत्ते से NPK कमी की समझ (क्या अलग खाद की आवश्यकता है?)",
-        "h6": "रासायनिक दवाएं (आपातकालीन विकल्प - एक ही टेक्निकल, 3 कंपनियों के कम से अधिक भाव तुलना)",
-        "h7": "माप की गणना और सावधानियां (1 बीघा = 24 गुंठा)"
+        "h6": "रासायनिक दवाएं (आपातकालीन विकल्प — एक ही कंटेंट, 3 दवाओं के नाम, कंपनी और कम से अधिक बाजार भाव)",
+        "h7": "माप की गणना और सावधानियां (1 बीघा = 24 गुंठा)",
+        "t_cols": "| क्रम | दवा का नाम | कंपनी का नाम | अनुमानित बाजार भाव (₹) |"
     },
     "en": {
         "h1": "Crop/Plant & Disease Identification",
@@ -152,8 +154,9 @@ report_headings_by_lang = {
         "h3": "Weather, Humidity & Best Spray Time",
         "h4": "Targeted Natural/Organic Remedies (Spraying Method & 1-Bigha Measurement)",
         "h5": "Leaf NPK Deficiency Insight (Is Extra Fertilizer Needed?)",
-        "h6": "Chemical Medicines (Emergency Fallback - Same Technical Content, 3 Companies Low-to-High Price Comparison)",
-        "h7": "Measurement Calculation & Safety Precautions (1 Bigha = 24 Gundha)"
+        "h6": "Chemical Medicines (Emergency Fallback — Same Content, 3 Medicine Names, Companies & Low-to-High Market Price)",
+        "h7": "Measurement Calculation & Safety Precautions (1 Bigha = 24 Gundha)",
+        "t_cols": "| No. | Medicine Name | Company Name | Est. Market Price (₹) |"
     }
 }
 rep_h = report_headings_by_lang.get(target_lang_code, report_headings_by_lang["en"])
@@ -766,16 +769,17 @@ if uploaded_files:
         ### 6. {rep_h['h6']}:
         CRITICAL INSTRUCTION FOR SECTION 6 (ACTUAL MARKET CHEMICAL PESTICIDES / FUNGICIDES / INSECTICIDES ONLY — NO NPK FERTILIZERS):
         - Start with a 1-line note: "First prioritize the natural remedies in Section 4; use chemical medicine ONLY as an emergency fallback if the problem is severe and cannot be controlled naturally."
-        - Choose ONE exact best-suited **Technical Content / Molecule** (specify exact concentration & form: **Liquid EC/SC/SL** or **Powder/Granules WP/WDG/SG**) for the disease/pest identified in Section 1.
-        - Provide **AT LEAST 3 DIFFERENT Indian market brands/companies** that contain this **EXACT SAME Technical Content** so the farmer can make a true price comparison.
-        - **STRICT PRICE SORTING ORDER (MANDATORY):** Always sort the 3 companies strictly from **LOWEST PRICE FIRST (Rank 1 — Most Economical/Generic)** → **MEDIUM PRICE (Rank 2 — Mid-Range Brand)** → **HIGHEST PRICE (Rank 3 — Expensive Premium/MNC Brand)**.
-        - Present the 3 companies in a clean Markdown Table with these columns (translated into {target_lang_name}):
-          | ક્રમ | બ્રાન્ડ અને કંપનીનું નામ | સ્વરૂપ (લિક્વિડ/પાવડર) | પેક સાઈઝ અને અંદાજિત બજાર ભાવ (₹) |
-          (Use realistic approximate Indian agro-store prices for the SAME pack size across all 3 rows, e.g., all 100 ml or all 250 ml or all 500 g, so price comparison is 100% fair and obvious!)
-        - Immediately below the table, write 3 short, clear bullet points:
-          1. **એક સરખું ટેકનિકલ કન્ટેન્ટ:** Clearly name the exact shared molecule & % present in all 3 brands above.
-          2. **ખેડૂતની સીધી બચત (₹):** Explicitly show the rupee difference saved by buying Rank #1 (lowest price) instead of Rank #3 (highest price) for the exact same technical effect.
-          3. **દુકાનેથી કેટલી દવા લાવવી (માપ):** Exact ml/grams per 15-liter pump AND exact total ml/grams required for 1 Bigha (3 pumps = 45 liters water).
+        - Right above the table, clearly state in ONE bold line the shared **Technical Content (એક સરખું ટેકનિકલ કન્ટેન્ટ)** and its formulation (prefer **Liquid / પ્રવાહી ફોર્મ — EC/SC/SL** wherever available for the disease/pest, or exact WP/WDG if standard) plus the **same pack size** being compared (e.g., 100 ml or 250 ml).
+        - Then output a Markdown Table with **EXACTLY these 4 columns in this EXACT order**:
+          {rep_h['t_cols']}
+        - **STRICT RULES FOR THE 3 ROWS OF THE TABLE (MANDATORY):**
+          1. Column 1 (`ક્રમ`): `1`, `2`, `3` (strictly sorted from **LOWEST PRICE FIRST** in row 1 → medium price in row 2 → highest price in row 3).
+          2. Column 2 (`દવાનું નામ`): MUST be **3 DIFFERENT REAL Indian commercial medicine product/brand names** that all contain the **EXACT SAME Technical Content** stated above (e.g., for Imidacloprid 17.8% SL sucking pests: `વિક્ટર (Victor)`, `મીડિયા (Media)`, `કોન્ફિડોર (Confidor)`; for Azoxystrobin + Tebuconazole / Carbendazim + Mancozeb fungus: real distinct product names like `સાફ (Saaf)`, `સિક્સર (Sixer)`, `કમ્પેનિયન (Companion)` — ALWAYS choose the exact right molecule and 3 real Indian commercial medicine names for the detected disease!). **NEVER** write generic words like "Generic Brand", "Local Medicine", "Liquid", or repeat the company name in Column 2.
+          3. Column 3 (`કંપનીનું નામ`): **3 DIFFERENT real agrochemical companies** matching each medicine name in Column 2 (e.g., `Insecticides India`, `Dhanuka`, `Bayer`).
+          4. Column 4 (`અંદાજિત બજાર ભાવ (₹)`): Realistic approximate Indian agro-store price in ₹ for the **exact same pack size** (e.g., `₹180 (100 ml)`, `₹230 (100 ml)`, `₹310 (100 ml)`), strictly increasing from Row 1 to Row 3.
+        - Immediately below the table, write ONLY 2 short, clear bullet points:
+          1. **ખેડૂતની સીધી બચત (₹):** Explicitly show how many rupees the farmer saves by choosing Medicine #1 (lowest price) instead of Medicine #3 (highest price) since all 3 have the exact same technical content.
+          2. **દુકાનેથી કેટલી દવા લાવવી (માપ):** Exact ml (or grams) per 15-liter pump AND exact total ml (or grams) needed for 1 Bigha (3 pumps = 45 liters water).
 
         ### 7. {rep_h['h7']}:
         (State clearly for farm crops: "1 Bigha = 24 Gundha, 3 pumps of 15 liters = 45 liters water", plus mask, gloves, wind direction, and washing hands.)
