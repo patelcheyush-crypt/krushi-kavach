@@ -165,11 +165,11 @@ tts_greeting_map = {
     "pa": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਕਿਸਾਨ ਵੀਰੋ। ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਇਸ ਤਰ੍ਹਾਂ ਹੈ।"
 }
 
-# 🌟 રિપોર્ટનો ક્રમ: સૌથી પહેલા ઓળખ અને તરત જ ટોપ-લેવલ પ્રાકૃતિક ઉપાયો (બનાવવાની રીત સહિત)! 🌟
+# 🌟 રિપોર્ટના શીર્ષકો 🌟
 report_headings_by_lang = {
     "gu": {
         "h1": "પાક/છોડ, રોગની ઓળખ અને તીવ્રતા (%)",
-        "h2": "🌿 ટોપ-લેવલ શ્રેષ્ઠ પ્રાકૃતિક ઉપાયો (બનાવવાની સંપૂર્ણ રીત અને માપ સહિત)",
+        "h2": "🌿 શ્રેષ્ઠ પ્રાકૃતિક ઉપાયો (બનાવવાની સંપૂર્ણ રીત અને માપ)",
         "h3": "હવામાન, ભેજ અને છંટકાવનો શ્રેષ્ઠ સમય",
         "h4": "પાન પરથી NPK ઊણપ ખ્યાલ (અલગ ખાતરની જરૂર છે કે નહીં?)",
         "h5": "રાસાયણિક દવાઓ (માત્ર કટોકટી વિકલ્પ — એક જ કન્ટેન્ટ, ૩ દવા, કંપની, પેક સાઈઝ અને ઓછાથી વધુ ભાવ)",
@@ -178,7 +178,7 @@ report_headings_by_lang = {
     },
     "hi": {
         "h1": "फसल/पौधे, रोग की पहचान और तीव्रता (%)",
-        "h2": "🌿 टॉप-लेवल सर्वश्रेष्ठ प्राकृतिक उपाय (बनाने की पूरी विधि और माप सहित)",
+        "h2": "🌿 सर्वश्रेष्ठ प्राकृतिक उपाय (बनाने की पूरी विधि और माप)",
         "h3": "मौसम, नमी और छिड़काव का सही समय",
         "h4": "पत्ते से NPK कमी की समझ (क्या अलग खाद की आवश्यकता है?)",
         "h5": "रासायनिक दवाएं (केवल आपातकालीन विकल्प — एक ही कंटेंट, 3 दवाएं, कंपनी, पैक साइज और कम से अधिक भाव)",
@@ -187,7 +187,7 @@ report_headings_by_lang = {
     },
     "en": {
         "h1": "Crop/Plant, Disease Identification & Severity (%)",
-        "h2": "🌿 Top-Level Best Natural/Organic Remedies (With Complete Preparation Method & Dosage)",
+        "h2": "🌿 Best Natural/Organic Remedies (Complete Preparation Method & Dosage)",
         "h3": "Weather, Humidity & Best Spray Time",
         "h4": "Leaf NPK Deficiency Insight (Is Extra Fertilizer Needed?)",
         "h5": "Chemical Medicines (Emergency Fallback Only — Same Content, 3 Medicines, Companies, Pack Size & Low-to-High Price)",
@@ -403,16 +403,16 @@ if not API_KEY:
 SEED_COATING_DB = {
     "gu": {
         "મગફળી (Groundnut)": {
-            "primary": "બીજામૃત (દેશી ગાયનું ગોબર + ગૌમૂત્ર + કળીચૂનો + શેઢાની જીવંત માટી)",
-            "bio": "ટ્રાઇકોડર્મા વિરિડી (ફૂગ અને ઉગસૂક/મૂળનો સડો અટકાવવા) + રાઇઝોબિયમ અને PSB કલ્ચર (મૂળમાં નાઈટ્રોજનની ગાંઠો વધારવા)",
+            "primary": "બીજામૃત (દેશી ગાયનું તાજું છાણ + ગૌમૂત્ર + કળીચૂનો + શેઢાની જીવંત માટી)",
+            "bio": "ટ્રાઇકોડર્મા વિરિડી (કૃષિ કેન્દ્ર/એગ્રોમાં મળતી કુદરતી ફૂગનાશક દવા) + રાઇઝોબિયમ અને PSB કલ્ચર (મૂળમાં નાઈટ્રોજનની ગાંઠો વધારવા)",
             "dose_per_kg": (100, 10, 10),
             "pest_shield": "મૂળનો સડો (Collar Rot), ઉગસૂક, સફેદ ફૂગ અને જમીનની જીવાત (ઊધઈ/મુંડા) થી શરૂઆતનું રક્ષણ.",
             "power": "ઉગાવાની ટકાવારી ૧૫–૨૫% વધે છે, મૂળ મજબૂત બને છે અને ડોડવા વધુ બેસે છે.",
             "caution": "મગફળીના દાણાની લાલ ફોતરી ન ઉતરે તે માટે હાથથી ખૂબ હળવેથી પટ આપવો; ઘસવા નહીં."
         },
         "સોયાબીન (Soybean)": {
-            "primary": "બીજામૃત (ગોબર + ગૌમૂત્ર + ચૂનો + જીવંત માટીનું પાતળું દ્રાવણ)",
-            "bio": "ટ્રાઇકોડર્મા વિરિડી + સોયાબીન રાઇઝોબિયમ + PSB કલ્ચર",
+            "primary": "બીજામૃત (દેશી ગાયનું તાજું છાણ + ગૌમૂત્ર + કળીચૂનો + શેઢાની જીવંત માટી)",
+            "bio": "ટ્રાઇકોડર્મા વિરિડી (કુદરતી જૈવિક ફૂગનાશક) + સોયાબીન રાઇઝોબિયમ અને PSB કલ્ચર",
             "dose_per_kg": (80, 10, 10),
             "pest_shield": "બીજ સડી જવું, કોલર રોટ, મૂળની ફૂગ અને જમીનમાં કીડા-જીવાતથી બચાવ.",
             "power": "એકસરખો ઝડપી ઉગાવો મળે છે અને છોડમાં શરૂઆતથી જ રોગપ્રતિકારક શક્તિ વધે છે.",
@@ -420,7 +420,7 @@ SEED_COATING_DB = {
         },
         "કપાસ (Cotton)": {
             "primary": "બીજામૃત + હળદર-રાખનું હળવું રક્ષણાત્મક પડ",
-            "bio": "ટ્રાઇકોડર્મા વિરિડી + એઝોટોબેક્ટર અને PSB કલ્ચર",
+            "bio": "ટ્રાઇકોડર્મા વિરિડી (કુદરતી જૈવિક ફૂગનાશક) + એઝોટોબેક્ટર અને PSB કલ્ચર",
             "dose_per_kg": (120, 10, 10),
             "pest_shield": "મૂળનો સડો (Root Rot), સુકારો (Wilt) અને જમીનની ઊધઈ/જીવાતથી મજબૂત કવચ.",
             "power": "મૂળ ઊંડા ઉતરે છે, છોડની શરૂઆતની ફૂટ મજબૂત બને છે અને ભેજની ખેંચ સામે ટકી શકે છે.",
@@ -428,7 +428,7 @@ SEED_COATING_DB = {
         },
         "ઘઉં (Wheat)": {
             "primary": "બીજામૃત + દેશી ગૌમૂત્રનો હળવો પટ",
-            "bio": "ટ્રાઇકોડર્મા વિરિડી + એઝોટોબેક્ટર અને PSB કલ્ચર",
+            "bio": "ટ્રાઇકોડર્મા વિરિડી (કુદરતી જૈવિક ફૂગનાશક) + એઝોટોબેક્ટર અને PSB કલ્ચર",
             "dose_per_kg": (100, 8, 10),
             "pest_shield": "અનાવૃત અંગારિયો (Loose Smut), મૂળનો સડો અને ઊધઈ (Termite) સામે રક્ષણ.",
             "power": "ફૂટ (Tillers) વધુ આવે છે, પાંદડા ઘેરા લીલા રહે છે અને દાણા ભરાવદાર બને છે.",
@@ -436,7 +436,7 @@ SEED_COATING_DB = {
         },
         "ડાંગર (Paddy)": {
             "primary": "બીજામૃત (અથવા ધરુના મૂળને ૨૦ મિનિટ બીજામૃતમાં બોળવા)",
-            "bio": "સ્યુડોમોનાસ ફ્લોરોસેન્સ (Pseudomonas) / ટ્રાઇકોડર્મા + એઝોસ્પિરિલમ",
+            "bio": "સ્યુડોમોનાસ ફ્લોરોસેન્સ (કૃષિ કેન્દ્ર/એગ્રોમાં મળતી કુદરતી જીવાણુ-ફૂગનાશક દવા) / ટ્રાઇકોડર્મા + એઝોસ્પિરિલમ",
             "dose_per_kg": (120, 10, 10),
             "pest_shield": "કરમોડી (Blast), સુકારો અને ધરુવાડિયાના ફૂગજન્ય રોગોથી શરૂઆતથી જ બચાવ.",
             "power": "ધરુ મજબૂત અને નિરોગી તૈયાર થાય છે અને ફેરરોપણી પછી ઝડપથી ચોંટી જાય છે.",
@@ -444,7 +444,7 @@ SEED_COATING_DB = {
         },
         "મકાઈ (Maize)": {
             "primary": "બીજામૃત + હિંગ-હળદરનું હળવું દ્રાવણ",
-            "bio": "ટ્રાઇકોડર્મા વિરિડી + એઝોટોબેક્ટર અને PSB કલ્ચર",
+            "bio": "ટ્રાઇકોડર્મા વિરિડી (કુદરતી જૈવિક ફૂગનાશક) + એઝોટોબેક્ટર અને PSB કલ્ચર",
             "dose_per_kg": (100, 10, 10),
             "pest_shield": "તળછારો (Downy Mildew), બીજ સડો અને કીડી/ઊધઈ દ્વારા બીજ ખવાતું અટકે છે.",
             "power": "છોડનું થડ મજબૂત બને છે અને મોટા કદની કંટી બેસે છે.",
@@ -452,7 +452,7 @@ SEED_COATING_DB = {
         },
         "બાજરી (Millet)": {
             "primary": "બીજામૃત (હળવા છંટકાવ સાથે રાખનું પાતળું પડ)",
-            "bio": "ટ્રાઇકોડર્મા + એઝોસ્પિરિલમ અને PSB કલ્ચર",
+            "bio": "ટ્રાઇકોડર્મા (કુદરતી જૈવિક ફૂગનાશક) + એઝોસ્પિરિલમ અને PSB કલ્ચર",
             "dose_per_kg": (100, 8, 10),
             "pest_shield": "કૂતુ (Downy Mildew/લીલા કણસલા), અંગારિયો અને જમીનની ફૂગથી બચાવ.",
             "power": "ઓછા વરસાદ કે ગરમીમાં પણ બીજનો ઉગાવો ઝડપી અને શક્તિશાળી થાય છે.",
@@ -460,7 +460,7 @@ SEED_COATING_DB = {
         },
         "કઠોળ — તુવેર / મગ / અડદ / ચણા (Pulses)": {
             "primary": "બીજામૃત (ફૂગનાશક કુદરતી કવચ)",
-            "bio": "ટ્રાઇકોડર્મા વિરિડી + કઠોળનું રાઇઝોબિયમ અને PSB કલ્ચર",
+            "bio": "ટ્રાઇકોડર્મા વિરિડી (કુદરતી જૈવિક ફૂગનાશક) + કઠોળનું રાઇઝોબિયમ અને PSB કલ્ચર",
             "dose_per_kg": (90, 10, 10),
             "pest_shield": "સુકારો (Fusarium Wilt), મૂળનો સડો અને ઉગતા છોડનું કરમાઈ જવું અટકે છે.",
             "power": "મૂળમાં નાઈટ્રોજનની ગાંઠો બમણી બને છે અને ફૂલ-શિંગ વધુ બેસે છે.",
@@ -468,7 +468,7 @@ SEED_COATING_DB = {
         },
         "એરંડા (Castor)": {
             "primary": "બીજામૃત + લીમડાના તેલનો હળવો પટ (૨ મિલી/કિલો)",
-            "bio": "ટ્રાઇકોડર્મા વિરિડી + એઝોટોબેક્ટર અને PSB",
+            "bio": "ટ્રાઇકોડર્મા વિરિડી (કુદરતી જૈવિક ફૂગનાશક) + એઝોટોબેક્ટર અને PSB",
             "dose_per_kg": (100, 10, 10),
             "pest_shield": "એરંડાનો સૌથી મોટો દુશ્મન સુકારો (Wilt) અને મૂળના સડા સામે અસરકારક રક્ષણ.",
             "power": "મૂળ તંત્ર મજબૂત બને છે અને મુખ્ય માળ લાંબી તથા ભરાવદાર બને છે.",
@@ -476,7 +476,7 @@ SEED_COATING_DB = {
         },
         "શાકભાજી — ટામેટા / મરચાં / રીંગણ / ભીંડા / કારેલા": {
             "primary": "બીજામૃત (નાના બીજ માટે હળવો છંટકાવ)",
-            "bio": "ટ્રાઇકોડર્મા વિરિડી + સ્યુડોમોનાસ ફ્લોરોસેન્સ",
+            "bio": "ટ્રાઇકોડર્મા વિરિડી + સ્યુડોમોનાસ ફ્લોરોસેન્સ (કૃષિ કેન્દ્રમાં મળતી કુદરતી ફૂગ-જીવાણુ નાશક દવા)",
             "dose_per_kg": (80, 10, 10),
             "pest_shield": "ધરુનો સડો (Damping-off), મૂળનો સડો અને શરૂઆતના ફૂગના રોગોથી સંપૂર્ણ રક્ષણ.",
             "power": "મજબૂત, રોગમુક્ત ધરુ તૈયાર થાય છે અને ફળ બેસવાની ક્ષમતા વધે છે.",
@@ -485,8 +485,8 @@ SEED_COATING_DB = {
     },
     "hi": {
         "मूंगफली (Groundnut)": {
-            "primary": "बीजामृत (देशी गाय का गोबर + गोमूत्र + चूना + जीवित मिट्टी)",
-            "bio": "ट्राइकोडर्मा विरिडी + राइजोबियम व PSB कल्चर",
+            "primary": "बीजामृत (देशी गाय का ताजा गोबर + गोमूत्र + चूना + जीवित मिट्टी)",
+            "bio": "ट्राइकोडर्मा विरिडी (कृषि केंद्र/एग्रो में मिलने वाली जैविक फफूंदनाशक दवा) + राइजोबियम व PSB कल्चर",
             "dose_per_kg": (100, 10, 10),
             "pest_shield": "जड़ सड़न (Collar Rot), सफेद फफूंद और दीमक/मिट्टी के कीटों से सुरक्षा।",
             "power": "अंकुरण 15–25% बढ़ता है, जड़ें मजबूत होती हैं और फलियां अधिक बनती हैं।",
@@ -494,7 +494,7 @@ SEED_COATING_DB = {
         },
         "सोयाबीन (Soybean)": {
             "primary": "बीजामृत का हल्का प्राकृतिक लेप",
-            "bio": "ट्राइकोडर्मा विरिडी + सोयाबीन राइजोबियम + PSB कल्चर",
+            "bio": "ट्राइकोडर्मा विरिडी (जैविक फफूंदनाशक) + सोयाबीन राइजोबियम + PSB कल्चर",
             "dose_per_kg": (80, 10, 10),
             "pest_shield": "बीज सड़न, जड़ गलन और मिट्टी की फफूंद से बचाव।",
             "power": "एक समान तेज अंकुरण और शुरुआत से मजबूत रोग प्रतिरोधक क्षमता।",
@@ -502,7 +502,7 @@ SEED_COATING_DB = {
         },
         "कपास (Cotton)": {
             "primary": "बीजामृत + हल्दी-राख का हल्का सुरक्षा कवच",
-            "bio": "ट्राइकोडर्मा विरिडी + एजोटोबैक्टर व PSB कल्चर",
+            "bio": "ट्राइकोडर्मा विरिडी (जैविक फफूंदनाशक) + एजोटोबैक्टर व PSB कल्चर",
             "dose_per_kg": (120, 10, 10),
             "pest_shield": "जड़ सड़न, उकठा (Wilt) और दीमक से बचाव।",
             "power": "गहरी जड़ें, मजबूत फुटाव और नमी की कमी सहने की शक्ति।",
@@ -510,7 +510,7 @@ SEED_COATING_DB = {
         },
         "गेहूं (Wheat)": {
             "primary": "बीजामृत + गोमूत्र का हल्का उपचार",
-            "bio": "ट्राइकोडर्मा विरिडी + एजोटोबैक्टर व PSB कल्चर",
+            "bio": "ट्राइकोडर्मा विरिडी (जैविक फफूंदनाशक) + एजोटोबैक्टर व PSB कल्चर",
             "dose_per_kg": (100, 8, 10),
             "pest_shield": "कंडुआ रोग (Loose Smut), जड़ सड़न और दीमक से सुरक्षा।",
             "power": "कल्ले (Tillers) अधिक निकलते हैं और दाने वजनदार बनते हैं।",
@@ -518,7 +518,7 @@ SEED_COATING_DB = {
         },
         "धान (Paddy)": {
             "primary": "बीजामृत (नर्सरी जड़ डुबाकर भी उपयोग करें)",
-            "bio": "स्यूडोमोनास / ट्राइकोडर्मा + एजोस्पिरिलम",
+            "bio": "स्यूडोमोनास (जैविक जीवाणु-फफूंदनाशक दवा) / ट्राइकोडर्मा + एजोस्पिरिलम",
             "dose_per_kg": (120, 10, 10),
             "pest_shield": "झुलसा (Blast), बकानी और नर्सरी फफूंद से सुरक्षा।",
             "power": "स्वस्थ नर्सरी और रोपाई के बाद तेज बढ़वार।",
@@ -526,7 +526,7 @@ SEED_COATING_DB = {
         },
         "मक्का (Maize)": {
             "primary": "बीजामृत + हल्दी-हींग का हल्का घोल",
-            "bio": "ट्राइकोडर्मा विरिडी + एजोटोबैक्टर व PSB",
+            "bio": "ट्राइकोडर्मा विरिडी (जैविक फफूंदनाशक) + एजोटोबैक्टर व PSB",
             "dose_per_kg": (100, 10, 10),
             "pest_shield": "बीज सड़न, तुलासिता और चींटी/दीमक से बचाव।",
             "power": "मजबूत तना और बड़े भुट्टे।",
@@ -534,7 +534,7 @@ SEED_COATING_DB = {
         },
         "बाजरा (Millet)": {
             "primary": "बीजामृत + हल्की राख की परत",
-            "bio": "ट्राइकोडर्मा + एजोस्पिरिलम व PSB",
+            "bio": "ट्राइकोडर्मा (जैविक फफूंदनाशक) + एजोस्पिरिलम व PSB",
             "dose_per_kg": (100, 8, 10),
             "pest_shield": "हरित बाली (Downy Mildew) और मिट्टी की फफूंद से बचाव।",
             "power": "कम पानी में भी तेज व मजबूत अंकुरण।",
@@ -542,7 +542,7 @@ SEED_COATING_DB = {
         },
         "दलहन — तुअर / मूंग / उड़द / चना (Pulses)": {
             "primary": "बीजामृत प्राकृतिक कोटिंग",
-            "bio": "ट्राइकोडर्मा विरिडी + राइजोबियम व PSB कल्चर",
+            "bio": "ट्राइकोडर्मा विरिडी (जैविक फफूंदनाशक) + राइजोबियम व PSB कल्चर",
             "dose_per_kg": (90, 10, 10),
             "pest_shield": "उकठा (Wilt) और जड़ सड़न से मजबूत बचाव।",
             "power": "जड़ों में नाइट्रोजन ग्रंथियां दोगुनी होती हैं और अधिक फलियां लगती हैं।",
@@ -550,7 +550,7 @@ SEED_COATING_DB = {
         },
         "अरंडी (Castor)": {
             "primary": "बीजामृत + नीम तेल का हल्का लेप (2 मिली/किग्रा)",
-            "bio": "ट्राइकोडर्मा विरिडी + एजोटोबैक्टर व PSB",
+            "bio": "ट्राइकोडर्मा विरिडी (जैविक फफूंदनाशक) + एजोटोबैक्टर व PSB",
             "dose_per_kg": (100, 10, 10),
             "pest_shield": "अरंडी के उकठा रोग (Wilt) और जड़ सड़न से बचाव।",
             "power": "मजबूत जड़ें और लंबी बाली।",
@@ -558,7 +558,7 @@ SEED_COATING_DB = {
         },
         "सब्जियां — टमाटर / मिर्च / बैंगन / भिंडी": {
             "primary": "बीजामृत का हल्का छिड़काव",
-            "bio": "ट्राइकोडर्मा विरिडी + स्यूडोमोनास फ्लोरोसेंस",
+            "bio": "ट्राइकोडर्मा विरिडी + स्यूडोमोनास फ्लोरोसेंस (जैविक फफूंद-जीवाणु नाशक दवा)",
             "dose_per_kg": (80, 10, 10),
             "pest_shield": "आर्द्र गलन (Damping-off) और नर्सरी फफूंद से सुरक्षा।",
             "power": "स्वस्थ पौध और अधिक फलन।",
@@ -567,8 +567,8 @@ SEED_COATING_DB = {
     },
     "en": {
         "Groundnut": {
-            "primary": "Beejamrut (Desi Cow Dung + Cow Urine + Lime + Living Soil)",
-            "bio": "Trichoderma viride + Rhizobium & PSB Bio-Culture",
+            "primary": "Beejamrut (Fresh Desi Cow Dung + Cow Urine + Lime + Living Soil)",
+            "bio": "Trichoderma viride (natural bio-fungicide available at agro/KVK centers) + Rhizobium & PSB Bio-Culture",
             "dose_per_kg": (100, 10, 10),
             "pest_shield": "Protects against Collar Rot, root rot fungus, and soil pests like termites.",
             "power": "Boosts germination by 15–25%, strengthens roots, and increases pod set.",
@@ -576,7 +576,7 @@ SEED_COATING_DB = {
         },
         "Soybean": {
             "primary": "Beejamrut Natural Seed Coat",
-            "bio": "Trichoderma viride + Soybean Rhizobium + PSB Culture",
+            "bio": "Trichoderma viride (natural bio-fungicide) + Soybean Rhizobium + PSB Culture",
             "dose_per_kg": (80, 10, 10),
             "pest_shield": "Prevents seed decay, collar rot, and early soil-borne fungi.",
             "power": "Uniform germination and strong early disease immunity.",
@@ -584,7 +584,7 @@ SEED_COATING_DB = {
         },
         "Cotton": {
             "primary": "Beejamrut + Light Turmeric-Ash Protective Layer",
-            "bio": "Trichoderma viride + Azotobacter & PSB Culture",
+            "bio": "Trichoderma viride (natural bio-fungicide) + Azotobacter & PSB Culture",
             "dose_per_kg": (120, 10, 10),
             "pest_shield": "Guards against Root Rot, Wilt, and soil termites.",
             "power": "Deeper roots, vigorous seedlings, and better moisture stress tolerance.",
@@ -592,7 +592,7 @@ SEED_COATING_DB = {
         },
         "Wheat": {
             "primary": "Beejamrut + Light Cow Urine Coat",
-            "bio": "Trichoderma viride + Azotobacter & PSB Culture",
+            "bio": "Trichoderma viride (natural bio-fungicide) + Azotobacter & PSB Culture",
             "dose_per_kg": (100, 8, 10),
             "pest_shield": "Protection against Loose Smut, root rot, and termites.",
             "power": "More tillers, lush green vigor, and heavier grains.",
@@ -600,7 +600,7 @@ SEED_COATING_DB = {
         },
         "Paddy": {
             "primary": "Beejamrut (also dip nursery roots for 20 mins before transplanting)",
-            "bio": "Pseudomonas fluorescens / Trichoderma + Azospirillum",
+            "bio": "Pseudomonas fluorescens (natural bio-bactericide/fungicide) / Trichoderma + Azospirillum",
             "dose_per_kg": (120, 10, 10),
             "pest_shield": "Protects against Blast, Bakanae, and nursery fungal rot.",
             "power": "Healthy seedlings with fast post-transplant establishment.",
@@ -608,7 +608,7 @@ SEED_COATING_DB = {
         },
         "Maize": {
             "primary": "Beejamrut + Light Turmeric-Asafoetida Solution",
-            "bio": "Trichoderma viride + Azotobacter & PSB Culture",
+            "bio": "Trichoderma viride (natural bio-fungicide) + Azotobacter & PSB Culture",
             "dose_per_kg": (100, 10, 10),
             "pest_shield": "Prevents seed rot, downy mildew, and ants/termites eating seeds.",
             "power": "Stronger stalks and larger cob development.",
@@ -616,7 +616,7 @@ SEED_COATING_DB = {
         },
         "Millet": {
             "primary": "Beejamrut + Light Wood Ash Dusting",
-            "bio": "Trichoderma + Azospirillum & PSB Culture",
+            "bio": "Trichoderma (natural bio-fungicide) + Azospirillum & PSB Culture",
             "dose_per_kg": (100, 8, 10),
             "pest_shield": "Protects against Downy Mildew and soil-borne fungus.",
             "power": "Fast, resilient germination even under low moisture.",
@@ -624,7 +624,7 @@ SEED_COATING_DB = {
         },
         "Pulses — Pigeon Pea / Mung / Urad / Gram": {
             "primary": "Beejamrut Natural Fungus Shield",
-            "bio": "Trichoderma viride + Pulse Rhizobium & PSB Culture",
+            "bio": "Trichoderma viride (natural bio-fungicide) + Pulse Rhizobium & PSB Culture",
             "dose_per_kg": (90, 10, 10),
             "pest_shield": "Strong protection against Fusarium Wilt and root rot.",
             "power": "Doubles nitrogen-fixing root nodules and improves pod setting.",
@@ -632,7 +632,7 @@ SEED_COATING_DB = {
         },
         "Castor": {
             "primary": "Beejamrut + Light Neem Oil Coat (2 ml/kg)",
-            "bio": "Trichoderma viride + Azotobacter & PSB Culture",
+            "bio": "Trichoderma viride (natural bio-fungicide) + Azotobacter & PSB Culture",
             "dose_per_kg": (100, 10, 10),
             "pest_shield": "Defends against Castor Wilt and root rot.",
             "power": "Stronger root system and fuller spikes.",
@@ -640,7 +640,7 @@ SEED_COATING_DB = {
         },
         "Vegetables — Tomato / Chilli / Brinjal / Okra": {
             "primary": "Light Beejamrut Spray Coat",
-            "bio": "Trichoderma viride + Pseudomonas fluorescens",
+            "bio": "Trichoderma viride + Pseudomonas fluorescens (natural bio-fungicide/bactericide)",
             "dose_per_kg": (80, 10, 10),
             "pest_shield": "Prevents Damping-off and nursery soil fungus.",
             "power": "Sturdy, disease-free seedlings with higher fruiting capacity.",
@@ -655,15 +655,13 @@ def build_seed_coating_html(crop_name, seed_kg, lang_code):
     beej_ml = info["dose_per_kg"][0] * seed_kg
     tri_g = info["dose_per_kg"][1] * seed_kg
     bio_ml = info["dose_per_kg"][2] * seed_kg
-    est_cost_low = max(5, int(seed_kg * 3))
-    est_cost_high = max(15, int(seed_kg * 8))
 
     if lang_code == "hi":
         return f"""
         <b>🌱 चुनी गई फसल:</b> {crop_name} &nbsp;|&nbsp; <b>बीज मात्रा:</b> {seed_kg} किग्रा<br><br>
-        <b>1️⃣ प्राकृतिक बीज कोटिंग और माप (अनुमानित खर्च ₹{est_cost_low}–₹{est_cost_high}):</b><br>
+        <b>1️⃣ प्राकृतिक बीज कोटिंग और माप:</b><br>
         • <b>मुख्य घरेलू कोटिंग:</b> {info['primary']} — <b>कुल माप: {beej_ml} मिली</b> ({seed_kg} किग्रा बीज के लिए)<br>
-        • <b>जैविक शक्तिवर्धक कोटिंग (वैकल्पिक/अतिरिक्त):</b> {info['bio']} — <b>ट्राइकोडर्मा {tri_g} ग्राम + बायो-कल्चर {bio_ml} ग्राम/मिली</b><br><br>
+        • <b>जैविक शक्तिवर्धक कोटिंग (अतिरिक्त सुरक्षा के लिए):</b> {info['bio']} — <b>ट्राइकोडर्मा {tri_g} ग्राम + बायो-कल्चर {bio_ml} ग्राम/मिली</b><br><br>
         <b>2️⃣ रोग-कीट से सुरक्षा और बीज की ताकत (फायदा):</b><br>
         • <b>रक्षा:</b> {info['pest_shield']}<br>
         • <b>उपजाऊ शक्ति व अंकुरण:</b> {info['power']}<br><br>
@@ -678,7 +676,7 @@ def build_seed_coating_html(crop_name, seed_kg, lang_code):
     if lang_code == "en":
         return f"""
         <b>🌱 Selected Crop:</b> {crop_name} &nbsp;|&nbsp; <b>Seed Quantity:</b> {seed_kg} kg<br><br>
-        <b>1️⃣ Natural Seed Coating & Dosage (Est. Cost ₹{est_cost_low}–₹{est_cost_high}):</b><br>
+        <b>1️⃣ Natural Seed Coating & Dosage:</b><br>
         • <b>Primary Homemade Coat:</b> {info['primary']} — <b>Total Dose: {beej_ml} ml</b> (for {seed_kg} kg seed)<br>
         • <b>Bio-Power Coat (Add-on):</b> {info['bio']} — <b>Trichoderma {tri_g} g + Bio-Culture {bio_ml} g/ml</b><br><br>
         <b>2️⃣ Protection & Seed Vigor Benefits:</b><br>
@@ -694,7 +692,7 @@ def build_seed_coating_html(crop_name, seed_kg, lang_code):
 
     return f"""
     <b>🌱 પસંદ કરેલો પાક:</b> {crop_name} &nbsp;|&nbsp; <b>બિયારણ:</b> {seed_kg} કિલો<br><br>
-    <b>૧. પ્રાકૃતિક બીજ કોટિંગ અને તેની રીત (અંદાજિત ખર્ચ ₹{est_cost_low} થી ₹{est_cost_high}):</b><br>
+    <b>૧. પ્રાકૃતિક બીજ કોટિંગ અને તેની રીત:</b><br>
     • <b>મુખ્ય ઘરેલું કોટિંગ:</b> {info['primary']} — <b>કુલ માપ: {beej_ml} મિલી</b> ({seed_kg} કિલો બિયારણ માટે)<br>
     • <b>જૈવિક શક્તિવર્ધક કોટિંગ (વધુ ફાયદા માટે):</b> {info['bio']} — <b>ટ્રાઇકોડર્મા {tri_g} ગ્રામ + જૈવિક કલ્ચર {bio_ml} ગ્રામ/મિલી</b><br><br>
     <b>૨. ફૂગ-જીવાતથી રક્ષણ અને બિયારણની શક્તિ (ફાયદા):</b><br>
@@ -957,11 +955,11 @@ def build_symptom_npk_advice(crop_name, symptom_choice, lang_code):
         elif "फॉस्फोरस" in symptom_choice or "जड़" in symptom_choice:
             def_title = "फॉस्फोरस (P) की संभावित कमी का संकेत"
             def_reason = "कमजोर जड़ विकास या फूल/फली बनने में देरी फॉस्फोरस (P) की कमी का संकेत हो सकता है।"
-            remedies = "1. **PSB + अच्छी सड़ी गोबर खाद/कम्पोस्ट:** जड़ व पोषण उपलब्धता के लिए।\n2. **जीवामृत:** 15 लीटर पंप में 1 लीटर (1 बीघा = 3 पंप में कुल 3 लीटर)।"
+            remedies = "1. **PSB (फॉस्फोरस घोलने वाला जैविक कल्चर) + अच्छी सड़ी गोबर खाद/कम्पोस्ट:** जड़ व पोषण उपलब्धता के लिए।\n2. **जीवामृत:** 15 लीटर पंप में 1 लीटर (1 बीघा = 3 पंप में कुल 3 लीटर)।"
         elif "पोटाश" in symptom_choice or "भराव" in symptom_choice:
             def_title = "पोटाश (K) की संभावित कमी का संकेत"
             def_reason = "दाना/फली भराव कम होना या डंठल कमजोर होना पोटाश (K) की कमी का संकेत हो सकता है।"
-            remedies = "1. **शुद्ध लकड़ी की राख (नियंत्रित मात्रा):** खारी मिट्टी में अधिक राख से बचें।\n2. **पंचगव्य / बायो-पोटाश टॉनिक:** 15 लीटर पंप में 250–300 मिली।"
+            remedies = "1. **शुद्ध लकड़ी की राख (नियंत्रित मात्रा):** खारी मिट्टी में अधिक राख से बचें।\n2. **पंचगव्य / जैविक पोटाश घोल:** 15 लीटर पंप में 250–300 मिली।"
         else:
             def_title = "N, P, K संतुलन"
             def_reason = "लक्षणों के अनुसार संतुलित प्राकृतिक प्रबंधन करें।"
@@ -976,7 +974,7 @@ def build_symptom_npk_advice(crop_name, symptom_choice, lang_code):
         elif "Phosphorus" in symptom_choice or "Root" in symptom_choice:
             def_title = "Possible Phosphorus (P) Deficiency Signal"
             def_reason = "Weak root growth or delayed flowering/pod set can indicate low Phosphorus (P)."
-            remedies = "1. **PSB + Well-decomposed Compost/FYM:** Supports phosphorus availability.\n2. **Jeevamrut:** 1 L per 15L pump (3 L per Bigha)."
+            remedies = "1. **PSB (Phosphate Solubilizing Bio-Culture) + Well-decomposed Compost/FYM:** Supports phosphorus availability.\n2. **Jeevamrut:** 1 L per 15L pump (3 L per Bigha)."
         elif "Potash" in symptom_choice or "Filling" in symptom_choice:
             def_title = "Possible Potash (K) Deficiency Signal"
             def_reason = "Poor grain/pod filling or weak stems can indicate low Potash (K)."
@@ -994,7 +992,7 @@ def build_symptom_npk_advice(crop_name, symptom_choice, lang_code):
     elif "ફોસ્ફરસ" in symptom_choice or "મૂળ" in symptom_choice:
         def_title = "ફોસ્ફરસ (P) ની સંભવિત ઊણપનો ખ્યાલ"
         def_reason = "નબળો મૂળ વિકાસ કે ફૂલ/શિંગ/ખંખર બનવામાં વિલંબ એ ફોસ્ફરસ (P) ની ઘટનો સંકેત હોઈ શકે છે."
-        remedies = "1. **PSB + સારું કમ્પોસ્ટ / છાણિયું ખાતર:** મૂળ અને ફોસ્ફરસ ઉપલબ્ધતા માટે.\n2. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર (૧ વીઘા = ૩ પંપમાં કુલ ૩ લિટર)."
+        remedies = "1. **PSB (ફોસ્ફરસ ઓગાળતું જૈવિક કલ્ચર) + સારું કમ્પોસ્ટ / છાણિયું ખાતર:** મૂળ અને ફોસ્ફરસ ઉપલબ્ધતા માટે.\n2. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર (૧ વીઘા = ૩ પંપમાં કુલ ૩ લિટર)."
     elif "પોટાશ" in symptom_choice or "ભરાવો" in symptom_choice:
         def_title = "પોટાશ (K) ની સંભવિત ઊણપનો ખ્યાલ"
         def_reason = "દાણા/શિંગ/ફળના ભરાવામાં ઘટાડો કે દાંડી નબળી પડવી એ પોટાશ (K) ની ઘટનો સંકેત હોઈ શકે છે."
@@ -1004,6 +1002,27 @@ def build_symptom_npk_advice(crop_name, symptom_choice, lang_code):
         def_reason = "લક્ષણો મુજબ N, P અને K નો સંતુલિત પ્રાકૃતિક અભિગમ રાખવો યોગ્ય રહે છે."
         remedies = "1. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર (૧ વીઘા = ૩ પંપમાં કુલ ૩ લિટર).\n2. **પંચગવ્ય:** ૧૫ લિટર પંપમાં ૨૫૦ મિલી."
     return f"**પાક:** {crop_name}\n\n**આ પાકમાં વધુ ધ્યાન રાખવા જેવું તત્વ:** **{top_elem}** — {crop_note}\n\n**{def_title}:** {def_reason}\n\n**પ્રાકૃતિક ઉપાયો (૧૫ લિટર પંપ અને ૧ વીઘા = ૨૪ ગુંઠા મુજબ):**\n{remedies}\n\n*નોંધ: આ લક્ષણો પરથી ઝડપી પ્રાથમિક ખ્યાલ છે; ચોક્કસ માટી પરીક્ષણ માટે કૃષિ નિષ્ણાત/કૃષિ વિજ્ઞાન કેન્દ્રનો સંપર્ક કરવો.*"
+
+# --- ખેડૂતની શુદ્ધ અને સરળ ભાષા માટે AI શબ્દાવલી નિયમ (ખોટા અનુવાદ અટકાવવા) ---
+FARMER_GLOSSARY_RULE = """
+STRICT FARMER-FRIENDLY LANGUAGE & TERMINOLOGY ACCURACY GUARDRAIL (CRITICAL — ZERO MISTRANSLATIONS):
+- Write in clear, natural, everyday spoken farmer language in the target language so any rural farmer can understand immediately without confusion.
+- NEVER produce awkward or literal AI mistranslations! Specifically for Gujarati (and equivalent pure terms in Hindi/other languages):
+  • Cow dung = **દેશી ગાયનું તાજું છાણ (ગોબર)** — NEVER write "ગાયનું ગંદક", "મળ", or "ગંદકી"!
+  • Cow urine = **દેશી ગાયનું ગૌમૂત્ર**
+  • Jaggery = **દેશી ગોળ** — NEVER write "જીગ્રા", "જાગરી", or "ગુડ"!
+  • Gram flour / Besan = **ચણાનો લોટ (બેસન)**
+  • Living soil = **શેઢાની જીવંત માટી (વડ/પીપળા નીચેની માટી)**
+  • Sour buttermilk = **૭ થી ૧૦ દિવસ જૂની ખાટી છાશ**
+  • Neem leaves = **લીમડાના લીલા પાન**
+  • Dry ginger powder = **સૂંઠ પાવડર** | Turmeric = **હળદર** | Asafoetida = **હિંગ**
+  • Correct Jeevamrut base recipe (for reference): 200 લિટર પાણી + ૧૦ કિલો દેશી ગાયનું તાજું છાણ + ૫ થી ૧૦ લિટર ગૌમૂત્ર + ૧ થી ૨ કિલો દેશી ગોળ + ૧ થી ૨ કિલો ચણાનો લોટ (બેસન) + ૧ મુઠ્ઠી શેઢાની જીવંત માટી (છાંયડામાં ૪૮ કલાક સવાર-સાંજ હલાવીને ગાળી લેવું).
+- EXPLAIN EVERY SCIENTIFIC / BIO TERM IN SIMPLE BRACKETS:
+  Whenever you mention ANY technical/biological name like **સ્યુડોમોનાસ (Pseudomonas)**, **ટ્રાઇકોડર્મા વિરિડી (Trichoderma viride)**, **બ્યુવેરિયા (Beauveria)**, **વર્ટિસિલિયમ (Verticillium)**, **PSB**, or **નીમ ઓઈલ PPM**, you MUST IMMEDIATELY explain in simple brackets in the selected language what it is and where a farmer gets it.
+  Examples in Gujarati:
+  • `સ્યુડોમોનાસ (કૃષિ કેન્દ્ર કે એગ્રો દુકાનમાં મળતી કુદરતી જીવાણુ અને ફૂગનાશક દવા)`
+  • `ટ્રાઇકોડર્મા વિરિડી (કૃષિ કેન્દ્ર કે એગ્રો દુકાનમાં મળતી કુદરતી મિત્ર-ફૂગ જે પાકની ખરાબ ફૂગને ખતમ કરે છે)`
+"""
 
 # --- Session State ---
 for k, v in {
@@ -1129,7 +1148,9 @@ if uploaded_files:
         weather_details = weather_pack["summary"]
 
         smart_prompt = f"""
-        CRITICAL INSTRUCTION: You are a Top-Level Indian Natural Farming & Agriculture Scientist (ICAR & Subhash Palekar Natural Farming Expert) participating in a District-Level Science Fair Demonstration (Kathlal).
+        CRITICAL INSTRUCTION: You are an Expert Indian Natural Farming & Agriculture Scientist (ICAR & Natural Farming Specialist) participating in a District-Level Science Fair Demonstration (Kathlal).
+
+        {FARMER_GLOSSARY_RULE}
 
         STRICT VALIDATION GUARDRAIL (MUST CHECK FIRST BEFORE ANY ANALYSIS):
         Inspect ALL provided images carefully. To perform crop/plant disease & remedy analysis, the image MUST clearly show a living/growing crop or plant WITH LEAVES.
@@ -1152,22 +1173,20 @@ if uploaded_files:
         - Briefly describe the visible leaf symptoms, estimated damage %, early-stage action warning, and PMFBY note ONLY if farm crop damage >= 80%.
 
         ### 2. {rep_h['h2']}:
-        THIS IS THE MOST IMPORTANT SECTION — GIVE TOP-LEVEL, GOLD-STANDARD, SCIENTIFICALLY TARGETED NATURAL REMEDIES FIRST WITH FULL WRITTEN PREPARATION METHODS IN TEXT!
-        Select the **3 BEST, MOST EFFECTIVE natural/organic remedies** specifically matched to the exact problem in Section 1 (NO generic copy-paste):
-        - For **Fungal diseases** (leaf spot, blight, wilt, powdery/downy mildew, rust, blast): prioritize proven natural fungicides like **7-10 day old Sour Buttermilk kept in copper vessel (ખાટી છાશ)**, **Sunthastra (સુંઠાસ્ત્ર)**, **Trichoderma viride (ટ્રાઇકોડર્મા વિરિડી)**, **Pseudomonas (સ્યુડોમોનાસ)**, or **Cow Urine + Turmeric + Asafoetida**.
-        - For **Sucking pests** (aphids, thrips, whitefly, jassids, mites): prioritize **Neemastra (નીમાસ્ત્ર)**, **Dashparni Ark (દશપર્ણી અર્ક)**, **Neem Oil 1500/3000 PPM + natural soap/reetha**, and **Yellow/Blue Sticky Traps**.
-        - For **Chewing pests / Caterpillars / Borers**: prioritize **Brahmastra (બ્રહ્માસ્ત્ર)**, **Agniastra (અગ્નિઅસ્ત્ર)**, **Garlic-Green Chilli-Ginger Extract (લસણ-મરચા અર્ક)**, and **Dashparni Ark (દશપર્ણી અર્ક)**.
-        - For **Viral / Bacterial issues**: prioritize **Pseudomonas + Sour Buttermilk** plus **Neemastra / Dashparni Ark** to stop insect vectors (whitefly/thrips) and **Jeevamrut / Panchagavya** for plant immunity.
+        THIS IS THE MOST IMPORTANT SECTION — GIVE PRACTICAL, FARMER-FRIENDLY, PROVEN NATURAL REMEDIES THAT ARE GENUINELY MUCH CHEAPER AND MORE SUITABLE THAN CHEMICAL PESTICIDES!
+        - Select **3 BEST, PRACTICAL, LOW-COST natural/organic remedies** specifically matched to the exact problem in Section 1:
+          • Prioritize **homemade farm-available solutions FIRST** (so the farmer doesn't have to buy costly bottles — e.g., **૭-૧૦ દિવસ જૂની ખાટી છાશ**, **નીમાસ્ત્ર**, **બ્રહ્માસ્ત્ર**, **અગ્નિઅસ્ત્ર**, **સુંઠાસ્ત્ર**, **દશપર્ણી અર્ક**, **લસણ-મરચા અર્ક**, **ગૌમૂત્ર + હળદર-હિંગ**, **જીવામૃત**).
+          • Include affordable bio-inputs (like **ટ્રાઇકોડર્મા વિરિડી**, **સ્યુડોમોનાસ**, **લીમડાનું તેલ**) ONLY when scientifically appropriate and ALWAYS cheaper than chemical sprays — AND immediately explain in simple brackets what that bio-input is and where to get it!
         - Rank them clearly as **1. મુખ્ય સૌથી અસરકારક ઉપાય**, **2. શક્તિશાળી સહાયક ઉપાય**, and **3. રોગપ્રતિકારક અને નિવારણ ઉપાય**.
-        - MANDATORY DETAIL UNDER EACH OF THE 3 REMEDIES (NEVER SKIP THE WRITTEN PREPARATION METHOD — farmers must be able to prepare and use it directly by reading this text without needing any video!):
-          • **જરૂરી સામગ્રી (Ingredients):** Exact list & quantities of all raw materials needed.
-          • **બનાવવાની અને તૈયાર કરવાની સંપૂર્ણ રીત (Step-by-Step Preparation & Mixing Method in Text):**
-            - If it is a **homemade solution** (e.g., નીમાસ્ત્ર, બ્રહ્માસ્ત્ર, અગ્નિઅસ્ત્ર, ખાટી છાશ, સુંઠાસ્ત્ર, દશપર્ણી અર્ક, જીવામૃત): write 3–4 clear, practical steps on how to prepare it at home (crushing/boiling/fermenting days, copper vessel/shade storage, stirring, and cloth filtering).
-            - If it is a **bio-fungicide / bio-input** (e.g., ટ્રાઇકોડર્મા વિરિડી, સ્યુડોમોનાસ, લીમડાનું તેલ): clearly explain in 3–4 steps what to do with it — e.g., for **Trichoderma viride**: how to activate/multiply it with jaggery water or well-rotted cow dung compost (e.g., 1 kg Trichoderma + 100 kg moist FYM + 1 kg jaggery kept in shade for 7–10 days for soil application) AND how to directly mix Trichoderma powder/liquid with a pinch of jaggery in water for foliar spray/drenching (never mix with chemical fungicide); for **Neem Oil**: how to mix with natural soap/reetha liquid first so it dissolves evenly in water.
+        - **STRICT RULE: DO NOT write or estimate any Rupee (₹) cost for natural remedies in Section 2!** (Farmers already have buttermilk, cow dung, cow urine, neem leaves at home, so skip cost estimates completely in Section 2.)
+        - MANDATORY DETAILS UNDER EACH OF THE 3 REMEDIES (written clearly in plain farmer language):
+          • **જરૂરી સામગ્રી:** Exact list & quantities in pure, simple farmer words (no mistranslations!).
+          • **બનાવવાની અને તૈયાર કરવાની સંપૂર્ણ રીત:** Clear 3–4 practical steps so a farmer can prepare and mix it directly by reading this text.
+            - For homemade solutions (ખાટી છાશ, નીમાસ્ત્ર, બ્રહ્માસ્ત્ર, અગ્નિઅસ્ત્ર, સુંઠાસ્ત્ર, દશપર્ણી અર્ક, જીવામૃત): exact mixing/boiling/fermenting days and cloth filtering steps.
+            - For bio-inputs (ટ્રાઇકોડર્મા વિરિડી, સ્યુડોમોનાસ, લીમડાનું તેલ): clearly explain in brackets what it is, where it is available (કૃષિ કેન્દ્ર / એગ્રો), and step-by-step how to mix/multiply and apply it (never mix bio-fungicides with chemical fungicides).
           • **૧૫ લિટર પંપમાં ચોક્કસ માપ** (and 1-liter spray bottle dose for home/garden plants).
           • **૧ વીઘા (૨૪ ગુંઠા = ૩ પંપ = ૪૫ લિટર પાણી) માટે કુલ માપ**.
-          • **છંટકાવ/ઉપયોગની રીત અને ગાળો** (filtering with cotton cloth, upper & lower leaf coverage, morning/evening timing, repeat after X days).
-          • **અંદાજિત ખર્ચ (₹)** per Bigha.
+          • **છંટકાવ/ઉપયોગની રીત અને ગાળો** (cotton cloth filtering, spraying upper & lower leaf surfaces, morning/evening timing, repeat interval).
 
         ### 3. {rep_h['h3']} ({st.session_state.live_location}):
         ({weather_details} Explain rain probability, humidity %, temperature/wind, and the exact best time window to spray the natural remedies from Section 2.)
@@ -1177,12 +1196,12 @@ if uploaded_files:
         - First, examine the leaf/plant photo for any preliminary signs of Nitrogen (N), Phosphorus (P), or Potash (K) deficiency (note briefly it is a visual estimate, not a lab soil test).
         - SECOND, compare against the natural remedies ALREADY recommended in Section 2:
           - CASE A (ALREADY COVERED BY SECTION 2): If any natural remedy in Section 2 (like Jeevamrut, Panchagavya, cow urine, sour buttermilk) ALREADY fulfills this deficiency, DO NOT repeat it! Reassure the farmer that Section 2 covers it too.
-          - CASE B (NOT COVERED BY SECTION 2): ONLY if Section 2 remedies do NOT cover the visible NPK deficiency, suggest 1 distinct non-overlapping organic nutrient remedy (with preparation steps, 15L pump, and 1-Bigha = 3 pumps = 45L measurement).
+          - CASE B (NOT COVERED BY SECTION 2): ONLY if Section 2 remedies do NOT cover the visible NPK deficiency, suggest 1 distinct non-overlapping organic nutrient remedy (with preparation steps, 15L pump, and 1-Bigha = 3 pumps = 45L measurement — NO rupee cost estimate).
           - CASE C (NO CLEAR DEFICIENCY): State clearly that no separate fertilizer is required right now.
 
         ### 5. {rep_h['h5']}:
         CRITICAL INSTRUCTION FOR SECTION 5 (ACTUAL MARKET CHEMICAL PESTICIDES / FUNGICIDES / INSECTICIDES ONLY — NO NPK FERTILIZERS):
-        - Start with a 1-line note: "First prioritize the top-level natural remedies in Section 2; use chemical medicine ONLY as a last-resort emergency if infection is severe."
+        - Start with a 1-line note: "First prioritize the natural remedies in Section 2; use chemical medicine ONLY as a last-resort emergency if infection is severe."
         - Right above the table, state in ONE bold line:
           **ટેકનિકલ કન્ટેન્ટ (Technical Content):** <Exact active molecule & Liquid/EC/SC/SL formulation preferred> | **સરખામણી માટે પેક સાઈઝ:** <EXACT SAME Pack Size for all 3 rows, e.g., 100 ml or 250 ml or 100 ગ્રામ>
         - Output a Markdown Table with EXACTLY these 5 columns in this EXACT order:
@@ -1191,8 +1210,8 @@ if uploaded_files:
           1. Column 1: `1`, `2`, `3` (strictly sorted from LOWEST PRICE FIRST in row 1 -> medium price in row 2 -> highest price in row 3).
           2. Column 2: 3 DIFFERENT REAL Indian commercial medicine product/brand names containing the EXACT SAME Technical Content stated above. NEVER write "Generic Brand" or repeat company names.
           3. Column 3: 3 DIFFERENT real agrochemical companies matching each medicine name in Column 2.
-          4. Column 4 (**MANDATORY PACK SIZE**): Write the EXACT SAME pack size explicitly in EVERY SINGLE ROW (for example: `100 ml`, `250 ml`, `500 ml`, `1 લિટર`, or `100 ગ્રામ` / `250 ગ્રામ`). NEVER leave this blank or vague — the farmer MUST clearly know how many ml or grams the price is for!
-          5. Column 5: Realistic approximate Indian agro-store price in ₹ for THAT EXACT pack size in Column 4 (e.g., `₹140`, `₹190`, `₹260` for `100 ml` — strictly increasing from Row 1 to Row 3 and realistic for that specific ml/gram pack!).
+          4. Column 4 (**MANDATORY PACK SIZE**): Write the EXACT SAME pack size explicitly in EVERY SINGLE ROW (for example: `100 ml`, `250 ml`, `500 ml`, `1 લિટર`, or `100 ગ્રામ` / `250 ગ્રામ`). NEVER leave this blank or vague!
+          5. Column 5: Realistic approximate Indian agro-store price in ₹ for THAT EXACT pack size in Column 4, strictly increasing from Row 1 to Row 3.
         - Below the table, write 2 short bullet points:
           1. Direct Rupee savings per that exact pack size (e.g., "આ 100 ml ના પેક પર દવા #1 લેવાથી દવા #3 ની સરખામણીમાં સીધા ₹... ની બચત થાય છે").
           2. Exact ml/grams per 15-liter pump AND exact total ml/grams needed for 1 Bigha (3 pumps = 45 liters water).
@@ -1355,7 +1374,7 @@ if st.session_state.last_analysis_report:
             if st.button(ui['soil_btn'], key="btn_check_soil"):
                 with st.spinner(ui['scan_msg']):
                     soil_prompt = f"""
-                    You are an Expert Agriculture Scientist. Write strictly in {target_lang_name}.
+                    You are an Expert Agriculture Scientist. Write strictly in {target_lang_name} using clear, natural farmer-friendly language.
                     Location: {st.session_state.live_location}
                     Weather summary: {weather_pack.get("summary", "N/A")}
                     Satellite surface soil moisture estimate (0-1 cm): {sat_val if sat_val is not None else "N/A"}%
@@ -1507,7 +1526,10 @@ if st.button(ui['booster_btn'], key="btn_generate_booster"):
         booster_prompt = f"""
         You are an Expert Natural Farming & Crop Physiology Scientist presenting at a District-Level Science Fair (Kathlal).
         Write the ENTIRE response purely in {target_lang_name} language.
-        STRICT RULE: Recommend ONLY 2 to 3 TOP-LEVEL NATURAL / ORGANIC remedies (NO chemical fertilizers or chemical pesticides).
+
+        {FARMER_GLOSSARY_RULE}
+
+        STRICT RULE: Recommend ONLY 2 to 3 PRACTICAL, LOW-COST NATURAL / ORGANIC remedies (NO chemical fertilizers, NO chemical pesticides, and DO NOT show Rupee cost estimates for natural remedies).
 
         - Crop: {booster_crop}
         - Crop Age: {effective_crop_age}
@@ -1516,7 +1538,7 @@ if st.button(ui['booster_btn'], key="btn_generate_booster"):
 
         Include clearly:
         1. Growth stage needs for the selected crop and age ({effective_crop_age}).
-        2. ONLY 2 to 3 top natural booster remedies — for EACH remedy, include clear written preparation/mixing steps, exact 15-liter pump and 1-Bigha (24 Gundha = 3 pumps = 45L water) measurements, and application method.
+        2. ONLY 2 to 3 practical natural booster remedies — for EACH remedy, explain any scientific/bio name in simple brackets, include clear written preparation/mixing steps in pure farmer language, exact 15-liter pump and 1-Bigha (24 Gundha = 3 pumps = 45L water) measurements, and application method.
         3. Weather/humidity/rain timing for spraying.
         4. Estimated potential benefit (~20–50%+ under favorable conditions, not a guaranteed number).
         5. Livestock and fodder safety note after application.
