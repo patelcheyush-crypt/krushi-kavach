@@ -67,10 +67,10 @@ div.stButton > button:first-child:hover { transform: scale(1.02); }
 .seed-box { background: #f9fbe7; border-left: 5px solid #558b2f; padding: 16px; border-radius: 12px; margin-top: 14px; line-height: 1.65; color: #1b262c; }
 .disclaimer-box { background: #fff8e1; border-left: 5px solid #f57c00; padding: 13px 15px; border-radius: 12px; margin-top: 16px; font-size: 13.5px; color: #4e342e; line-height: 1.55; }
 
-/* રાસાયણિક દવા ભાવ સરખામણી ટેબલ */
-.stMarkdown table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-.stMarkdown th { background-color: #2e7d32; color: white; padding: 10px 8px; text-align: left; font-weight: bold; }
-.stMarkdown td { padding: 9px 8px; border-bottom: 1px solid #e0e0e0; background-color: #ffffff; color: #212121; }
+/* રાસાયણિક દવા ભાવ + પેક સાઈઝ સરખામણી ટેબલ */
+.stMarkdown table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.stMarkdown th { background-color: #2e7d32; color: white; padding: 9px 6px; text-align: left; font-weight: bold; }
+.stMarkdown td { padding: 8px 6px; border-bottom: 1px solid #e0e0e0; background-color: #ffffff; color: #212121; }
 .stMarkdown tr:nth-child(even) td { background-color: #f1f8e9; }
 </style>
 """, unsafe_allow_html=True)
@@ -165,34 +165,34 @@ tts_greeting_map = {
     "pa": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਕਿਸਾਨ ਵੀਰੋ। ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਇਸ ਤਰ੍ਹਾਂ ਹੈ।"
 }
 
-# 🌟 રિપોર્ટનો ક્રમ: સૌથી પહેલા ઓળખ અને તરત જ ટોપ-લેવલ પ્રાકૃતિક ઉપાયો! 🌟
+# 🌟 રિપોર્ટનો ક્રમ: સૌથી પહેલા ઓળખ અને તરત જ ટોપ-લેવલ પ્રાકૃતિક ઉપાયો (બનાવવાની રીત સહિત)! 🌟
 report_headings_by_lang = {
     "gu": {
         "h1": "પાક/છોડ, રોગની ઓળખ અને તીવ્રતા (%)",
-        "h2": "🌿 ટોપ-લેવલ શ્રેષ્ઠ પ્રાકૃતિક ઉપાયો (સૌથી પહેલો અને મુખ્ય અભિપ્રાય)",
+        "h2": "🌿 ટોપ-લેવલ શ્રેષ્ઠ પ્રાકૃતિક ઉપાયો (બનાવવાની સંપૂર્ણ રીત અને માપ સહિત)",
         "h3": "હવામાન, ભેજ અને છંટકાવનો શ્રેષ્ઠ સમય",
         "h4": "પાન પરથી NPK ઊણપ ખ્યાલ (અલગ ખાતરની જરૂર છે કે નહીં?)",
-        "h5": "રાસાયણિક દવાઓ (માત્ર કટોકટી વિકલ્પ — એક જ કન્ટેન્ટ, ૩ દવાના નામ, કંપની અને ઓછાથી વધુ બજાર ભાવ)",
+        "h5": "રાસાયણિક દવાઓ (માત્ર કટોકટી વિકલ્પ — એક જ કન્ટેન્ટ, ૩ દવા, કંપની, પેક સાઈઝ અને ઓછાથી વધુ ભાવ)",
         "h6": "માપની ગણતરી અને સાવચેતી (૧ વીઘા = ૨૪ ગુંઠા)",
-        "t_cols": "| ક્રમ | દવાનું નામ | કંપનીનું નામ | અંદાજિત બજાર ભાવ (₹) |"
+        "t_cols": "| ક્રમ | દવાનું નામ | કંપનીનું નામ | પેક સાઈઝ (ml/ગ્રામ) | અંદાજિત ભાવ (₹) |"
     },
     "hi": {
         "h1": "फसल/पौधे, रोग की पहचान और तीव्रता (%)",
-        "h2": "🌿 टॉप-लेवल सर्वश्रेष्ठ प्राकृतिक उपाय (सबसे पहला और मुख्य सुझाव)",
+        "h2": "🌿 टॉप-लेवल सर्वश्रेष्ठ प्राकृतिक उपाय (बनाने की पूरी विधि और माप सहित)",
         "h3": "मौसम, नमी और छिड़काव का सही समय",
         "h4": "पत्ते से NPK कमी की समझ (क्या अलग खाद की आवश्यकता है?)",
-        "h5": "रासायनिक दवाएं (केवल आपातकालीन विकल्प — एक ही कंटेंट, 3 दवाओं के नाम, कंपनी और कम से अधिक बाजार भाव)",
+        "h5": "रासायनिक दवाएं (केवल आपातकालीन विकल्प — एक ही कंटेंट, 3 दवाएं, कंपनी, पैक साइज और कम से अधिक भाव)",
         "h6": "माप की गणना और सावधानियां (1 बीघा = 24 गुंठा)",
-        "t_cols": "| क्रम | दवा का नाम | कंपनी का नाम | अनुमानित बाजार भाव (₹) |"
+        "t_cols": "| क्रम | दवा का नाम | कंपनी का नाम | पैक साइज (ml/ग्राम) | अनुमानित भाव (₹) |"
     },
     "en": {
         "h1": "Crop/Plant, Disease Identification & Severity (%)",
-        "h2": "🌿 Top-Level Best Natural/Organic Remedies (Primary & Priority Solution)",
+        "h2": "🌿 Top-Level Best Natural/Organic Remedies (With Complete Preparation Method & Dosage)",
         "h3": "Weather, Humidity & Best Spray Time",
         "h4": "Leaf NPK Deficiency Insight (Is Extra Fertilizer Needed?)",
-        "h5": "Chemical Medicines (Emergency Fallback Only — Same Content, 3 Medicine Names, Companies & Low-to-High Market Price)",
+        "h5": "Chemical Medicines (Emergency Fallback Only — Same Content, 3 Medicines, Companies, Pack Size & Low-to-High Price)",
         "h6": "Measurement Calculation & Safety Precautions (1 Bigha = 24 Gundha)",
-        "t_cols": "| No. | Medicine Name | Company Name | Est. Market Price (₹) |"
+        "t_cols": "| No. | Medicine Name | Company Name | Pack Size (ml/g) | Est. Price (₹) |"
     }
 }
 rep_h = report_headings_by_lang.get(target_lang_code, report_headings_by_lang["en"])
@@ -745,7 +745,6 @@ def extract_and_clean_yt_remedies(text_response, lang_code):
                 raw_items.append(clean)
         text_response = re.sub(r'\*{0,2}\[YT_SEARCH\s*:.*?\]\*{0,2}', '', text_response, flags=re.DOTALL | re.IGNORECASE).strip()
 
-    # ફોલબેક: જો AI ટેગ ચૂકી જાય તો સેક્શન ૨ (પ્રાકૃતિક ઉપાયો) માંથી પ્રાકૃતિક દવાઓ ઓટોમેટિક ઓળખવી
     if not raw_items:
         sec2_match = re.search(r'###\s*2\..*?\n(.*?)(?=\n###\s*3\.|\Z)', text_response, re.DOTALL)
         search_area = sec2_match.group(1) if sec2_match else text_response
@@ -1153,19 +1152,22 @@ if uploaded_files:
         - Briefly describe the visible leaf symptoms, estimated damage %, early-stage action warning, and PMFBY note ONLY if farm crop damage >= 80%.
 
         ### 2. {rep_h['h2']}:
-        THIS IS THE MOST IMPORTANT SECTION — GIVE TOP-LEVEL, GOLD-STANDARD, SCIENTIFICALLY TARGETED NATURAL REMEDIES FIRST!
+        THIS IS THE MOST IMPORTANT SECTION — GIVE TOP-LEVEL, GOLD-STANDARD, SCIENTIFICALLY TARGETED NATURAL REMEDIES FIRST WITH FULL WRITTEN PREPARATION METHODS IN TEXT!
         Select the **3 BEST, MOST EFFECTIVE natural/organic remedies** specifically matched to the exact problem in Section 1 (NO generic copy-paste):
-        - For **Fungal diseases** (leaf spot, blight, wilt, powdery/downy mildew, rust, blast): prioritize proven natural fungicides like **7-10 day old Sour Buttermilk kept in copper vessel (ખાટી છાશ)**, **Sunthastra (સુંઠાસ્ત્ર)**, **Trichoderma viride (ટ્રાઇકોડર્મા)**, **Pseudomonas (સ્યુડોમોનાસ)**, or **Cow Urine + Turmeric + Asafoetida**.
+        - For **Fungal diseases** (leaf spot, blight, wilt, powdery/downy mildew, rust, blast): prioritize proven natural fungicides like **7-10 day old Sour Buttermilk kept in copper vessel (ખાટી છાશ)**, **Sunthastra (સુંઠાસ્ત્ર)**, **Trichoderma viride (ટ્રાઇકોડર્મા વિરિડી)**, **Pseudomonas (સ્યુડોમોનાસ)**, or **Cow Urine + Turmeric + Asafoetida**.
         - For **Sucking pests** (aphids, thrips, whitefly, jassids, mites): prioritize **Neemastra (નીમાસ્ત્ર)**, **Dashparni Ark (દશપર્ણી અર્ક)**, **Neem Oil 1500/3000 PPM + natural soap/reetha**, and **Yellow/Blue Sticky Traps**.
         - For **Chewing pests / Caterpillars / Borers**: prioritize **Brahmastra (બ્રહ્માસ્ત્ર)**, **Agniastra (અગ્નિઅસ્ત્ર)**, **Garlic-Green Chilli-Ginger Extract (લસણ-મરચા અર્ક)**, and **Dashparni Ark (દશપર્ણી અર્ક)**.
         - For **Viral / Bacterial issues**: prioritize **Pseudomonas + Sour Buttermilk** plus **Neemastra / Dashparni Ark** to stop insect vectors (whitefly/thrips) and **Jeevamrut / Panchagavya** for plant immunity.
-        - Rank them clearly as **1. મુખ્ય સૌથી અસરકારક ઉપાય (Best Primary Remedy)**, **2. શક્તિશાળી સહાયક ઉપાય (Strong Supporting Remedy)**, and **3. રોગપ્રતિકારક અને નિવારણ ઉપાય (Preventive / Immunity Booster)**.
-        - Under EACH of the 3 remedies, write clearly:
-          • **બનાવવાની ટૂંકી-ચોક્કસ રીત / સામગ્રી** (Exact ingredients & short preparation method).
+        - Rank them clearly as **1. મુખ્ય સૌથી અસરકારક ઉપાય**, **2. શક્તિશાળી સહાયક ઉપાય**, and **3. રોગપ્રતિકારક અને નિવારણ ઉપાય**.
+        - MANDATORY DETAIL UNDER EACH OF THE 3 REMEDIES (NEVER SKIP THE WRITTEN PREPARATION METHOD — farmers must be able to prepare and use it directly by reading this text without needing any video!):
+          • **જરૂરી સામગ્રી (Ingredients):** Exact list & quantities of all raw materials needed.
+          • **બનાવવાની અને તૈયાર કરવાની સંપૂર્ણ રીત (Step-by-Step Preparation & Mixing Method in Text):**
+            - If it is a **homemade solution** (e.g., નીમાસ્ત્ર, બ્રહ્માસ્ત્ર, અગ્નિઅસ્ત્ર, ખાટી છાશ, સુંઠાસ્ત્ર, દશપર્ણી અર્ક, જીવામૃત): write 3–4 clear, practical steps on how to prepare it at home (crushing/boiling/fermenting days, copper vessel/shade storage, stirring, and cloth filtering).
+            - If it is a **bio-fungicide / bio-input** (e.g., ટ્રાઇકોડર્મા વિરિડી, સ્યુડોમોનાસ, લીમડાનું તેલ): clearly explain in 3–4 steps what to do with it — e.g., for **Trichoderma viride**: how to activate/multiply it with jaggery water or well-rotted cow dung compost (e.g., 1 kg Trichoderma + 100 kg moist FYM + 1 kg jaggery kept in shade for 7–10 days for soil application) AND how to directly mix Trichoderma powder/liquid with a pinch of jaggery in water for foliar spray/drenching (never mix with chemical fungicide); for **Neem Oil**: how to mix with natural soap/reetha liquid first so it dissolves evenly in water.
           • **૧૫ લિટર પંપમાં ચોક્કસ માપ** (and 1-liter spray bottle dose for home/garden plants).
           • **૧ વીઘા (૨૪ ગુંઠા = ૩ પંપ = ૪૫ લિટર પાણી) માટે કુલ માપ**.
-          • **છંટકાવની સાચી રીત અને ફરી છંટકાવનો ગાળો** (filtering with cotton cloth, spraying leaf undersides, morning/evening timing, repeat after X days).
-          • **અંદાજિત ખર્ચ (₹)** per Bigha (showing huge cost savings for the farmer).
+          • **છંટકાવ/ઉપયોગની રીત અને ગાળો** (filtering with cotton cloth, upper & lower leaf coverage, morning/evening timing, repeat after X days).
+          • **અંદાજિત ખર્ચ (₹)** per Bigha.
 
         ### 3. {rep_h['h3']} ({st.session_state.live_location}):
         ({weather_details} Explain rain probability, humidity %, temperature/wind, and the exact best time window to spray the natural remedies from Section 2.)
@@ -1175,22 +1177,24 @@ if uploaded_files:
         - First, examine the leaf/plant photo for any preliminary signs of Nitrogen (N), Phosphorus (P), or Potash (K) deficiency (note briefly it is a visual estimate, not a lab soil test).
         - SECOND, compare against the natural remedies ALREADY recommended in Section 2:
           - CASE A (ALREADY COVERED BY SECTION 2): If any natural remedy in Section 2 (like Jeevamrut, Panchagavya, cow urine, sour buttermilk) ALREADY fulfills this deficiency, DO NOT repeat it! Reassure the farmer that Section 2 covers it too.
-          - CASE B (NOT COVERED BY SECTION 2): ONLY if Section 2 remedies do NOT cover the visible NPK deficiency, suggest 1 distinct non-overlapping organic nutrient remedy (with 15L pump and 1-Bigha = 3 pumps = 45L measurement).
+          - CASE B (NOT COVERED BY SECTION 2): ONLY if Section 2 remedies do NOT cover the visible NPK deficiency, suggest 1 distinct non-overlapping organic nutrient remedy (with preparation steps, 15L pump, and 1-Bigha = 3 pumps = 45L measurement).
           - CASE C (NO CLEAR DEFICIENCY): State clearly that no separate fertilizer is required right now.
 
         ### 5. {rep_h['h5']}:
         CRITICAL INSTRUCTION FOR SECTION 5 (ACTUAL MARKET CHEMICAL PESTICIDES / FUNGICIDES / INSECTICIDES ONLY — NO NPK FERTILIZERS):
         - Start with a 1-line note: "First prioritize the top-level natural remedies in Section 2; use chemical medicine ONLY as a last-resort emergency if infection is severe."
-        - Right above the table, state in ONE bold line the shared Technical Content & formulation (prefer Liquid / પ્રવાહી ફોર્મ — EC/SC/SL wherever available) + same pack size being compared (e.g., 100 ml or 250 ml).
-        - Output a Markdown Table with EXACTLY these 4 columns in this EXACT order:
+        - Right above the table, state in ONE bold line:
+          **ટેકનિકલ કન્ટેન્ટ (Technical Content):** <Exact active molecule & Liquid/EC/SC/SL formulation preferred> | **સરખામણી માટે પેક સાઈઝ:** <EXACT SAME Pack Size for all 3 rows, e.g., 100 ml or 250 ml or 100 ગ્રામ>
+        - Output a Markdown Table with EXACTLY these 5 columns in this EXACT order:
           {rep_h['t_cols']}
         - STRICT RULES FOR THE 3 ROWS:
           1. Column 1: `1`, `2`, `3` (strictly sorted from LOWEST PRICE FIRST in row 1 -> medium price in row 2 -> highest price in row 3).
           2. Column 2: 3 DIFFERENT REAL Indian commercial medicine product/brand names containing the EXACT SAME Technical Content stated above. NEVER write "Generic Brand" or repeat company names.
           3. Column 3: 3 DIFFERENT real agrochemical companies matching each medicine name in Column 2.
-          4. Column 4: Realistic approximate Indian agro-store price in ₹ for the exact same pack size, strictly increasing from Row 1 to Row 3.
+          4. Column 4 (**MANDATORY PACK SIZE**): Write the EXACT SAME pack size explicitly in EVERY SINGLE ROW (for example: `100 ml`, `250 ml`, `500 ml`, `1 લિટર`, or `100 ગ્રામ` / `250 ગ્રામ`). NEVER leave this blank or vague — the farmer MUST clearly know how many ml or grams the price is for!
+          5. Column 5: Realistic approximate Indian agro-store price in ₹ for THAT EXACT pack size in Column 4 (e.g., `₹140`, `₹190`, `₹260` for `100 ml` — strictly increasing from Row 1 to Row 3 and realistic for that specific ml/gram pack!).
         - Below the table, write 2 short bullet points:
-          1. Direct Rupee savings by buying Medicine #1 instead of Medicine #3.
+          1. Direct Rupee savings per that exact pack size (e.g., "આ 100 ml ના પેક પર દવા #1 લેવાથી દવા #3 ની સરખામણીમાં સીધા ₹... ની બચત થાય છે").
           2. Exact ml/grams per 15-liter pump AND exact total ml/grams needed for 1 Bigha (3 pumps = 45 liters water).
 
         ### 6. {rep_h['h6']}:
@@ -1212,13 +1216,13 @@ if uploaded_files:
         data = {
             "model": "gpt-4o-mini",
             "messages": [{"role": "user", "content": contents_parts}],
-            "max_tokens": 4000,
+            "max_tokens": 4500,
             "temperature": 0.2
         }
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}
 
         try:
-            response = requests.post("https://api.openai.com/v1/chat/completions", headers=headers, json=data, timeout=60)
+            response = requests.post("https://api.openai.com/v1/chat/completions", headers=headers, json=data, timeout=65)
             if response.status_code == 200:
                 raw_response = response.json()['choices'][0]['message']['content'].strip()
                 scanner_placeholder.empty()
@@ -1512,7 +1516,7 @@ if st.button(ui['booster_btn'], key="btn_generate_booster"):
 
         Include clearly:
         1. Growth stage needs for the selected crop and age ({effective_crop_age}).
-        2. ONLY 2 to 3 top natural booster remedies with exact 15-liter pump and 1-Bigha (24 Gundha = 3 pumps = 45L water) measurements and application method.
+        2. ONLY 2 to 3 top natural booster remedies — for EACH remedy, include clear written preparation/mixing steps, exact 15-liter pump and 1-Bigha (24 Gundha = 3 pumps = 45L water) measurements, and application method.
         3. Weather/humidity/rain timing for spraying.
         4. Estimated potential benefit (~20–50%+ under favorable conditions, not a guaranteed number).
         5. Livestock and fodder safety note after application.
@@ -1527,8 +1531,8 @@ if st.button(ui['booster_btn'], key="btn_generate_booster"):
             b_resp = requests.post(
                 "https://api.openai.com/v1/chat/completions",
                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
-                json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": b_parts}], "max_tokens": 1200, "temperature": 0.3},
-                timeout=25
+                json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": b_parts}], "max_tokens": 1400, "temperature": 0.3},
+                timeout=30
             )
             if b_resp.status_code == 200:
                 st.session_state.booster_result = b_resp.json()["choices"][0]["message"]["content"]
