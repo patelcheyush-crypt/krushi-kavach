@@ -7,6 +7,7 @@ import io
 import urllib.parse
 import re
 import os
+import json
 import html as html_lib
 from datetime import datetime
 
@@ -129,7 +130,7 @@ def render_top_banner():
 
 render_top_banner()
 
-# 🌟 ભાષા પસંદગી 🌟
+# 🌟 ૧૧ ભાષાઓનું એડવાન્સ સેટિંગ (શુદ્ધ લિપિ, અવાજ અને PDF ફોન્ટ સાથે) 🌟
 languages = {
     "ગુજરાતી (Gujarati)": "gu",
     "हिंदी (Hindi)": "hi",
@@ -144,6 +145,64 @@ languages = {
     "ਪੰਜਾਬੀ (Punjabi)": "pa"
 }
 
+LANG_META = {
+    "gu": {
+        "en": "Gujarati", "native": "ગુજરાતી", "script": "Gujarati script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans Gujarati', Arial, sans-serif"
+    },
+    "hi": {
+        "en": "Hindi", "native": "हिंदी", "script": "Devanagari script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans Devanagari', Arial, sans-serif"
+    },
+    "en": {
+        "en": "English", "native": "English", "script": "English (Latin) script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans', Arial, sans-serif"
+    },
+    "mr": {
+        "en": "Marathi", "native": "मराठी", "script": "Devanagari script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans Devanagari', Arial, sans-serif"
+    },
+    "bn": {
+        "en": "Bengali", "native": "বাংলা", "script": "Bengali script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans Bengali', Arial, sans-serif"
+    },
+    "te": {
+        "en": "Telugu", "native": "తెలుగు", "script": "Telugu script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans Telugu', Arial, sans-serif"
+    },
+    "ta": {
+        "en": "Tamil", "native": "தமிழ்", "script": "Tamil script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans Tamil', Arial, sans-serif"
+    },
+    "kn": {
+        "en": "Kannada", "native": "ಕನ್ನಡ", "script": "Kannada script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans Kannada', Arial, sans-serif"
+    },
+    "or": {
+        "en": "Odia", "native": "ଓଡ଼ିଆ", "script": "Odia script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans Oriya', Arial, sans-serif"
+    },
+    "ml": {
+        "en": "Malayalam", "native": "മലയാളം", "script": "Malayalam script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans Malayalam', Arial, sans-serif"
+    },
+    "pa": {
+        "en": "Punjabi", "native": "ਪੰਜਾਬੀ", "script": "Gurmukhi script",
+        "font_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;700;800;900&display=swap",
+        "font_family": "'Noto Sans Gurmukhi', Arial, sans-serif"
+    }
+}
+
 st.markdown("<div class='lang-box'>", unsafe_allow_html=True)
 selected_lang = st.selectbox(
     "🌐 ભાષા પસંદ કરો / भाषा चुनें / Select Language:",
@@ -153,7 +212,9 @@ selected_lang = st.selectbox(
 st.markdown("</div>", unsafe_allow_html=True)
 
 target_lang_code = languages[selected_lang]
-target_lang_name = selected_lang.split(" ")[0]
+target_meta = LANG_META.get(target_lang_code, LANG_META["en"])
+target_lang_full = f"{target_meta['en']} ({target_meta['native']})"
+target_lang_script = target_meta["script"]
 
 how_to_make_phrase_map = {
     "gu": "બનાવવાની રીત", "hi": "बनाने की विधि", "en": "how to make",
@@ -201,7 +262,9 @@ report_headings_by_lang = {
         "r_prep": "બનાવવાની અને તૈયાર કરવાની સંપૂર્ણ રીત",
         "r_pump": "૧૫ લિટર પંપમાં ચોક્કસ માપ",
         "r_bigha": "૧ વીઘા (૨૪ ગુંઠા = ૩ પંપ = ૪૫ લિટર પાણી) માટે કુલ માપ",
-        "r_spray": "છંટકાવ/ઉપયોગની રીત અને ગાળો"
+        "r_spray": "છંટકાવ/ઉપયોગની રીત અને ગાળો",
+        "tech_lbl": "ટેકનિકલ કન્ટેન્ટ (Technical Content)",
+        "pack_lbl": "સરખામણી માટે પેક સાઈઝ"
     },
     "hi": {
         "h1": "फसल/पौधे, रोग की पहचान और तीव्रता (%)",
@@ -219,7 +282,9 @@ report_headings_by_lang = {
         "r_prep": "बनाने और तैयार करने की पूरी विधि",
         "r_pump": "15 लीटर पंप में सटीक माप",
         "r_bigha": "1 बीघा (24 गुंठा = 3 पंप = 45 लीटर पानी) के लिए कुल माप",
-        "r_spray": "छिड़काव/उपयोग की विधि और अंतराल"
+        "r_spray": "छिड़काव/उपयोग की विधि और अंतराल",
+        "tech_lbl": "टेक्निकल कंटेंट (Technical Content)",
+        "pack_lbl": "तुलना के लिए पैक साइज"
     },
     "en": {
         "h1": "Crop/Plant, Disease Identification & Severity (%)",
@@ -237,7 +302,9 @@ report_headings_by_lang = {
         "r_prep": "Complete Step-by-Step Preparation Method",
         "r_pump": "Exact Dose per 15-Liter Pump",
         "r_bigha": "Total Quantity for 1 Bigha (24 Gundha = 3 Pumps = 45L Water)",
-        "r_spray": "Spraying/Application Method & Interval"
+        "r_spray": "Spraying/Application Method & Interval",
+        "tech_lbl": "Technical Content",
+        "pack_lbl": "Pack Size Compared"
     }
 }
 rep_h = report_headings_by_lang.get(target_lang_code, report_headings_by_lang["en"])
@@ -273,6 +340,8 @@ ui_dict = {
         "btn_up": "અહીં ક્લિક કરી ફોટો પાડો",
         "btn_scan": "🚀 વિશ્લેષણ કરો",
         "scan_msg": "🔍 AI સ્કેન કરી રહ્યું છે...",
+        "translate_btn": "🌐 આ રિપોર્ટને ગુજરાતીમાં બદલો અને સાંભળો",
+        "translating_msg": "🌐 પસંદ કરેલી ભાષામાં રિપોર્ટ તૈયાર થઈ રહ્યો છે...",
         "yt_title": "🎥 સૂચવેલી પ્રાકૃતિક દવા બનાવવાની રીતના સીધા YouTube વિડિયો",
         "pdf_sec_title": "📄 ફોટા સાથેનો સંપૂર્ણ PDF રિપોર્ટ (ડાઉનલોડ અને WhatsApp શેર)",
         "pdf_dl_btn": "📄 ફોટા સાથેનો રિપોર્ટ PDF બનાવો",
@@ -281,6 +350,7 @@ ui_dict = {
         "pdf_making": "⏳ ફોટા સાથેનો PDF રિપોર્ટ તૈયાર થઈ રહ્યો છે...",
         "pdf_done_dl": "✅ PDF રિપોર્ટ ડાઉનલોડ થઈ ગયો છે! હવે તમે તેને WhatsApp માં પણ શેર કરી શકો છો.",
         "pdf_done_share": "✅ PDF શેર કરવા માટે તૈયાર છે!",
+        "pdf_err": "⚠️ PDF લોડ થઈ રહ્યું છે — ૨ સેકન્ડ પછી ફરી ક્લિક કરો.",
         "dash": "🛠️ ખેડૂત/ગાર્ડન હેલ્પલાઇન ડેશબોર્ડ",
         "wa": "💬 WhatsApp માં ટેક્સ્ટ શેર કરો",
         "wa_note": "(ફોટા સાથે મોકલવા ઉપરનું PDF બટન વાપરો)",
@@ -340,6 +410,8 @@ ui_dict = {
         "btn_up": "फोटो अपलोड करने के लिए क्लिक करें",
         "btn_scan": "🚀 विश्लेषण करें",
         "scan_msg": "🔍 AI स्कैन कर रहा है...",
+        "translate_btn": "🌐 इस रिपोर्ट का हिंदी में अनुवाद करें और सुनें",
+        "translating_msg": "🌐 चुनी गई भाषा में रिपोर्ट तैयार हो रही है...",
         "yt_title": "🎥 सुझाई गई प्राकृतिक दवा बनाने की विधि के सीधे YouTube वीडियो",
         "pdf_sec_title": "📄 फोटो सहित संपूर्ण PDF रिपोर्ट (डाउनलोड और WhatsApp शेयर)",
         "pdf_dl_btn": "📄 फोटो सहित रिपोर्ट PDF बनाएं",
@@ -348,6 +420,7 @@ ui_dict = {
         "pdf_making": "⏳ फोटो सहित PDF रिपोर्ट तैयार हो रही है...",
         "pdf_done_dl": "✅ PDF रिपोर्ट डाउनलोड हो गई है! अब आप इसे WhatsApp पर भी शेयर कर सकते हैं।",
         "pdf_done_share": "✅ PDF शेयर करने के लिए तैयार है!",
+        "pdf_err": "⚠️ PDF लोड हो रहा है — 2 सेकंड बाद फिर क्लिक करें।",
         "dash": "🛠️ किसान/गार्डन हेल्पलाइन डैशबोर्ड",
         "wa": "💬 WhatsApp पर टेक्स्ट शेयर करें",
         "wa_note": "(फोटो सहित भेजने के लिए ऊपर का PDF बटन उपयोग करें)",
@@ -407,6 +480,8 @@ ui_dict = {
         "btn_up": "Click here to upload photo",
         "btn_scan": "🚀 Analyze Plant",
         "scan_msg": "🔍 AI is scanning...",
+        "translate_btn": "🌐 Translate this report to English & Listen",
+        "translating_msg": "🌐 Translating report to selected language...",
         "yt_title": "🎥 Direct YouTube Videos for Recommended Natural Remedies",
         "pdf_sec_title": "📄 Complete PDF Report with Photo (Download & WhatsApp Share)",
         "pdf_dl_btn": "📄 Generate PDF Report with Photo",
@@ -415,6 +490,7 @@ ui_dict = {
         "pdf_making": "⏳ Generating PDF report with photo...",
         "pdf_done_dl": "✅ PDF report downloaded! You can now share it on WhatsApp.",
         "pdf_done_share": "✅ PDF ready to share!",
+        "pdf_err": "⚠️ PDF engine loading — please click again in 2 seconds.",
         "dash": "🛠️ Farmer/Garden Helpline Dashboard",
         "wa": "💬 Share Text on WhatsApp",
         "wa_note": "(Use the PDF button above to send with photo)",
@@ -443,9 +519,193 @@ ui_dict = {
         "booster_btn": "⚡ Generate Natural Booster Plan",
         "ai_disclaimer_title": "⚠️ Important Note (AI Guidance):",
         "ai_disclaimer_text": "All results and reports shown here are generated using advanced Artificial Intelligence (AI) for primary farmer guidance. For higher accuracy and severe field conditions, please consult a local agriculture expert or Krishi Vigyan Kendra (KVK)."
+    },
+    "mr": {
+        "app_brand": "🛡️ AI कृषी कवच",
+        "app_tagline": "नैसर्गिक शेतीतून पीक, निसर्ग आणि पैशाचे रक्षण",
+        "loc": "📍 लाईव्ह लोकेशन:",
+        "seed_title": "🌱 पेरणीपूर्वी: नैसर्गिक बीज प्रक्रिया (बीज कोटिंग)",
+        "seed_btn": "🌱 नैसर्गिक बीज कोटिंगची पद्धत पहा",
+        "photo": "📸 पीक/झाडाचा फोटो घ्या (AI रोग निदान)",
+        "btn_scan": "🚀 विश्लेषण करा",
+        "scan_msg": "🔍 AI तपासणी करत आहे...",
+        "translate_btn": "🌐 हा अहवाल मराठीत भाषांतरित करा आणि ऐका",
+        "yt_title": "🎥 सुचवलेल्या नैसर्गिक उपायांसाठी थेट YouTube व्हिडिओ",
+        "pdf_sec_title": "📄 फोटोसह संपूर्ण PDF अहवाल (डाउनलोड आणि WhatsApp शेअर)",
+        "pdf_dl_btn": "📄 फोटोसह PDF अहवाल तयार करा",
+        "pdf_share_btn": "📲 फोटोसह PDF WhatsApp वर शेअर करा",
+        "pdf_photo_lbl": "📸 शेतकऱ्याने अपलोड केलेला पीक/झाडाचा फोटो",
+        "audio": "🔊 ऑडिओ अहवाल ऐका",
+        "npk_title": "🧪 लक्षणे आणि पिकानुसार NPK माहिती व नैसर्गिक उपाय",
+        "npk_btn": "🧪 NPK माहिती आणि नैसर्गिक उपाय पहा",
+        "booster_title": "🚀 रोगप्रतिकारक शक्तीवर्धक आणि उत्पादन बूस्टर",
+        "booster_btn": "⚡ नैसर्गिक बूस्टर योजना तयार करा",
+        "ai_disclaimer_title": "⚠️ महत्त्वाची सूचना (AI मार्गदर्शन):",
+        "ai_disclaimer_text": "येथे दिलेले सर्व निष्कर्ष आणि अहवाल प्रगत कृत्रिम बुद्धिमत्तेच्या (AI) मदतीने प्राथमिक मार्गदर्शनासाठी तयार केले आहेत. अधिक अचूकतेसाठी स्थानिक कृषी तज्ञ किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला नक्की घ्या."
+    },
+    "pa": {
+        "app_brand": "🛡️ AI ਕ੍ਰਿਸ਼ੀ ਕਵਚ",
+        "app_tagline": "ਕੁਦਰਤੀ ਖੇਤੀ ਨਾਲ ਫ਼ਸਲ, ਕੁਦਰਤ ਅਤੇ ਪੈਸੇ ਦੀ ਰੱਖਿਆ",
+        "loc": "📍 ਲਾਈਵ ਲੋਕੇਸ਼ਨ:",
+        "seed_title": "🌱 ਬਿਜਾਈ ਤੋਂ ਪਹਿਲਾਂ: ਕੁਦਰਤੀ ਬੀਜ ਕੋਟਿੰਗ",
+        "seed_btn": "🌱 ਕੁਦਰਤੀ ਬੀਜ ਕੋਟਿੰਗ ਦਾ ਤਰੀਕਾ ਵੇਖੋ",
+        "photo": "📸 ਫ਼ਸਲ/ਪੌਦੇ ਦੀ ਫੋਟੋ ਲਓ (AI ਰੋਗ ਜਾਂਚ)",
+        "btn_scan": "🚀 ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ",
+        "scan_msg": "🔍 AI ਜਾਂਚ ਕਰ ਰਿਹਾ ਹੈ...",
+        "translate_btn": "🌐 ਇਸ ਰਿਪੋਰਟ ਦਾ ਪੰਜਾਬੀ ਵਿੱਚ ਅਨੁਵਾਦ ਕਰੋ ਅਤੇ ਸੁਣੋ",
+        "yt_title": "🎥 ਸੁਝਾਏ ਕੁਦਰਤੀ ਉਪਾਅ ਬਣਾਉਣ ਦੇ ਸਿੱਧੇ YouTube ਵੀਡੀਓ",
+        "pdf_sec_title": "📄 ਫੋਟੋ ਸਮੇਤ ਪੂਰੀ PDF ਰਿਪੋਰਟ (ਡਾਊਨਲੋਡ ਅਤੇ WhatsApp ਸ਼ੇਅਰ)",
+        "pdf_dl_btn": "📄 ਫੋਟੋ ਸਮੇਤ PDF ਰਿਪੋਰਟ ਬਣਾਓ",
+        "pdf_share_btn": "📲 ਫੋਟੋ ਸਮੇਤ PDF WhatsApp 'ਤੇ ਸ਼ੇਅਰ ਕਰੋ",
+        "pdf_photo_lbl": "📸 ਕਿਸਾਨ ਵੱਲੋਂ ਅਪਲੋਡ ਕੀਤੀ ਫ਼ਸਲ ਦੀ ਫੋਟੋ",
+        "audio": "🔊 ਆਡੀਓ ਰਿਪੋਰਟ ਸੁਣੋ",
+        "npk_title": "🧪 ਲੱਛਣਾਂ ਅਤੇ ਫ਼ਸਲ ਅਨੁਸਾਰ NPK ਜਾਣਕਾਰੀ ਅਤੇ ਕੁਦਰਤੀ ਉਪਾਅ",
+        "npk_btn": "🧪 NPK ਜਾਣਕਾਰੀ ਅਤੇ ਕੁਦਰਤੀ ਉਪਾਅ ਵੇਖੋ",
+        "booster_title": "🚀 ਰੋਗ-ਪ੍ਰਤੀਰੋਧਕ ਸ਼ਕਤੀ ਅਤੇ ਝਾੜ ਬੂਸਟਰ",
+        "booster_btn": "⚡ ਕੁਦਰਤੀ ਬੂਸਟਰ ਪਲਾਨ ਤਿਆਰ ਕਰੋ",
+        "ai_disclaimer_title": "⚠️ ਮਹੱਤਵਪੂਰਨ ਨੋਟ (AI ਮਾਰਗਦਰਸ਼ਨ):",
+        "ai_disclaimer_text": "ਇੱਥੇ ਦਿੱਤੀ ਗਈ ਸਾਰੀ ਜਾਣਕਾਰੀ ਅਤੇ ਰਿਪੋਰਟ ਐਡਵਾਂਸ ਆਰਟੀਫਿਸ਼ੀਅਲ ਇੰਟੈਲੀਜੈਂਸ (AI) ਰਾਹੀਂ ਮੁੱਢਲੇ ਮਾਰਗਦਰਸ਼ਨ ਲਈ ਤਿਆਰ ਕੀਤੀ ਗਈ ਹੈ। ਵਧੇਰੇ ਸਹੀ ਜਾਣਕਾਰੀ ਲਈ ਖੇਤੀਬਾੜੀ ਮਾਹਿਰ ਜਾਂ KVK ਦੀ ਸਲਾਹ ਜ਼ਰੂਰ ਲਓ।"
+    },
+    "bn": {
+        "app_brand": "🛡️ AI কৃষি কবচ",
+        "app_tagline": "প্রাকৃতিক কৃষির মাধ্যমে ফসল, প্রকৃতি ও অর্থের রক্ষক",
+        "loc": "📍 লাইভ লোকেশন:",
+        "seed_title": "🌱 বপনের আগে: প্রাকৃতিক বীজ কোটিং",
+        "seed_btn": "🌱 প্রাকৃতিক বীজ কোটিংয়ের পদ্ধতি দেখুন",
+        "photo": "📸 ফসল/গাছের ছবি তুলুন (AI রোগ নির্ণয়)",
+        "btn_scan": "🚀 বিশ্লেষণ করুন",
+        "scan_msg": "🔍 AI স্ক্যান করছে...",
+        "translate_btn": "🌐 এই রিপোর্টটি বাংলায় অনুবাদ করুন এবং শুনুন",
+        "yt_title": "🎥 প্রস্তাবিত প্রাকৃতিক প্রতিকার তৈরির সরাসরি YouTube ভিডিও",
+        "pdf_sec_title": "📄 ছবি সহ সম্পূর্ণ PDF রিপোর্ট (ডাউনলোড ও WhatsApp শেয়ার)",
+        "pdf_dl_btn": "📄 ছবি সহ PDF রিপোর্ট তৈরি করুন",
+        "pdf_share_btn": "📲 ছবি সহ PDF WhatsApp-এ শেয়ার করুন",
+        "pdf_photo_lbl": "📸 কৃষকের আপলোড করা ফসলের ছবি",
+        "audio": "🔊 অডিও রিপোর্ট শুনুন",
+        "npk_title": "🧪 লক্ষণ ও ফসল অনুযায়ী NPK ধারণা ও প্রাকৃতিক প্রতিকার",
+        "npk_btn": "🧪 NPK ধারণা ও প্রাকৃতিক প্রতিকার দেখুন",
+        "booster_title": "🚀 রোগ প্রতিরোধ ক্ষমতা ও ফলন বুস্টার",
+        "booster_btn": "⚡ প্রাকৃতিক বুস্টার প্ল্যান তৈরি করুন",
+        "ai_disclaimer_title": "⚠️ গুরুত্বপূর্ণ নোট (AI নির্দেশিকা):",
+        "ai_disclaimer_text": "এখানে প্রদত্ত সমস্ত ফলাফল এবং রিপোর্ট অ্যাডভান্সড আর্টিফিশিয়াল ইন্টেলিজেন্স (AI) ব্যবহার করে প্রাথমিক নির্দেশনার জন্য তৈরি করা হয়েছে। আরও সঠিক তথ্যের জন্য স্থানীয় কৃষি বিশেষজ্ঞ বা KVK-এর পরামর্শ নিন।"
+    },
+    "ta": {
+        "app_brand": "🛡️ AI கிருஷி கவசம்",
+        "app_tagline": "இயற்கை விவசாயத்தால் பயிர், இயற்கை மற்றும் பணத்தைக் காப்போம்",
+        "loc": "📍 நேரடி இடம்:",
+        "seed_title": "🌱 விதைப்புக்கு முன்: இயற்கை விதை நேர்த்தி",
+        "seed_btn": "🌱 இயற்கை விதை நேர்த்தி முறையைப் பார்க்கவும்",
+        "photo": "📸 பயிர்/செடி புகைப்படம் எடுக்கவும் (AI நோய் கண்டறிதல்)",
+        "btn_scan": "🚀 ஆய்வு செய்க",
+        "scan_msg": "🔍 AI ஆய்வு செய்கிறது...",
+        "translate_btn": "🌐 இந்த அறிக்கையை தமிழில் மொழிபெயர்த்து கேளுங்கள்",
+        "yt_title": "🎥 பரிந்துரைக்கப்பட்ட இயற்கை மருந்து YouTube வீடியோக்கள்",
+        "pdf_sec_title": "📄 புகைப்படத்துடன் முழுமையான PDF அறிக்கை",
+        "pdf_dl_btn": "📄 புகைப்படத்துடன் PDF உருவாக்கவும்",
+        "pdf_share_btn": "📲 PDF-ஐ WhatsApp-இல் பகிரவும்",
+        "pdf_photo_lbl": "📸 பதிவேற்றப்பட்ட பயிர் புகைப்படம்",
+        "audio": "🔊 ஆடியோ அறிக்கையைக் கேளுங்கள்",
+        "npk_title": "🧪 அறிகுறிகள் மற்றும் பயிர் வாரியான NPK & இயற்கை தீர்வு",
+        "npk_btn": "🧪 NPK தகவல் மற்றும் இயற்கை தீர்வு காண்க",
+        "booster_title": "🚀 நோய் எதிர்ப்பு மற்றும் மகசூல் பூஸ்டர்",
+        "booster_btn": "⚡ இயற்கை பூஸ்டர் திட்டம் உருவாக்கவும்",
+        "ai_disclaimer_title": "⚠️ முக்கிய குறிப்பு (AI வழிகாட்டுதல்):",
+        "ai_disclaimer_text": "இங்கு வழங்கப்படும் அனைத்து முடிவுகளும் மேம்பட்ட செயற்கை நுண்ணறிவு (AI) மூலம் முதன்மை வழிகாட்டுதலுக்காக உருவாக்கப்பட்டவை. கூடுதல் துல்லியத்திற்கு உள்ளூர் வேளாண் நிபுணர் அல்லது KVK-ஐ அணுகவும்."
+    },
+    "te": {
+        "app_brand": "🛡️ AI కృషి కవచ్",
+        "app_tagline": "సహజ వ్యవసాయంతో పంట, ప్రకృతి మరియు డబ్బు రక్షణ",
+        "loc": "📍 లైవ్ లొకేషన్:",
+        "seed_title": "🌱 విత్తడానికి ముందు: సహజ విత్తన కోటింగ్",
+        "seed_btn": "🌱 సహజ విత్తన కోటింగ్ విధానం చూడండి",
+        "photo": "📸 పంట/మొక్క ఫోటో తీయండి (AI వ్యాధి నిర్ధారణ)",
+        "btn_scan": "🚀 విశ్లేషించండి",
+        "scan_msg": "🔍 AI స్కాన్ చేస్తోంది...",
+        "translate_btn": "🌐 ఈ నివేదికను తెలుగులో అనువదించి వినండి",
+        "yt_title": "🎥 సూచించిన సహజ మందుల YouTube వీడియోలు",
+        "pdf_sec_title": "📄 ఫోటోతో పూర్తి PDF నివేదిక",
+        "pdf_dl_btn": "📄 ఫోటోతో PDF నివేదిక తయారు చేయండి",
+        "pdf_share_btn": "📲 PDF ను WhatsApp లో షేర్ చేయండి",
+        "pdf_photo_lbl": "📸 అప్‌లోడ్ చేసిన పంట ఫోటో",
+        "audio": "🔊 ఆడియో నివేదిక వినండి",
+        "npk_title": "🧪 లక్షణాలు మరియు పంట ఆధారిత NPK & సహజ నివారణ",
+        "npk_btn": "🧪 NPK సమాచారం మరియు సహజ నివారణ చూడండి",
+        "booster_title": "🚀 రోగనిరోధక శక్తి & దిగుబడి బూస్టర్",
+        "booster_btn": "⚡ సహజ బూస్టర్ ప్లాన్ తయారు చేయండి",
+        "ai_disclaimer_title": "⚠️ ముఖ్య గమనిక (AI మార్గదర్శనం):",
+        "ai_disclaimer_text": "ఇక్కడ ఇచ్చిన ఫలితాలు మరియు నివేదికలు అడ్వాన్స్‌డ్ AI సహాయంతో ప్రాథమిక మార్గదర్శనం కోసం రూపొందించబడ్డాయి. మరింత ఖచ్చితత్వం కోసం స్థానిక వ్యవసాయ నిపుణులు లేదా KVK సలహా తీసుకోండి."
+    },
+    "kn": {
+        "app_brand": "🛡️ AI ಕೃಷಿ ಕವಚ",
+        "app_tagline": "ನೈಸರ್ಗಿಕ ಕೃಷಿಯಿಂದ ಬೆಳೆ, ಪ್ರಕೃತಿ ಮತ್ತು ಹಣದ ರಕ್ಷಣೆ",
+        "loc": "📍 ಲೈವ್ ಸ್ಥಳ:",
+        "seed_title": "🌱 ಬಿತ್ತನೆಗೂ ಮುನ್ನ: ನೈಸರ್ಗಿಕ ಬೀಜೋಪಚಾರ",
+        "seed_btn": "🌱 ನೈಸರ್ಗಿಕ ಬೀಜೋಪಚಾರ ವಿಧಾನ ನೋಡಿ",
+        "photo": "📸 ಬೆಳೆ/ಸಸ್ಯದ ಫೋಟೋ ತೆಗೆಯಿರಿ (AI ರೋಗ ಪತ್ತೆ)",
+        "btn_scan": "🚀 ವಿಶ್ಲೇಷಿಸಿ",
+        "scan_msg": "🔍 AI ಸ್ಕ್ಯಾನ್ ಮಾಡುತ್ತಿದೆ...",
+        "translate_btn": "🌐 ಈ ವರದಿಯನ್ನು ಕನ್ನಡಕ್ಕೆ ಅನುವಾದಿಸಿ ಮತ್ತು ಕೇಳಿ",
+        "yt_title": "🎥 ಸೂಚಿಸಿದ ನೈಸರ್ಗಿಕ ಪರಿಹಾರಗಳ YouTube ವೀಡಿಯೊಗಳು",
+        "pdf_sec_title": "📄 ಫೋಟೋ ಸಹಿತ ಸಂಪೂರ್ಣ PDF ವರದಿ",
+        "pdf_dl_btn": "📄 ಫೋಟೋ ಸಹಿತ PDF ವರದಿ ತಯಾರಿಸಿ",
+        "pdf_share_btn": "📲 PDF ಅನ್ನು WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ",
+        "pdf_photo_lbl": "📸 ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಬೆಳೆ ಫೋಟೋ",
+        "audio": "🔊 ಆಡಿಯೋ ವರದಿ ಕೇಳಿ",
+        "npk_title": "🧪 ಲಕ್ಷಣಗಳು ಮತ್ತು ಬೆಳೆ ಆಧಾರಿತ NPK & ನೈಸರ್ಗಿಕ ಪರಿಹಾರ",
+        "npk_btn": "🧪 NPK ಮಾಹಿತಿ ಮತ್ತು ನೈಸರ್ಗಿಕ ಪರಿಹಾರ ನೋಡಿ",
+        "booster_title": "🚀 ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ಮತ್ತು ಇಳುವರಿ ಬೂಸ್ಟರ್",
+        "booster_btn": "⚡ ನೈಸರ್ಗಿಕ ಬೂಸ್ಟರ್ ಪ್ಲಾನ್ ರಚಿಸಿ",
+        "ai_disclaimer_title": "⚠️ ಪ್ರಮುಖ ಸೂಚನೆ (AI ಮಾರ್ಗದರ್ಶನ):",
+        "ai_disclaimer_text": "ಇಲ್ಲಿ ನೀಡಿರುವ ಎಲ್ಲಾ ಫಲಿತಾಂಶಗಳು ಮತ್ತು ವರದಿಗಳನ್ನು ಅಡ್ವಾನ್ಸ್ಡ್ AI ಮೂಲಕ ಪ್ರಾಥಮಿಕ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ. ಹೆಚ್ಚಿನ ನಿಖರತೆಗಾಗಿ ಸ್ಥಳೀಯ ಕೃಷಿ ತಜ್ಞರು ಅಥವಾ KVK ಸಲಹೆ ಪಡೆಯಿರಿ."
+    },
+    "ml": {
+        "app_brand": "🛡️ AI കൃഷി കവച്",
+        "app_tagline": "പ്രകൃതിദത്ത കൃഷിയിലൂടെ വിള, പ്രകൃതി, പണം എന്നിവയുടെ സംരക്ഷണം",
+        "loc": "📍 ലൈവ് ലൊക്കേഷൻ:",
+        "seed_title": "🌱 വിതയ്ക്കുന്നതിന് മുമ്പ്: പ്രകൃതിദത്ത വിത്ത് പരിചരണം",
+        "seed_btn": "🌱 പ്രകൃതിദത്ത വിത്ത് കോട്ടിംഗ് രീതി കാണുക",
+        "photo": "📸 വിള/ചെടിയുടെ ഫോട്ടോ എടുക്കുക (AI രോഗനിർണയം)",
+        "btn_scan": "🚀 വിശകലനം ചെയ്യുക",
+        "scan_msg": "🔍 AI സ്കാൻ ചെയ്യുന്നു...",
+        "translate_btn": "🌐 ഈ റിപ്പോർട്ട് മലയാളത്തിലേക്ക് വിവർത്തനം ചെയ്ത് കേൾക്കുക",
+        "yt_title": "🎥 നിർദ്ദേശിച്ച പ്രകൃതിദത്ത പ്രതിവിധികളുടെ YouTube വീഡിയോകൾ",
+        "pdf_sec_title": "📄 ഫോട്ടോ സഹിതമുള്ള പൂർണ്ണ PDF റിപ്പോർട്ട്",
+        "pdf_dl_btn": "📄 ഫോട്ടോ സഹിതം PDF റിപ്പോർട്ട് നിർമ്മിക്കുക",
+        "pdf_share_btn": "📲 PDF WhatsApp-ൽ ഷെയർ ചെയ്യുക",
+        "pdf_photo_lbl": "📸 അപ്‌ലോഡ് ചെയ്ത വിളയുടെ ഫോട്ടോ",
+        "audio": "🔊 ഓഡിയോ റിപ്പോർട്ട് കേൾക്കുക",
+        "npk_title": "🧪 ലക്ഷണങ്ങളും വിളയും അനുസരിച്ച് NPK & പ്രകൃതിദത്ത പരിഹാരം",
+        "npk_btn": "🧪 NPK വിവരവും പ്രകൃതിദത്ത പരിഹാരവും കാണുക",
+        "booster_title": "🚀 പ്രതിരോധശേഷിയും വിളവ് ബൂസ്റ്ററും",
+        "booster_btn": "⚡ പ്രകൃതിദത്ത ബൂസ്റ്റർ പ്ലാൻ തയ്യാറാക്കുക",
+        "ai_disclaimer_title": "⚠️ പ്രധാന കുറിപ്പ് (AI മാർഗ്ഗനിർദ്ദേശം):",
+        "ai_disclaimer_text": "ഇവിടെ നൽകിയിരിക്കുന്ന ഫലങ്ങളും റിപ്പോർട്ടുകളും പ്രാഥമിക മാർഗ്ഗനിർദ്ദേശത്തിനായി AI ഉപയോഗിച്ച് തയ്യാറാക്കിയതാണ്. കൂടുതൽ കൃത്യതയ്ക്കായി കൃഷി വിദഗ്ധരെയോ KVK-യെയോ സമീപിക്കുക."
+    },
+    "or": {
+        "app_brand": "🛡️ AI କୃଷି କବଚ",
+        "app_tagline": "ପ୍ରାକୃତିକ କୃଷି ଦ୍ୱାରା ଫସଲ, ପ୍ରକୃତି ଓ ଅର୍ଥର ସୁରକ୍ଷା",
+        "loc": "📍 ଲାଇଭ୍ ଲୋକେସନ୍:",
+        "seed_title": "🌱 ବୁଣିବା ପୂର୍ବରୁ: ପ୍ରାକୃତିକ ବିହନ ବିଶୋଧନ",
+        "seed_btn": "🌱 ପ୍ରାକୃତିକ ବିହନ କୋଟିଂ ପ୍ରଣାଳୀ ଦେଖନ୍ତୁ",
+        "photo": "📸 ଫସଲ/ଗଛର ଫଟୋ ନିଅନ୍ତୁ (AI ରୋଗ ଚିହ୍ନଟ)",
+        "btn_scan": "🚀 ବିଶ୍ଳେଷଣ କରନ୍ତୁ",
+        "scan_msg": "🔍 AI ସ୍କାନ୍ କରୁଛି...",
+        "translate_btn": "🌐 ଏହି ରିପୋର୍ଟକୁ ଓଡ଼ିଆରେ ଅନୁବାଦ କରନ୍ତୁ",
+        "yt_title": "🎥 ପ୍ରାକୃତିକ ଉପାୟ ପ୍ରସ୍ତୁତିର ସିଧାସଳଖ YouTube ଭିଡିଓ",
+        "pdf_sec_title": "📄 ଫଟୋ ସହିତ ସମ୍ପୂର୍ଣ୍ଣ PDF ରିପୋର୍ଟ",
+        "pdf_dl_btn": "📄 ଫଟୋ ସହିତ PDF ରିପୋର୍ଟ ତିଆରି କରନ୍ତୁ",
+        "pdf_share_btn": "📲 PDF କୁ WhatsApp ରେ ସେୟାର କରନ୍ତୁ",
+        "pdf_photo_lbl": "📸 ଅପଲୋଡ୍ ହୋଇଥିବା ଫସଲର ଫଟୋ",
+        "audio": "🔊 ଅଡିଓ ରିପୋର୍ଟ ଶୁଣନ୍ତୁ",
+        "npk_title": "🧪 ଲକ୍ଷଣ ଏବଂ ଫସଲ ଅନୁଯାୟୀ NPK ଓ ପ୍ରାକୃତିକ ଉପାୟ",
+        "npk_btn": "🧪 NPK ସୂଚନା ଏବଂ ପ୍ରାକୃତିକ ଉପାୟ ଦେଖନ୍ତୁ",
+        "booster_title": "🚀 ରୋଗ ପ୍ରତିରୋଧକ ଶକ୍ତି ଓ ଉତ୍ପାଦନ ବୁଷ୍ଟର",
+        "booster_btn": "⚡ ପ୍ରାକୃତିକ ବୁଷ୍ଟର ପ୍ଲାନ୍ ପ୍ରସ୍ତୁତ କରନ୍ତୁ",
+        "ai_disclaimer_title": "⚠️ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ସୂଚନା (AI ମାର୍ଗଦର୍ଶନ):",
+        "ai_disclaimer_text": "ଏଠାରେ ଦିଆଯାଇଥିବା ସମସ୍ତ ଫଳାଫଳ ପ୍ରାଥମିକ ମାର୍ଗଦର୍ଶନ ପାଇଁ AI ଦ୍ୱାରା ପ୍ରସ୍ତୁତ। ଅଧିକ ସଠିକତା ପାଇଁ ସ୍ଥାନୀୟ କୃଷି ବିଶେଷଜ୍ଞ କିମ୍ବା KVK ର ପରାମର୍ଶ ନିଅନ୍ତୁ।"
     }
 }
-ui = ui_dict.get(target_lang_code, ui_dict["en"])
+ui = {**ui_dict["en"], **ui_dict.get(target_lang_code, {})}
 
 def render_ai_disclaimer():
     st.markdown(f"""
@@ -454,11 +714,128 @@ def render_ai_disclaimer():
     </div>
     """, unsafe_allow_html=True)
 
+# --- વિજ્ઞાન મેળાની વિગતો ---
+st.markdown(f"""
+<div class="info-card">
+    <div class="info-title">{ui['school_name']}</div>
+    <div class="info-text">{ui['school_addr']}</div>
+    <div class="info-highlight">{ui['fair_title']}</div>
+    <div class="info-date-venue">{ui['venue']}</div>
+    <hr style='border: 1px dashed #e0e0e0; margin: 15px 0;'>
+    <div class="info-text"><b>{ui['main_topic_lbl']}</b> {ui['main_topic']}</div>
+    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; text-align: left; background: #f9fbe7; padding: 15px; border-radius: 10px; margin-top:15px;">
+        <div style="margin-bottom: 10px;"><b>{ui['students_lbl']}</b><br>{ui['student1']}<br>{ui['student2']}</div>
+        <div><b>{ui['guide_lbl']}</b><br>{ui['guide_name']}</div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+API_KEY = get_secret("OPENAI_API_KEY", "")
+if not API_KEY:
+    st.error("⚠️ API Key missing! Add 'OPENAI_API_KEY' in Streamlit secrets.")
+    st.stop()
+
 # ==========================================================
-# 📄 ફોટા સાથેનો પ્રોપર PDF રિપોર્ટ જનરેટર (ગુજરાતી/હિન્દી ૧૦૦% શુદ્ધ ફોન્ટ)
+# 🌐 જે-તે ભાષા મુજબ શુદ્ધ ખેડૂત શબ્દાવલી નિયમ (ZERO LANGUAGE MIXING)
+# ==========================================================
+def get_farmer_glossary_rule(lang_code):
+    meta = LANG_META.get(lang_code, LANG_META["en"])
+    strict_lock = f"""
+STRICT SINGLE-LANGUAGE & SCRIPT LOCK (HIGHEST PRIORITY — ZERO MIXING ALLOWED):
+- Output EVERY SINGLE WORD (all headings, bullet labels, natural remedy names, ingredients, steps, weather notes, NPK insights, chemical table headers, pack sizes, and safety tips) STRICTLY in **{meta['en']} ({meta['native']})** using **{meta['script']} ONLY**.
+- NEVER mix Gujarati, Hindi, or any other regional Indian language script when **{meta['en']}** is selected.
+- If any template heading below is shown in English and **{meta['en']}** is NOT English, translate that heading cleanly into **{meta['en']} ({meta['script']})**!
+- Use simple, natural, everyday spoken farmer vocabulary in **{meta['en']}** so a rural farmer understands immediately.
+- EXPLAIN EVERY SCIENTIFIC / BIO TERM IN SIMPLE BRACKETS in **{meta['en']}**: whenever mentioning bio-inputs like Pseudomonas, Trichoderma viride, Beauveria, Verticillium, or PSB, immediately explain in simple brackets in **{meta['en']}** what it is and that it is available at local agro stores / Krishi Vigyan Kendra (KVK).
+"""
+    if lang_code == "gu":
+        return strict_lock + """
+GUJARATI FARMER VOCABULARY ACCURACY (NO MISTRANSLATIONS):
+- Cow dung = દેશી ગાયનું તાજું છાણ (ગોબર) — NEVER write "ગાયનું ગંદક", "મળ", or "ગંદકી"!
+- Cow urine = દેશી ગાયનું ગૌમૂત્ર | Jaggery = દેશી ગોળ (NEVER write "જીગ્રા" or "જાગરી"!)
+- Gram flour / Besan = ચણાનો લોટ (બેસન) | Living soil = શેઢાની જીવંત માટી
+- Sour buttermilk = ૭ થી ૧૦ દિવસ જૂની ખાટી છાશ | Neem leaves = લીમડાના લીલા પાન
+- Dry ginger powder = સૂંઠ પાવડર | Turmeric = હળદર | Asafoetida = હિંગ
+- Jeevamrut reference recipe: ૨૦૦ લિટર પાણી + ૧૦ કિલો દેશી ગાયનું તાજું છાણ + ૫ થી ૧૦ લિટર ગૌમૂત્ર + ૧ થી ૨ કિલો દેશી ગોળ + ૧ થી ૨ કિલો ચણાનો લોટ (બેસન) + ૧ મુઠ્ઠી શેઢાની જીવંત માટી (છાંયડામાં ૪૮ કલાક સવાર-સાંજ હલાવીને કપડાથી ગાળી લેવું).
+- Bracket explanation examples: `સ્યુડોમોનાસ (કૃષિ કેન્દ્ર કે એગ્રો દુકાનમાં મળતી કુદરતી જીવાણુ અને ફૂગનાશક દવા)`, `ટ્રાઇકોડર્મા વિરિડી (કૃષિ કેન્દ્ર કે એગ્રો દુકાનમાં મળતી કુદરતી મિત્ર-ફૂગ જે પાકની ખરાબ ફૂગને ખતમ કરે છે)`.
+"""
+    if lang_code == "hi":
+        return strict_lock + """
+HINDI FARMER VOCABULARY ACCURACY (PURE DEVANAGARI HINDI ONLY — ZERO GUJARATI WORDS):
+- Cow dung = देशी गाय का ताजा गोबर | Cow urine = देशी गाय का गोमूत्र
+- Jaggery = देशी गुड़ | Gram flour = चने का बेसन | Living soil = मेड़ की जीवित मिट्टी (बरगद/पीपल के नीचे की मिट्टी)
+- Sour buttermilk = 7 से 10 दिन पुरानी खट्टी छाछ | Neem leaves = नीम की हरी पत्तियां
+- Dry ginger powder = सोंठ पाउडर | Turmeric = हल्दी | Asafoetida = हींग
+- Jeevamrut reference recipe: 200 लीटर पानी + 10 किलो देशी गाय का ताजा गोबर + 5 से 10 लीटर गोमूत्र + 1 से 2 किलो देशी गुड़ + 1 से 2 किलो बेसन + 1 मुट्ठी जीवित मिट्टी (छांव में 48 घंटे सुबह-शाम चलाकर कपड़े से छान लें)।
+- Bracket explanation examples: `स्यूडोमोनास (कृषि केंद्र या एग्रो दुकान में मिलने वाली प्राकृतिक जीवाणु व फफूंदनाशक दवा)`, `ट्राइकोडर्मा विरिडी (कृषि केंद्र या एग्रो दुकान में मिलने वाली प्राकृतिक मित्र-फफूंद जो खराब फफूंद को खत्म करती है)`.
+"""
+    return strict_lock + f"""
+NATURAL REMEDY VOCABULARY GUIDANCE FOR {meta['en'].upper()}:
+- Use authentic, natural {meta['en']} rural farming words for: fresh desi cow dung, desi cow urine, desi jaggery, gram flour (besan), living soil from under a banyan/peepal tree, 7-10 day old sour buttermilk, fresh neem leaves, dry ginger powder, turmeric, and asafoetida.
+- Jeevamrut standard base proportions (write in {meta['en']}): 200L water + 10 kg fresh desi cow dung + 5-10L cow urine + 1-2 kg desi jaggery + 1-2 kg gram flour + 1 handful living soil (ferment 48 hours in shade, stir morning & evening, filter with cotton cloth).
+- Write all units (ml, grams, kg, liters, pumps, Bigha) cleanly in {meta['en']} ({meta['script']}).
+"""
+
+def translate_block_cached(text_content, target_code, is_html=False):
+    if target_code in ("gu", "hi", "en"):
+        return text_content
+    cache = st.session_state.setdefault("tr_cache", {})
+    key = f"{target_code}_{is_html}_{hash(text_content)}"
+    if key in cache:
+        return cache[key]
+
+    meta = LANG_META[target_code]
+    fmt_rule = "Preserve all HTML tags (<b>, <br>, &nbsp;) exactly." if is_html else "Preserve all Markdown formatting (**bold**, bullets, newlines) exactly."
+    prompt = (
+        f"Translate the following agriculture guidance cleanly into natural farmer-friendly {meta['en']} ({meta['native']}) "
+        f"using {meta['script']} ONLY. {fmt_rule} Do not add any extra commentary.\n\n{text_content}"
+    )
+    try:
+        resp = requests.post(
+            "https://api.openai.com/v1/chat/completions",
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
+            json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": prompt}], "max_tokens": 1200, "temperature": 0.1},
+            timeout=25
+        )
+        if resp.status_code == 200:
+            translated = resp.json()["choices"][0]["message"]["content"].strip()
+            cache[key] = translated
+            return translated
+    except Exception:
+        pass
+    return text_content
+
+def translate_full_report(report_md, target_code):
+    meta = LANG_META[target_code]
+    prompt = f"""
+    Translate the following crop diagnosis report COMPLETELY into natural, pure, farmer-friendly **{meta['en']} ({meta['native']})** using **{meta['script']} ONLY**.
+    - Keep ALL Markdown headings (`###`, `####`), bullet points, exact numbers, measurements (15L pump, 1 Bigha = 3 pumps = 45L), and the 5-column chemical comparison Markdown table intact.
+    - ZERO mixing of any other Indian language script!
+    - On the very last line, output a clean tag with the 3 natural remedy names from Section 2 translated into {meta['en']} ({meta['script']}):
+      [YT_SEARCH: <Short Pure Name of Remedy 1> | <Short Pure Name of Remedy 2> | <Short Pure Name of Remedy 3>]
+
+    REPORT TO TRANSLATE:
+    {report_md}
+    """
+    try:
+        resp = requests.post(
+            "https://api.openai.com/v1/chat/completions",
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
+            json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": prompt}], "max_tokens": 4500, "temperature": 0.1},
+            timeout=60
+        )
+        if resp.status_code == 200:
+            raw_t = resp.json()["choices"][0]["message"]["content"].strip()
+            clean_t, yt_list = extract_and_clean_yt_remedies(raw_t, target_code)
+            return clean_t, yt_list
+    except Exception:
+        pass
+    return None, None
+
+# ==========================================================
+# 📄 ફોટા સાથેનો પ્રોપર PDF રિપોર્ટ જનરેટર (તમામ ૧૧ લિપિના શુદ્ધ ફોન્ટ સાથે)
 # ==========================================================
 def prepare_pdf_photo_b64(raw_bytes):
-    """PDF ફાઇલ હળવી અને સાફ રહે તે માટે ફોટો ઓપ્ટિમાઇઝ કરે છે."""
     try:
         if HAS_PIL:
             img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
@@ -477,7 +854,6 @@ def format_inline_md(text):
     return escaped
 
 def markdown_report_to_pdf_html(md_text):
-    """રિપોર્ટના હેડિંગ, બુલેટ પોઇન્ટ અને ૫-કોલમ ટેબલને સ્વચ્છ HTML માં ફેરવે છે."""
     lines = md_text.splitlines()
     html_parts = []
     i = 0
@@ -489,7 +865,6 @@ def markdown_report_to_pdf_html(md_text):
             i += 1
             continue
 
-        # Markdown Table
         if line.startswith("|") and "|" in line[1:]:
             table_lines = []
             while i < n and lines[i].strip().startswith("|"):
@@ -514,7 +889,6 @@ def markdown_report_to_pdf_html(md_text):
                 html_parts.append("".join(tbl))
             continue
 
-        # Headings
         if line.startswith("#### "):
             html_parts.append(f'<h4 class="pdf-h4">{format_inline_md(line[5:].strip())}</h4>')
         elif line.startswith("### "):
@@ -523,7 +897,7 @@ def markdown_report_to_pdf_html(md_text):
             html_parts.append(f'<h3 class="pdf-h3">{format_inline_md(line[3:].strip())}</h3>')
         elif line.startswith(("- ", "• ", "* ")):
             html_parts.append(f'<div class="pdf-bullet">• {format_inline_md(line[2:].strip())}</div>')
-        elif re.match(r'^(\d+|[\u0AE6-\u0AEF]+|[\u0966-\u096F]+)[\.\)]\s+', line):
+        elif re.match(r'^(\d+|[\u0AE6-\u0AEF]+|[\u0966-\u096F]+|[\u09E6-\u09EF]+|[\u0A66-\u0A6F]+)[\.\)]\s+', line):
             html_parts.append(f'<div class="pdf-bullet">{format_inline_md(line)}</div>')
         else:
             html_parts.append(f'<p class="pdf-p">{format_inline_md(line)}</p>')
@@ -531,8 +905,11 @@ def markdown_report_to_pdf_html(md_text):
 
     return "\n".join(html_parts)
 
-def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels):
-    """ખેડૂતના ફોટા + AI કૃષિ કવચ હેડર + સંપૂર્ણ રિપોર્ટ સાથેનો 1-ક્લિક PDF ડાઉનલોડ અને WhatsApp શેર વિજેટ."""
+def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels, doc_lang_code):
+    meta = LANG_META.get(doc_lang_code, LANG_META["en"])
+    font_url = meta["font_url"]
+    font_family = meta["font_family"]
+
     now_str = datetime.now().strftime("%d/%m/%Y • %I:%M %p")
     loc_safe = html_lib.escape(location_text or "")
     school_safe = html_lib.escape(ui_labels["school_name"])
@@ -565,7 +942,7 @@ def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels):
     body_html = markdown_report_to_pdf_html(report_md)
 
     pdf_doc_html = f"""
-    <div id="pdf-root" style="width:740px; background:#ffffff; color:#1b262c; font-family:'Noto Sans Gujarati','Noto Sans Devanagari','Noto Sans',Arial,sans-serif; padding:12px 16px; box-sizing:border-box;">
+    <div id="pdf-root" style="width:740px; background:#ffffff; color:#1b262c; font-family:{font_family}; padding:12px 16px; box-sizing:border-box;">
         <style>
             .pdf-header {{
                 background: linear-gradient(135deg, #1b5e20, #2e7d32);
@@ -645,20 +1022,20 @@ def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels):
 
     pdf_b64 = base64.b64encode(pdf_doc_html.encode("utf-8")).decode("ascii")
     file_stamp = datetime.now().strftime("%Y%m%d_%H%M")
-    pdf_filename = f"AI_Krushi_Kavach_Report_{file_stamp}.pdf"
+    pdf_filename = f"AI_Krushi_Kavach_Report_{doc_lang_code}_{file_stamp}.pdf"
 
     widget_template = """
     <!DOCTYPE html>
     <html>
     <head>
         <meta charset="utf-8" />
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Noto+Sans+Gujarati:wght@400;700;800;900&display=swap" rel="stylesheet">
+        <link href="__FONT_URL__" rel="stylesheet">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
         <style>
             * { box-sizing: border-box; }
             body {
                 margin: 0; padding: 0; background: #ffffff;
-                font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', Arial, sans-serif;
+                font-family: __FONT_FAMILY__;
                 overflow: hidden;
             }
             #ui-panel {
@@ -666,28 +1043,19 @@ def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels):
                 border: 2px solid #4caf50; border-radius: 15px;
                 padding: 12px 14px; text-align: center; min-height: 148px;
             }
-            .panel-title {
-                color: #1b5e20; font-size: 15px; font-weight: 800; margin-bottom: 10px;
-            }
-            .btn-row {
-                display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
-            }
+            .panel-title { color: #1b5e20; font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+            .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
             .pdf-btn {
                 flex: 1 1 220px; border: none; border-radius: 12px; padding: 12px 14px;
                 font-size: 14.5px; font-weight: 800; color: #ffffff; cursor: pointer;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.16); transition: 0.2s;
-                font-family: inherit;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.16); transition: 0.2s; font-family: inherit;
             }
             .pdf-btn:hover { opacity: 0.93; transform: translateY(-1px); }
             .pdf-btn:disabled { opacity: 0.65; cursor: wait; }
             .btn-dl { background: linear-gradient(135deg, #d32f2f, #b71c1c); }
             .btn-sh { background: linear-gradient(135deg, #25D366, #128C7E); }
-            #status-msg {
-                margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #1b5e20; min-height: 18px;
-            }
-            #pdf-stage {
-                position: absolute; top: 0; left: 0; z-index: 1; width: 740px; background: #ffffff;
-            }
+            #status-msg { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #1b5e20; min-height: 18px; }
+            #pdf-stage { position: absolute; top: 0; left: 0; z-index: 1; width: 740px; background: #ffffff; }
         </style>
     </head>
     <body>
@@ -702,11 +1070,13 @@ def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels):
         <div id="pdf-stage"></div>
 
         <script>
-            const PDF_B64 = "__PDF_B64__";
-            const PDF_FILENAME = "__PDF_FILENAME__";
-            const MSG_MAKING = "__MSG_MAKING__";
-            const MSG_DONE_DL = "__MSG_DONE_DL__";
-            const MSG_DONE_SH = "__MSG_DONE_SH__";
+            const PDF_B64 = __PDF_B64_JS__;
+            const PDF_FILENAME = __PDF_FILENAME_JS__;
+            const MSG_MAKING = __MSG_MAKING_JS__;
+            const MSG_DONE_DL = __MSG_DONE_DL_JS__;
+            const MSG_DONE_SH = __MSG_DONE_SH_JS__;
+            const MSG_ERR = __MSG_ERR_JS__;
+            const SHARE_TITLE = __SHARE_TITLE_JS__;
             let cachedBlob = null;
 
             function decodeUtf8Base64(b64) {
@@ -729,9 +1099,7 @@ def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels):
 
             async function buildPdfBlob() {
                 if (cachedBlob) return cachedBlob;
-                if (typeof html2pdf === 'undefined') {
-                    throw new Error("PDF library loading");
-                }
+                if (typeof html2pdf === 'undefined') throw new Error("PDF library loading");
                 const stage = document.getElementById('pdf-stage');
                 stage.innerHTML = decodeUtf8Base64(PDF_B64);
 
@@ -772,21 +1140,13 @@ def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels):
                         const pdfFile = new File([blob], PDF_FILENAME, { type: 'application/pdf' });
                         if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
                             try {
-                                await navigator.share({
-                                    title: 'AI કૃષિ કવચ - રિપોર્ટ',
-                                    text: 'AI કૃષિ કવચ - ફોટા સાથેનો પાક નિદાન રિપોર્ટ (PDF)',
-                                    files: [pdfFile]
-                                });
+                                await navigator.share({ title: SHARE_TITLE, text: SHARE_TITLE, files: [pdfFile] });
                                 status.style.color = "#1b5e20";
                                 status.textContent = MSG_DONE_SH;
-                                dlBtn.disabled = false;
-                                shBtn.disabled = false;
                                 return;
                             } catch (shareErr) {
                                 if (shareErr && shareErr.name === 'AbortError') {
                                     status.textContent = "";
-                                    dlBtn.disabled = false;
-                                    shBtn.disabled = false;
                                     return;
                                 }
                             }
@@ -801,7 +1161,7 @@ def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels):
                     }
                 } catch (err) {
                     status.style.color = "#c62828";
-                    status.textContent = "⚠️ PDF લોડ થઈ રહ્યું છે — ૨ સેકન્ડ પછી ફરી ક્લિક કરો.";
+                    status.textContent = MSG_ERR;
                 } finally {
                     dlBtn.disabled = false;
                     shBtn.disabled = false;
@@ -814,40 +1174,23 @@ def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels):
 
     final_widget_html = (
         widget_template
+        .replace("__FONT_URL__", font_url)
+        .replace("__FONT_FAMILY__", font_family)
         .replace("__TITLE__", html_lib.escape(ui_labels["pdf_sec_title"]))
         .replace("__DL_BTN__", html_lib.escape(ui_labels["pdf_dl_btn"]))
         .replace("__SH_BTN__", html_lib.escape(ui_labels["pdf_share_btn"]))
-        .replace("__PDF_B64__", pdf_b64)
-        .replace("__PDF_FILENAME__", pdf_filename)
-        .replace("__MSG_MAKING__", html_lib.escape(ui_labels["pdf_making"]))
-        .replace("__MSG_DONE_DL__", html_lib.escape(ui_labels["pdf_done_dl"]))
-        .replace("__MSG_DONE_SH__", html_lib.escape(ui_labels["pdf_done_share"]))
+        .replace("__PDF_B64_JS__", json.dumps(pdf_b64))
+        .replace("__PDF_FILENAME_JS__", json.dumps(pdf_filename))
+        .replace("__MSG_MAKING_JS__", json.dumps(ui_labels["pdf_making"]))
+        .replace("__MSG_DONE_DL_JS__", json.dumps(ui_labels["pdf_done_dl"]))
+        .replace("__MSG_DONE_SH_JS__", json.dumps(ui_labels["pdf_done_share"]))
+        .replace("__MSG_ERR_JS__", json.dumps(ui_labels["pdf_err"]))
+        .replace("__SHARE_TITLE_JS__", json.dumps(f"{ui_labels['app_brand']} - PDF"))
     )
     components.html(final_widget_html, height=168, scrolling=False)
 
-# --- વિજ્ઞાન મેળાની વિગતો ---
-st.markdown(f"""
-<div class="info-card">
-    <div class="info-title">{ui['school_name']}</div>
-    <div class="info-text">{ui['school_addr']}</div>
-    <div class="info-highlight">{ui['fair_title']}</div>
-    <div class="info-date-venue">{ui['venue']}</div>
-    <hr style='border: 1px dashed #e0e0e0; margin: 15px 0;'>
-    <div class="info-text"><b>{ui['main_topic_lbl']}</b> {ui['main_topic']}</div>
-    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; text-align: left; background: #f9fbe7; padding: 15px; border-radius: 10px; margin-top:15px;">
-        <div style="margin-bottom: 10px;"><b>{ui['students_lbl']}</b><br>{ui['student1']}<br>{ui['student2']}</div>
-        <div><b>{ui['guide_lbl']}</b><br>{ui['guide_name']}</div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-API_KEY = get_secret("OPENAI_API_KEY", "")
-if not API_KEY:
-    st.error("⚠️ API Key missing! Add 'OPENAI_API_KEY' in Streamlit secrets.")
-    st.stop()
-
 # ==========================================================
-# 🌱 પ્રાકૃતિક બીજ કોટિંગ ડેટાબેઝ — ZERO API COST
+# 🌱 પ્રાકૃતિક બીજ કોટિંગ ડેટાબેઝ
 # ==========================================================
 SEED_COATING_DB = {
     "gu": {
@@ -1099,13 +1442,31 @@ SEED_COATING_DB = {
 }
 
 def build_seed_coating_html(crop_name, seed_kg, lang_code):
-    lang_db = SEED_COATING_DB.get(lang_code, SEED_COATING_DB["en"])
+    base_lang = lang_code if lang_code in ("gu", "hi", "en") else "en"
+    lang_db = SEED_COATING_DB[base_lang]
     info = lang_db.get(crop_name, list(lang_db.values())[0])
     beej_ml = info["dose_per_kg"][0] * seed_kg
     tri_g = info["dose_per_kg"][1] * seed_kg
     bio_ml = info["dose_per_kg"][2] * seed_kg
 
-    if lang_code == "hi":
+    if base_lang == "gu":
+        return f"""
+        <b>🌱 પસંદ કરેલો પાક:</b> {crop_name} &nbsp;|&nbsp; <b>બિયારણ:</b> {seed_kg} કિલો<br><br>
+        <b>૧. પ્રાકૃતિક બીજ કોટિંગ અને તેની રીત:</b><br>
+        • <b>મુખ્ય ઘરેલું કોટિંગ:</b> {info['primary']} — <b>કુલ માપ: {beej_ml} મિલી</b> ({seed_kg} કિલો બિયારણ માટે)<br>
+        • <b>જૈવિક શક્તિવર્ધક કોટિંગ (વધુ ફાયદા માટે):</b> {info['bio']} — <b>ટ્રાઇકોડર્મા {tri_g} ગ્રામ + જૈવિક કલ્ચર {bio_ml} ગ્રામ/મિલી</b><br><br>
+        <b>૨. ફૂગ-જીવાતથી રક્ષણ અને બિયારણની શક્તિ (ફાયદા):</b><br>
+        • <b>રોગ-જીવાતથી બચાવ:</b> {info['pest_shield']}<br>
+        • <b>મજબૂત ઉગાવો અને ફળદ્રુપતા:</b> {info['power']}<br><br>
+        <b>૩. પ્રાકૃતિક બીજ કોટિંગ કરવાની રીત (૪ સરળ પગલાં):</b><br>
+        ૧. બિયારણને ચોખ્ખી ફરસ અથવા પ્લાસ્ટિકની તાડપત્રી પર પાથરી દો.<br>
+        ૨. તેના પર <b>બીજામૃત ({beej_ml} મિલી)</b> ધીમે-ધીમે છાંટીને હળવા હાથે બધા દાણા પર પાતળું પડ (કોટિંગ) ચઢાવો.<br>
+        ૩. ત્યારબાદ <b>ટ્રાઇકોડર્મા / જૈવિક કલ્ચર</b> હળવા હાથે ભેળવી દો, જેથી દરેક બીજ ફરતે કુદરતી રક્ષા કવચ બની જાય.<br>
+        ૪. કોટિંગ કરેલા બિયારણને <b>તડકામાં નહીં પણ છાંયડામાં ૨૦ થી ૩૦ મિનિટ</b> સૂકવીને તરત જ વાવણી કરી દો.<br><br>
+        <b>⚠️ ખાસ કાળજી:</b> {info['caution']}
+        """
+
+    if base_lang == "hi":
         return f"""
         <b>🌱 चुनी गई फसल:</b> {crop_name} &nbsp;|&nbsp; <b>बीज मात्रा:</b> {seed_kg} किग्रा<br><br>
         <b>1️⃣ प्राकृतिक बीज कोटिंग और माप:</b><br>
@@ -1122,62 +1483,33 @@ def build_seed_coating_html(crop_name, seed_kg, lang_code):
         <b>⚠️ विशेष सावधानी:</b> {info['caution']}
         """
 
-    if lang_code == "en":
-        return f"""
-        <b>🌱 Selected Crop:</b> {crop_name} &nbsp;|&nbsp; <b>Seed Quantity:</b> {seed_kg} kg<br><br>
-        <b>1️⃣ Natural Seed Coating & Dosage:</b><br>
-        • <b>Primary Homemade Coat:</b> {info['primary']} — <b>Total Dose: {beej_ml} ml</b> (for {seed_kg} kg seed)<br>
-        • <b>Bio-Power Coat (Add-on):</b> {info['bio']} — <b>Trichoderma {tri_g} g + Bio-Culture {bio_ml} g/ml</b><br><br>
-        <b>2️⃣ Protection & Seed Vigor Benefits:</b><br>
-        • <b>Protection:</b> {info['pest_shield']}<br>
-        • <b>Germination & Strength:</b> {info['power']}<br><br>
-        <b>3️⃣ How to Coat Seeds (4 Simple Steps):</b><br>
-        1. Spread seeds evenly on a clean plastic sheet or floor.<br>
-        2. Sprinkle <b>Beejamrut ({beej_ml} ml)</b> gradually and gently coat every seed by hand.<br>
-        3. Lightly mix <b>Trichoderma / Bio-Culture</b> for root-fungus defense and strong germination.<br>
-        4. Dry the coated seeds <b>in SHADE (never direct sunlight) for 20–30 minutes</b> and sow immediately.<br><br>
-        <b>⚠️ Special Tip:</b> {info['caution']}
-        """
-
-    return f"""
-    <b>🌱 પસંદ કરેલો પાક:</b> {crop_name} &nbsp;|&nbsp; <b>બિયારણ:</b> {seed_kg} કિલો<br><br>
-    <b>૧. પ્રાકૃતિક બીજ કોટિંગ અને તેની રીત:</b><br>
-    • <b>મુખ્ય ઘરેલું કોટિંગ:</b> {info['primary']} — <b>કુલ માપ: {beej_ml} મિલી</b> ({seed_kg} કિલો બિયારણ માટે)<br>
-    • <b>જૈવિક શક્તિવર્ધક કોટિંગ (વધુ ફાયદા માટે):</b> {info['bio']} — <b>ટ્રાઇકોડર્મા {tri_g} ગ્રામ + જૈવિક કલ્ચર {bio_ml} ગ્રામ/મિલી</b><br><br>
-    <b>૨. ફૂગ-જીવાતથી રક્ષણ અને બિયારણની શક્તિ (ફાયદા):</b><br>
-    • <b>રોગ-જીવાતથી બચાવ:</b> {info['pest_shield']}<br>
-    • <b>મજબૂત ઉગાવો અને ફળદ્રુપતા:</b> {info['power']}<br><br>
-    <b>૩. પ્રાકૃતિક બીજ કોટિંગ કરવાની રીત (૪ સરળ પગલાં):</b><br>
-    ૧. બિયારણને ચોખ્ખી ફરસ અથવા પ્લાસ્ટિકની તાડપત્રી પર પાથરી દો.<br>
-    ૨. તેના પર <b>બીજામૃત ({beej_ml} મિલી)</b> ધીમે-ધીમે છાંટીને હળવા હાથે બધા દાણા પર પાતળું પડ (કોટિંગ) ચઢાવો.<br>
-    ૩. ત્યારબાદ <b>ટ્રાઇકોડર્મા / જૈવિક કલ્ચર</b> હળવા હાથે ભેળવી દો, જેથી દરેક બીજ ફરતે કુદરતી રક્ષા કવચ બની જાય.<br>
-    ૪. કોટિંગ કરેલા બિયારણને <b>તડકામાં નહીં પણ છાંયડામાં ૨૦ થી ૩૦ મિનિટ</b> સૂકવીને તરત જ વાવણી કરી દો.<br><br>
-    <b>⚠️ ખાસ કાળજી:</b> {info['caution']}
+    en_html = f"""
+    <b>🌱 Selected Crop:</b> {crop_name} &nbsp;|&nbsp; <b>Seed Quantity:</b> {seed_kg} kg<br><br>
+    <b>1️⃣ Natural Seed Coating & Dosage:</b><br>
+    • <b>Primary Homemade Coat:</b> {info['primary']} — <b>Total Dose: {beej_ml} ml</b> (for {seed_kg} kg seed)<br>
+    • <b>Bio-Power Coat (Add-on):</b> {info['bio']} — <b>Trichoderma {tri_g} g + Bio-Culture {bio_ml} g/ml</b><br><br>
+    <b>2️⃣ Protection & Seed Vigor Benefits:</b><br>
+    • <b>Protection:</b> {info['pest_shield']}<br>
+    • <b>Germination & Strength:</b> {info['power']}<br><br>
+    <b>3️⃣ How to Coat Seeds (4 Simple Steps):</b><br>
+    1. Spread seeds evenly on a clean plastic sheet or floor.<br>
+    2. Sprinkle <b>Beejamrut ({beej_ml} ml)</b> gradually and gently coat every seed by hand.<br>
+    3. Lightly mix <b>Trichoderma / Bio-Culture</b> for root-fungus defense and strong germination.<br>
+    4. Dry the coated seeds <b>in SHADE (never direct sunlight) for 20–30 minutes</b> and sow immediately.<br><br>
+    <b>⚠️ Special Tip:</b> {info['caution']}
     """
+    return translate_block_cached(en_html, lang_code, is_html=True)
 
 # ==========================================================
-# 🎥 પ્રાકૃતિક દવાઓ માટે વ્યવસ્થિત YouTube લિંક ઓટો-એક્સટ્રેક્ટર
+# 🎥 પ્રાકૃતિક દવાઓ માટે વ્યવસ્થિત YouTube લિંક ઓટો-એક્સટ્રેક્ટર (તમામ ૧૧ ભાષાઓ માટે)
 # ==========================================================
 KNOWN_NATURAL_REMEDIES = {
-    "gu": [
-        "નીમાસ્ત્ર", "બ્રહ્માસ્ત્ર", "અગ્નિઅસ્ત્ર", "દશપર્ણી અર્ક", "ખાટી છાશ",
-        "સુંઠાસ્ત્ર", "જીવામૃત", "પંચગવ્ય", "ટ્રાઇકોડર્મા", "સ્યુડોમોનાસ",
-        "લીમડાનું તેલ", "ગૌમૂત્ર અર્ક", "લસણ મરચા અર્ક", "બીજામૃત", "ઘનજીવામૃત"
-    ],
-    "hi": [
-        "नीमास्त्र", "ब्रह्मास्त्र", "अग्निअस्त्र", "दशपर्णी अर्क", "खट्टी छाछ",
-        "सोंठास्त्र", "जीवामृत", "पंचगव्य", "ट्राइकोडर्मा", "स्यूडोमोनास",
-        "नीम का तेल", "गोमूत्र अर्क", "लहसुन मिर्च अर्क", "बीजामृत"
-    ],
-    "en": [
-        "Neemastra", "Brahmastra", "Agniastra", "Dashparni Ark", "Sour Buttermilk",
-        "Sunthastra", "Jeevamrut", "Panchagavya", "Trichoderma", "Pseudomonas",
-        "Neem Oil", "Cow Urine Spray", "Garlic Chilli Extract", "Beejamrut"
-    ]
+    "gu": ["નીમાસ્ત્ર", "બ્રહ્માસ્ત્ર", "અગ્નિઅસ્ત્ર", "દશપર્ણી અર્ક", "ખાટી છાશ", "સુંઠાસ્ત્ર", "જીવામૃત", "પંચગવ્ય", "ટ્રાઇકોડર્મા", "સ્યુડોમોનાસ", "લીમડાનું તેલ", "ગૌમૂત્ર અર્ક"],
+    "hi": ["नीमास्त्र", "ब्रह्मास्त्र", "अग्निअस्त्र", "दशपर्णी अर्क", "खट्टी छाछ", "सोंठास्त्र", "जीवामृत", "पंचगव्य", "ट्राइकोडर्मा", "स्यूडोमोनास", "नीम का तेल", "गोमूत्र अर्क"],
+    "en": ["Neemastra", "Brahmastra", "Agniastra", "Dashparni Ark", "Sour Buttermilk", "Sunthastra", "Jeevamrut", "Panchagavya", "Trichoderma", "Pseudomonas", "Neem Oil", "Cow Urine Spray"]
 }
 
 def extract_and_clean_yt_remedies(text_response, lang_code):
-    """સૂચવેલી પ્રાકૃતિક દવાઓના ચોક્કસ નામો કાઢીને સ્વચ્છ YouTube લિસ્ટ બનાવે છે."""
     raw_items = []
     yt_match = re.search(r'\[YT_SEARCH\s*:\s*(.*?)\]', text_response, re.DOTALL | re.IGNORECASE)
     if yt_match:
@@ -1188,27 +1520,28 @@ def extract_and_clean_yt_remedies(text_response, lang_code):
             clean = re.sub(r'^\d+[\.\)]\s*', '', clean).strip()
             clean = re.sub(r'\(.*?\)', '', clean).strip()
             clean = re.sub(r'\s+', ' ', clean)
-            if len(clean) >= 3:
+            if len(clean) >= 2:
                 raw_items.append(clean)
         text_response = re.sub(r'\*{0,2}\[YT_SEARCH\s*:.*?\]\*{0,2}', '', text_response, flags=re.DOTALL | re.IGNORECASE).strip()
 
     if not raw_items:
         sec2_match = re.search(r'###\s*2\..*?\n(.*?)(?=\n###\s*3\.|\Z)', text_response, re.DOTALL)
-        search_area = sec2_match.group(1) if sec2_match else text_response
-        remedy_bank = KNOWN_NATURAL_REMEDIES.get(lang_code, KNOWN_NATURAL_REMEDIES["en"])
-        for rem in remedy_bank:
-            if rem.lower() in search_area.lower() and rem not in raw_items:
-                raw_items.append(rem)
+        sec2_text = sec2_match.group(1) if sec2_match else text_response
+        for h4 in re.findall(r'^####\s+.*?(?:—|–|-|:)\s*(.+)$', sec2_text, flags=re.MULTILINE):
+            clean = re.sub(r'\(.*?\)', '', h4)
+            clean = re.sub(r'[*_`#"\'<>•]+', '', clean).strip()
+            if len(clean) >= 2:
+                raw_items.append(clean)
             if len(raw_items) >= 3:
                 break
 
     if not raw_items:
-        if lang_code == "gu":
-            raw_items = ["નીમાસ્ત્ર", "દશપર્ણી અર્ક", "ખાટી છાશ"]
-        elif lang_code == "hi":
-            raw_items = ["नीमास्त्र", "दशपर्णी अर्क", "खट्टी छाछ"]
-        else:
-            raw_items = ["Neemastra", "Dashparni Ark", "Sour Buttermilk"]
+        remedy_bank = KNOWN_NATURAL_REMEDIES.get(lang_code, KNOWN_NATURAL_REMEDIES["en"])
+        for rem in remedy_bank:
+            if rem.lower() in text_response.lower() and rem not in raw_items:
+                raw_items.append(rem)
+            if len(raw_items) >= 3:
+                break
 
     final_remedies = []
     seen = set()
@@ -1223,23 +1556,54 @@ def extract_and_clean_yt_remedies(text_response, lang_code):
     return text_response, final_remedies
 
 def build_clean_yt_button_data(kw, lang_code):
-    """દરેક પ્રાકૃતિક દવા માટે સ્વચ્છ બટન નામ અને ૧૦૦% કામ કરતી YouTube સર્ચ લિંક બનાવે છે."""
     phrase = how_to_make_phrase_map.get(lang_code, "how to make")
     ctx = yt_context_map.get(lang_code, "natural farming")
 
     clean_kw = re.sub(r'[*_`#"\'<>•]+', '', kw).strip()
     clean_kw = re.sub(r'\s+', ' ', clean_kw)
 
-    has_how = any(p in clean_kw.lower() for p in [phrase.lower(), "કેવી રીતે", "બનાવવાની", "कैसे बनाएं", "बनाने की", "how to", "ઉપાય", "उपाय", "treatment"])
+    has_how = any(p in clean_kw.lower() for p in [phrase.lower(), "કેવી રીતે", "બનાવવાની", "कैसे बनाएं", "बनाने की", "how to", "method", "पद्धत", "ਤਰੀਕਾ"])
     label_text = clean_kw if has_how else f"{clean_kw} {phrase}"
 
     search_text = label_text if ctx.lower() in label_text.lower() else f"{label_text} {ctx}"
     yt_url = f"https://www.youtube.com/results?search_query={urllib.parse.quote_plus(search_text)}"
     return label_text, yt_url
 
+# ==========================================================
+# 🔊 સ્પષ્ટ ઓડિયો (gTTS) જનરેટર — જે ભાષામાં રિપોર્ટ તે જ ભાષાનો અવાજ
+# ==========================================================
+def build_clean_audio_b64(report_text, lang_code):
+    txt = re.sub(r'<[^>]+>', ' ', report_text)
+    txt = re.sub(r'^\|[\s:\-\|]+\|$', ' ', txt, flags=re.MULTILINE)
+    txt = txt.replace("|", ", ")
+    txt = re.sub(r'[#*_`~\[\]<>•▶🛡️📸🌱🧪⚡📍💬📺💦▶️🌿⚠️🛰️🚀📄📲📝🔊👁️🌐]+', ' ', txt)
+    txt = re.sub(r'-{2,}|—|–', ', ', txt)
+    txt = re.sub(r'\s+', ' ', txt).strip()
+
+    greeting = tts_greeting_map.get(lang_code, tts_greeting_map["en"])
+    full_speech = f"{greeting} {txt[:2800]}"
+
+    tld_choice = "co.in" if lang_code == "en" else "com"
+    try:
+        tts = gTTS(text=full_speech, lang=lang_code, tld=tld_choice)
+        fp = io.BytesIO()
+        tts.write_to_fp(fp)
+        fp.seek(0)
+        return base64.b64encode(fp.read()).decode("utf-8"), None
+    except ValueError:
+        return None, f"Audio voice is not available in gTTS for {LANG_META.get(lang_code, {}).get('en', lang_code)}."
+    except Exception:
+        try:
+            tts = gTTS(text=full_speech, lang=lang_code)
+            fp = io.BytesIO()
+            tts.write_to_fp(fp)
+            fp.seek(0)
+            return base64.b64encode(fp.read()).decode("utf-8"), None
+        except Exception:
+            return None, None
+
 # 🌟 સચોટ લાઈવ GPS (અક્ષાંશ-રેખાંશ) → ગામ/તાલુકો/જિલ્લો અને હવામાન 🌟
 def get_location_from_coords(lat, lon):
-    """અક્ષાંશ-રેખાંશ પરથી સૌથી સચોટ ગામ/શહેર, તાલુકો અને જિલ્લો મેળવે છે."""
     try:
         res = requests.get(
             f"https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lon}&format=json&addressdetails=1",
@@ -1247,17 +1611,9 @@ def get_location_from_coords(lat, lon):
             timeout=5
         ).json()
         addr = res.get("address", {})
-        place = (
-            addr.get("village")
-            or addr.get("hamlet")
-            or addr.get("suburb")
-            or addr.get("town")
-            or addr.get("city")
-            or ""
-        )
+        place = addr.get("village") or addr.get("hamlet") or addr.get("suburb") or addr.get("town") or addr.get("city") or ""
         district = addr.get("county") or addr.get("state_district") or ""
         state = addr.get("state") or ""
-
         parts = []
         for p in (place, district, state):
             p_clean = p.strip()
@@ -1415,10 +1771,30 @@ CROP_NPK_PRIORITY_BY_LANG = {
 }
 
 def build_symptom_npk_advice(crop_name, symptom_choice, lang_code):
-    crop_map = CROP_NPK_PRIORITY_BY_LANG.get(lang_code, CROP_NPK_PRIORITY_BY_LANG["en"])
+    base_lang = lang_code if lang_code in ("gu", "hi", "en") else "en"
+    crop_map = CROP_NPK_PRIORITY_BY_LANG[base_lang]
     top_elem, crop_note = crop_map.get(crop_name, ("N, P, K", "Balanced nutrition matters across growth stages."))
 
-    if lang_code == "hi":
+    if base_lang == "gu":
+        if "નાઈટ્રોજન" in symptom_choice or "પીળાશ" in symptom_choice:
+            def_title = "નાઈટ્રોજન (N) ની સંભવિત ઊણપનો ખ્યાલ"
+            def_reason = "જૂના પાંદડામાં પીળાશ કે વૃદ્ધિ ધીમી પડવી એ નાઈટ્રોજન (N) ની ઘટનો સંકેત હોઈ શકે છે."
+            remedies = "1. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧–૧.૫ લિટર ગાળેલું જીવામૃત (૧ વીઘા = ૩ પંપ = ૪૫ લિટર પાણીમાં કુલ ૩–૪.૫ લિટર).\n2. **પંચગવ્ય / ગૌમૂત્ર દ્રાવણ:** ૧૫ લિટર પંપમાં ૨૫૦–૩૦૦ મિલી પંચગવ્ય અથવા ૫૦૦ મિલી ગાળેલું ગૌમૂત્ર."
+        elif "ફોસ્ફરસ" in symptom_choice or "મૂળ" in symptom_choice:
+            def_title = "ફોસ્ફરસ (P) ની સંભવિત ઊણપનો ખ્યાલ"
+            def_reason = "નબળો મૂળ વિકાસ કે ફૂલ/શિંગ/ખંખર બનવામાં વિલંબ એ ફોસ્ફરસ (P) ની ઘટનો સંકેત હોઈ શકે છે."
+            remedies = "1. **PSB (ફોસ્ફરસ ઓગાળતું જૈવિક કલ્ચર) + સારું કમ્પોસ્ટ / છાણિયું ખાતર:** મૂળ અને ફોસ્ફરસ ઉપલબ્ધતા માટે.\n2. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર (૧ વીઘા = ૩ પંપમાં કુલ ૩ લિટર)."
+        elif "પોટાશ" in symptom_choice or "ભરાવો" in symptom_choice:
+            def_title = "પોટાશ (K) ની સંભવિત ઊણપનો ખ્યાલ"
+            def_reason = "દાણા/શિંગ/ફળના ભરાવામાં ઘટાડો કે દાંડી નબળી પડવી એ પોટાશ (K) ની ઘટનો સંકેત હોઈ શકે છે."
+            remedies = "1. **શુદ્ધ લાકડાની રાખ (યોગ્ય માપમાં):** ક્ષારીય જમીનમાં વધુ પડતી રાખ ટાળવી.\n2. **પંચગવ્ય / પ્રાકૃતિક બાયો-પોટાશ ટોનિક:** ૧૫ લિટર પંપમાં ૨૫૦–૩૦૦ મિલી."
+        else:
+            def_title = "N, P, K સંતુલન અને પ્રાથમિક લક્ષણ ખ્યાલ"
+            def_reason = "લક્ષણો મુજબ N, P અને K નો સંતુલિત પ્રાકૃતિક અભિગમ રાખવો યોગ્ય રહે છે."
+            remedies = "1. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર (૧ વીઘા = ૩ પંપમાં કુલ ૩ લિટર).\n2. **પંચગવ્ય:** ૧૫ લિટર પંપમાં ૨૫૦ મિલી."
+        return f"**પાક:** {crop_name}\n\n**આ પાકમાં વધુ ધ્યાન રાખવા જેવું તત્વ:** **{top_elem}** — {crop_note}\n\n**{def_title}:** {def_reason}\n\n**પ્રાકૃતિક ઉપાયો (૧૫ લિટર પંપ અને ૧ વીઘા = ૨૪ ગુંઠા મુજબ):**\n{remedies}\n\n*નોંધ: આ લક્ષણો પરથી ઝડપી પ્રાથમિક ખ્યાલ છે; ચોક્કસ માટી પરીક્ષણ માટે કૃષિ નિષ્ણાત/કૃષિ વિજ્ઞાન કેન્દ્રનો સંપર્ક કરવો.*"
+
+    if base_lang == "hi":
         if "नाइट्रोजन" in symptom_choice or "पीलापन" in symptom_choice:
             def_title = "नाइट्रोजन (N) की संभावित कमी का संकेत"
             def_reason = "पुरानी पत्तियों में पीलापन या धीमी बढ़वार नाइट्रोजन (N) की कमी का संकेत हो सकता है।"
@@ -1437,82 +1813,51 @@ def build_symptom_npk_advice(crop_name, symptom_choice, lang_code):
             remedies = "1. **जीवामृत:** 15 लीटर पंप में 1 लीटर।\n2. **पंचगव्य:** 15 लीटर पंप में 250 मिली।"
         return f"**फसल:** {crop_name}\n\n**प्रमुख तत्व:** **{top_elem}** — {crop_note}\n\n**{def_title}:** {def_reason}\n\n**प्राकृतिक उपाय (15L पंप / 1 बीघा = 24 गुंठा):**\n{remedies}\n\n*नोट: यह प्राथमिक अनुमान है; सटीक जांच के लिए कृषि विशेषज्ञ या लैब से संपर्क करें।*"
 
-    if lang_code == "en":
-        if "Nitrogen" in symptom_choice or "Yellowing" in symptom_choice:
-            def_title = "Possible Nitrogen (N) Deficiency Signal"
-            def_reason = "Older leaf yellowing or slow growth can indicate low Nitrogen (N)."
-            remedies = "1. **Jeevamrut:** 1–1.5 L per 15L pump (3–4.5 L across 3 pumps per Bigha).\n2. **Panchagavya / Filtered Cow Urine:** 250–300 ml Panchagavya or 500 ml cow urine per 15L pump."
-        elif "Phosphorus" in symptom_choice or "Root" in symptom_choice:
-            def_title = "Possible Phosphorus (P) Deficiency Signal"
-            def_reason = "Weak root growth or delayed flowering/pod set can indicate low Phosphorus (P)."
-            remedies = "1. **PSB (Phosphate Solubilizing Bio-Culture) + Well-decomposed Compost/FYM:** Supports phosphorus availability.\n2. **Jeevamrut:** 1 L per 15L pump (3 L per Bigha)."
-        elif "Potash" in symptom_choice or "Filling" in symptom_choice:
-            def_title = "Possible Potash (K) Deficiency Signal"
-            def_reason = "Poor grain/pod filling or weak stems can indicate low Potash (K)."
-            remedies = "1. **Clean Wood Ash (Controlled Amount):** Avoid excess on alkaline soils.\n2. **Panchagavya / Bio-Potash Tonic:** 250–300 ml per 15L pump."
-        else:
-            def_title = "N, P, K Balance"
-            def_reason = "Review N, P, and K needs alongside crop stage."
-            remedies = "1. **Jeevamrut:** 1 L per 15L pump.\n2. **Panchagavya:** 250 ml per 15L pump."
-        return f"**Crop:** {crop_name}\n\n**Priority Nutrients:** **{top_elem}** — {crop_note}\n\n**{def_title}:** {def_reason}\n\n**Natural Remedies (15L Pump / 1 Bigha = 24 Gundha):**\n{remedies}\n\n*Note: Preliminary symptom-based guide; consult an agriculture expert or lab for soil testing.*"
-
-    if "નાઈટ્રોજન" in symptom_choice or "પીળાશ" in symptom_choice:
-        def_title = "નાઈટ્રોજન (N) ની સંભવિત ઊણપનો ખ્યાલ"
-        def_reason = "જૂના પાંદડામાં પીળાશ કે વૃદ્ધિ ધીમી પડવી એ નાઈટ્રોજન (N) ની ઘટનો સંકેત હોઈ શકે છે."
-        remedies = "1. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧–૧.૫ લિટર ગાળેલું જીવામૃત (૧ વીઘા = ૩ પંપ = ૪૫ લિટર પાણીમાં કુલ ૩–૪.૫ લિટર).\n2. **પંચગવ્ય / ગૌમૂત્ર દ્રાવણ:** ૧૫ લિટર પંપમાં ૨૫૦–૩૦૦ મિલી પંચગવ્ય અથવા ૫૦૦ મિલી ગાળેલું ગૌમૂત્ર."
-    elif "ફોસ્ફરસ" in symptom_choice or "મૂળ" in symptom_choice:
-        def_title = "ફોસ્ફરસ (P) ની સંભવિત ઊણપનો ખ્યાલ"
-        def_reason = "નબળો મૂળ વિકાસ કે ફૂલ/શિંગ/ખંખર બનવામાં વિલંબ એ ફોસ્ફરસ (P) ની ઘટનો સંકેત હોઈ શકે છે."
-        remedies = "1. **PSB (ફોસ્ફરસ ઓગાળતું જૈવિક કલ્ચર) + સારું કમ્પોસ્ટ / છાણિયું ખાતર:** મૂળ અને ફોસ્ફરસ ઉપલબ્ધતા માટે.\n2. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર (૧ વીઘા = ૩ પંપમાં કુલ ૩ લિટર)."
-    elif "પોટાશ" in symptom_choice or "ભરાવો" in symptom_choice:
-        def_title = "પોટાશ (K) ની સંભવિત ઊણપનો ખ્યાલ"
-        def_reason = "દાણા/શિંગ/ફળના ભરાવામાં ઘટાડો કે દાંડી નબળી પડવી એ પોટાશ (K) ની ઘટનો સંકેત હોઈ શકે છે."
-        remedies = "1. **શુદ્ધ લાકડાની રાખ (યોગ્ય માપમાં):** ક્ષારીય જમીનમાં વધુ પડતી રાખ ટાળવી.\n2. **પંચગવ્ય / પ્રાકૃતિક બાયો-પોટાશ ટોનિક:** ૧૫ લિટર પંપમાં ૨૫૦–૩૦૦ મિલી."
+    if "Nitrogen" in symptom_choice or "Yellowing" in symptom_choice:
+        def_title = "Possible Nitrogen (N) Deficiency Signal"
+        def_reason = "Older leaf yellowing or slow growth can indicate low Nitrogen (N)."
+        remedies = "1. **Jeevamrut:** 1–1.5 L per 15L pump (3–4.5 L across 3 pumps per Bigha).\n2. **Panchagavya / Filtered Cow Urine:** 250–300 ml Panchagavya or 500 ml cow urine per 15L pump."
+    elif "Phosphorus" in symptom_choice or "Root" in symptom_choice:
+        def_title = "Possible Phosphorus (P) Deficiency Signal"
+        def_reason = "Weak root growth or delayed flowering/pod set can indicate low Phosphorus (P)."
+        remedies = "1. **PSB (Phosphate Solubilizing Bio-Culture) + Well-decomposed Compost/FYM:** Supports phosphorus availability.\n2. **Jeevamrut:** 1 L per 15L pump (3 L per Bigha)."
+    elif "Potash" in symptom_choice or "Filling" in symptom_choice:
+        def_title = "Possible Potash (K) Deficiency Signal"
+        def_reason = "Poor grain/pod filling or weak stems can indicate low Potash (K)."
+        remedies = "1. **Clean Wood Ash (Controlled Amount):** Avoid excess on alkaline soils.\n2. **Panchagavya / Bio-Potash Tonic:** 250–300 ml per 15L pump."
     else:
-        def_title = "N, P, K સંતુલન અને પ્રાથમિક લક્ષણ ખ્યાલ"
-        def_reason = "લક્ષણો મુજબ N, P અને K નો સંતુલિત પ્રાકૃતિક અભિગમ રાખવો યોગ્ય રહે છે."
-        remedies = "1. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર (૧ વીઘા = ૩ પંપમાં કુલ ૩ લિટર).\n2. **પંચગવ્ય:** ૧૫ લિટર પંપમાં ૨૫૦ મિલી."
-    return f"**પાક:** {crop_name}\n\n**આ પાકમાં વધુ ધ્યાન રાખવા જેવું તત્વ:** **{top_elem}** — {crop_note}\n\n**{def_title}:** {def_reason}\n\n**પ્રાકૃતિક ઉપાયો (૧૫ લિટર પંપ અને ૧ વીઘા = ૨૪ ગુંઠા મુજબ):**\n{remedies}\n\n*નોંધ: આ લક્ષણો પરથી ઝડપી પ્રાથમિક ખ્યાલ છે; ચોક્કસ માટી પરીક્ષણ માટે કૃષિ નિષ્ણાત/કૃષિ વિજ્ઞાન કેન્દ્રનો સંપર્ક કરવો.*"
-
-# --- ખેડૂતની શુદ્ધ અને સરળ ભાષા માટે AI શબ્દાવલી નિયમ ---
-FARMER_GLOSSARY_RULE = """
-STRICT FARMER-FRIENDLY LANGUAGE & TERMINOLOGY ACCURACY GUARDRAIL (CRITICAL — ZERO MISTRANSLATIONS):
-- Write in clear, natural, everyday spoken farmer language in the target language so any rural farmer can understand immediately without confusion.
-- NEVER produce awkward or literal AI mistranslations! Specifically for Gujarati (and equivalent pure terms in Hindi/other languages):
-  • Cow dung = **દેશી ગાયનું તાજું છાણ (ગોબર)** — NEVER write "ગાયનું ગંદક", "મળ", or "ગંદકી"!
-  • Cow urine = **દેશી ગાયનું ગૌમૂત્ર**
-  • Jaggery = **દેશી ગોળ** — NEVER write "જીગ્રા", "જાગરી", or "ગુડ"!
-  • Gram flour / Besan = **ચણાનો લોટ (બેસન)**
-  • Living soil = **શેઢાની જીવંત માટી (વડ/પીપળા નીચેની માટી)**
-  • Sour buttermilk = **૭ થી ૧૦ દિવસ જૂની ખાટી છાશ**
-  • Neem leaves = **લીમડાના લીલા પાન**
-  • Dry ginger powder = **સૂંઠ પાવડર** | Turmeric = **હળદર** | Asafoetida = **હિંગ**
-  • Correct Jeevamrut base recipe (for reference): 200 લિટર પાણી + ૧૦ કિલો દેશી ગાયનું તાજું છાણ + ૫ થી ૧૦ લિટર ગૌમૂત્ર + ૧ થી ૨ કિલો દેશી ગોળ + ૧ થી ૨ કિલો ચણાનો લોટ (બેસન) + ૧ મુઠ્ઠી શેઢાની જીવંત માટી (છાંયડામાં ૪૮ કલાક સવાર-સાંજ હલાવીને ગાળી લેવું).
-- EXPLAIN EVERY SCIENTIFIC / BIO TERM IN SIMPLE BRACKETS:
-  Whenever you mention ANY technical/biological name like **સ્યુડોમોનાસ (Pseudomonas)**, **ટ્રાઇકોડર્મા વિરિડી (Trichoderma viride)**, **બ્યુવેરિયા (Beauveria)**, **વર્ટિસિલિયમ (Verticillium)**, **PSB**, or **નીમ ઓઈલ PPM**, you MUST IMMEDIATELY explain in simple brackets in the selected language what it is and where a farmer gets it.
-  Examples in Gujarati:
-  • `સ્યુડોમોનાસ (કૃષિ કેન્દ્ર કે એગ્રો દુકાનમાં મળતી કુદરતી જીવાણુ અને ફૂગનાશક દવા)`
-  • `ટ્રાઇકોડર્મા વિરિડી (કૃષિ કેન્દ્ર કે એગ્રો દુકાનમાં મળતી કુદરતી મિત્ર-ફૂગ જે પાકની ખરાબ ફૂગને ખતમ કરે છે)`
-"""
+        def_title = "N, P, K Balance"
+        def_reason = "Review N, P, and K needs alongside crop stage."
+        remedies = "1. **Jeevamrut:** 1 L per 15L pump.\n2. **Panchagavya:** 250 ml per 15L pump."
+    en_md = f"**Crop:** {crop_name}\n\n**Priority Nutrients:** **{top_elem}** — {crop_note}\n\n**{def_title}:** {def_reason}\n\n**Natural Remedies (15L Pump / 1 Bigha = 24 Gundha):**\n{remedies}\n\n*Note: Preliminary symptom-based guide; consult an agriculture expert or lab for soil testing.*"
+    return translate_block_cached(en_md, lang_code, is_html=False)
 
 # --- Session State ---
 for k, v in {
     'live_location': None, 'live_lat': None, 'live_lon': None,
     'last_gps': None, 'gps_locked': False,
-    'last_analysis_report': None, 'last_analysis_weather': None, 'last_yt_keywords': [],
+    'last_analysis_report': None, 'last_report_lang': None,
+    'last_analysis_weather': None, 'last_yt_keywords': [],
     'last_scanned_photos': [],
-    'last_is_blocked': False, 'last_audio_b64': None, 'last_audio_lang': None,
+    'last_is_blocked': False, 'last_audio_b64': None, 'last_audio_lang': None, 'last_audio_err': None,
     'just_scanned': False, 'soil_moisture_result': None,
-    'seed_coating_html': None, 'booster_result': None, 'npk_result': None
+    'seed_coating_html': None, 'booster_result': None, 'npk_result': None,
+    'active_lang_code': target_lang_code
 }.items():
     if k not in st.session_state:
         st.session_state[k] = get_auto_location() if k == 'live_location' else v
+
+if st.session_state.active_lang_code != target_lang_code:
+    st.session_state.active_lang_code = target_lang_code
+    st.session_state.seed_coating_html = None
+    st.session_state.npk_result = None
+    st.session_state.booster_result = None
+    st.session_state.soil_moisture_result = None
 
 if "manual_loc_input" not in st.session_state:
     st.session_state["manual_loc_input"] = st.session_state.live_location
 
 def apply_gps_coords(lat, lon):
-    """GPS માંથી આવેલા અક્ષાંશ-રેખાંશ સેવ કરીને સચોટ ગામ/શહેરનું નામ અપડેટ કરે છે."""
     lat_r = round(float(lat), 5)
     lon_r = round(float(lon), 5)
     if st.session_state.last_gps != (lat_r, lon_r):
@@ -1525,7 +1870,6 @@ def apply_gps_coords(lat, lon):
         st.session_state["manual_loc_input"] = detected_place
 
 def on_manual_loc_change():
-    """માત્ર જ્યારે યુઝર જાતે ટેક્સ્ટ બોક્સમાં લોકેશન બદલે ત્યારે જ અપડેટ થાય."""
     new_val = st.session_state.get("manual_loc_input", "").strip()
     if new_val and new_val != st.session_state.live_location:
         st.session_state.live_location = new_val
@@ -1533,7 +1877,7 @@ def on_manual_loc_change():
         st.session_state.live_lon = None
         st.session_state.gps_locked = False
 
-# --- લાઈવ GPS લોકેશન (ઓટો અક્ષાંશ-રેખાંશ + મેન્યુઅલ બટન), ઓડિયો અને વિઝિટર કાર્ડ ---
+# --- લાઈવ GPS લોકેશન, ઓડિયો અને વિઝિટર કાર્ડ ---
 st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
 
 if HAS_JS_EVAL and not st.session_state.gps_locked:
@@ -1598,15 +1942,24 @@ with s_col2:
     seed_qty_kg = st.number_input(ui['seed_kg_lbl'], min_value=1, max_value=200, value=5, step=1, key="seed_qty_kg")
 
 if st.button(ui['seed_btn'], key="btn_seed_coating"):
-    st.session_state.seed_coating_html = build_seed_coating_html(selected_seed_crop, seed_qty_kg, target_lang_code)
+    with st.spinner(ui['translating_msg'] if target_lang_code not in ("gu", "hi", "en") else ui['scan_msg']):
+        st.session_state.seed_coating_html = build_seed_coating_html(selected_seed_crop, seed_qty_kg, target_lang_code)
 
 if st.session_state.seed_coating_html:
     st.markdown(f"<div class='seed-box'>{st.session_state.seed_coating_html}</div>", unsafe_allow_html=True)
-    seed_yt_q = urllib.parse.quote_plus(
-        "બીજામૃત થી બીજ માવજત કરવાની રીત પ્રાકૃતિક ખેતી" if target_lang_code == "gu"
-        else ("बीजामृत से बीज उपचार करने की विधि प्राकृतिक खेती" if target_lang_code == "hi"
-              else "how to do Beejamrut seed treatment natural farming")
-    )
+    seed_yt_map = {
+        "gu": "બીજામૃત થી બીજ માવજત કરવાની રીત પ્રાકૃતિક ખેતી",
+        "hi": "बीजामृत से बीज उपचार करने की विधि प्राकृतिक खेती",
+        "mr": "बीजामृत बीज प्रक्रिया कशी करावी नैसर्गिक शेती",
+        "pa": "ਬੀਜਾਮ੍ਰਿਤ ਨਾਲ ਬੀਜ ਸੋਧਣ ਦਾ ਤਰੀਕਾ ਕੁਦਰਤੀ ਖੇਤੀ",
+        "bn": "বীজামৃত দিয়ে বীজ শোধন পদ্ধতি প্রাকৃতিক কৃষি",
+        "ta": "பீஜாமிர்தம் விதை நேர்த்தி செய்முறை இயற்கை விவசாயம்",
+        "te": "బీజామృతం విత్తన శుద్ధి తయారీ విధానం సహజ వ్యవసాయం",
+        "kn": "ಬೀಜಾಮೃತ ಬೀಜೋಪಚಾರ ಮಾಡುವ ವಿಧಾನ ನೈಸರ್ಗಿಕ ಕೃಷಿ",
+        "ml": "ബീജാമൃതം വിത്ത് പരിചരണം ഉണ്ടാക്കുന്ന വിധം പ്രകൃതി കൃഷി",
+        "or": "ବୀଜାମୃତ ବିହନ ବିଶୋଧନ ପ୍ରସ୍ତୁତି ପ୍ରଣାଳୀ ପ୍ରାକୃତିକ କୃଷି"
+    }
+    seed_yt_q = urllib.parse.quote_plus(seed_yt_map.get(target_lang_code, "how to do Beejamrut seed treatment natural farming"))
     st.markdown(
         f'<div class="action-container"><a href="https://www.youtube.com/results?search_query={seed_yt_q}" target="_blank" class="action-btn btn-yt">{ui["seed_yt_btn"]}</a></div>',
         unsafe_allow_html=True
@@ -1630,493 +1983,4 @@ if uploaded_files:
             row_files = uploaded_files[r_start:r_start + per_row]
             cols = st.columns(len(row_files))
             for idx, file in enumerate(row_files):
-                cols[idx].image(file, use_container_width=True)
-        st.markdown("</div>", unsafe_allow_html=True)
-
-    if st.button(ui['btn_scan']):
-        image_preview.empty()
-        scanner_placeholder = st.empty()
-
-        first_file = uploaded_files[0]
-        first_bytes = first_file.getvalue()
-        base64_img_preview = base64.b64encode(first_bytes).decode('utf-8')
-        mime_type_preview = "image/jpeg" if first_file.name.lower().endswith(('jpg', 'jpeg')) else "image/png"
-
-        scanner_html = f"""
-        <div class='custom-card' style='text-align:center;'>
-            <div class='section-title'>{ui['scan_msg']}</div>
-            <div class="scanner-container" style="max-width: 400px; margin: 0 auto;">
-                <img src="data:{mime_type_preview};base64,{base64_img_preview}" class="scanner-img" />
-                <div class="scanner-line"></div>
-            </div>
-        </div>
-        """
-        scanner_placeholder.markdown(scanner_html, unsafe_allow_html=True)
-
-        weather_pack = resolve_coords_and_weather(
-            st.session_state.live_location,
-            st.session_state.live_lat,
-            st.session_state.live_lon
-        )
-        weather_details = weather_pack["summary"]
-
-        smart_prompt = f"""
-        CRITICAL INSTRUCTION: You are an Expert Indian Natural Farming & Agriculture Scientist (ICAR & Natural Farming Specialist) participating in a District-Level Science Fair Demonstration (Kathlal).
-
-        {FARMER_GLOSSARY_RULE}
-
-        STRICT VALIDATION GUARDRAIL (MUST CHECK FIRST BEFORE ANY ANALYSIS):
-        Inspect ALL provided images carefully. To perform crop/plant disease & remedy analysis, the image MUST clearly show a living/growing crop or plant WITH LEAVES.
-        REJECT AND DO NOT ANALYZE (output NO disease diagnosis, NO remedies, NO medicines, and NO [YT_SEARCH:] tag) if the image is ANY of the following:
-        1. Bare wood, cut timber/log, tree trunk/stump, or dry leafless stick/twig WITHOUT clear leaves.
-        2. Human skin, hand, face, arm, leg, or any part of a human body.
-        3. A photo of a mobile/computer screen, UI, screenshot, cartoon, toy, document, or completely non-plant object.
-
-        If REJECTED by the guardrail above:
-        Start the response with `[GUARDRAIL_BLOCKED]` on the first line, followed by a clear, firm, polite notice in {target_lang_name} explaining that analysis is NOT provided for bare wood/stumps without leaves, human skin, screens, or unrelated objects, and instruct the user to upload a clear photo of a crop/plant WITH leaves.
-
-        ONLY IF the image clearly shows a crop/plant WITH leaves:
-        Analyze ALL provided images together (if multiple photos are uploaded, combine clues from the clearest images for the best accuracy). Determine if it is a 'Farm Crop' or 'Home/Garden Plant'.
-        Write the ENTIRE response purely in {target_lang_name} language.
-
-        FORMATTING: Use these EXACT Markdown Headings (###) in {target_lang_name} and clean bullet points:
-
-        ### 1. {rep_h['h1']}:
-        - Clearly state the **Crop/Plant Name**, **Exact Disease / Pest / Deficiency Name**, and **Category** (Fungal / Bacterial / Viral / Sucking Pest / Chewing Pest / Nutrient Deficiency).
-        - Briefly describe the visible leaf symptoms, estimated damage %, early-stage action warning, and PMFBY note ONLY if farm crop damage >= 80%.
-
-        ### 2. {rep_h['h2']}:
-        THIS IS THE MOST IMPORTANT SECTION — GIVE PRACTICAL, FARMER-FRIENDLY, PROVEN NATURAL REMEDIES THAT ARE GENUINELY MUCH CHEAPER AND MORE SUITABLE THAN CHEMICAL PESTICIDES!
-        - Select **3 BEST, PRACTICAL, LOW-COST natural/organic remedies** specifically matched to the exact problem in Section 1:
-          • Prioritize **homemade farm-available solutions FIRST** (e.g., **૭–૧૦ દિવસ જૂની ખાટી છાશ**, **નીમાસ્ત્ર**, **બ્રહ્માસ્ત્ર**, **અગ્નિઅસ્ત્ર**, **સુંઠાસ્ત્ર**, **દશપર્ણી અર્ક**, **લસણ-મરચા અર્ક**, **ગૌમૂત્ર + હળદર-હિંગ દ્રાવણ**, **જીવામૃત**).
-          • Include affordable bio-inputs (like **ટ્રાઇકોડર્મા વિરિડી**, **સ્યુડોમોનાસ**, **લીમડાનું તેલ**) ONLY when scientifically appropriate and cheaper than chemical sprays — AND immediately explain in simple brackets what it is and where to get it.
-        - **STRICT RULE: DO NOT write or estimate any Rupee (₹) cost for natural remedies in Section 2!**
-        - **CRITICAL NON-NEGOTIABLE NAMING RULE (NEVER OMIT THE ACTUAL REMEDY NAME!):**
-          In ALL 3 remedies below, you MUST write the ACTUAL SPECIFIC NAME of the natural remedy directly in the `####` heading after `—` AND again in the first bullet (`{rep_h['r_name']}`). NEVER leave a heading with only `{rep_h['r1']}` or `{rep_h['r2']}` without naming the remedy!
-          Follow this EXACT template for all 3 remedies in {target_lang_name}:
-
-        #### {rep_h['r1']} — <WRITE EXACT SPECIFIC NATURAL REMEDY NAME HERE (plus simple bracket explanation if bio-input)>
-        - **{rep_h['r_name']}:** <Exact Name of Remedy 1>
-        - **{rep_h['r_ing']}:** <Exact list & quantities in pure simple farmer words>
-        - **{rep_h['r_prep']}:** <Clear 3–4 step-by-step preparation/mixing method in text>
-        - **{rep_h['r_pump']}:** <Exact dose for 15L pump or 1L home bottle>
-        - **{rep_h['r_bigha']}:** <Exact total quantity for 1 Bigha = 3 pumps = 45L water>
-        - **{rep_h['r_spray']}:** <Filtering with cloth, upper/lower leaf spraying, morning/evening timing, repeat interval>
-
-        #### {rep_h['r2']} — <WRITE EXACT SPECIFIC NATURAL REMEDY 2 NAME HERE (plus simple bracket explanation if bio-input)>
-        - **{rep_h['r_name']}:** <Exact Name of Remedy 2>
-        - **{rep_h['r_ing']}:** ...
-        - **{rep_h['r_prep']}:** ...
-        - **{rep_h['r_pump']}:** ...
-        - **{rep_h['r_bigha']}:** ...
-        - **{rep_h['r_spray']}:** ...
-
-        #### {rep_h['r3']} — <WRITE EXACT SPECIFIC NATURAL REMEDY 3 NAME HERE (plus simple bracket explanation if bio-input)>
-        - **{rep_h['r_name']}:** <Exact Name of Remedy 3>
-        - **{rep_h['r_ing']}:** ...
-        - **{rep_h['r_prep']}:** ...
-        - **{rep_h['r_pump']}:** ...
-        - **{rep_h['r_bigha']}:** ...
-        - **{rep_h['r_spray']}:** ...
-
-        ### 3. {rep_h['h3']} ({st.session_state.live_location}):
-        ({weather_details} Explain rain probability, humidity %, temperature/wind, and the exact best time window to spray the natural remedies from Section 2.)
-
-        ### 4. {rep_h['h4']}:
-        SMART ANTI-REPETITION & CROSS-LINKING RULE (DO NOT DUPLICATE SECTION 2):
-        - First, examine the leaf/plant photo for any preliminary signs of Nitrogen (N), Phosphorus (P), or Potash (K) deficiency (note briefly it is a visual estimate, not a lab soil test).
-        - SECOND, compare against the natural remedies ALREADY recommended in Section 2:
-          - CASE A (ALREADY COVERED BY SECTION 2): If any natural remedy in Section 2 (like Jeevamrut, Panchagavya, cow urine, sour buttermilk) ALREADY fulfills this deficiency, DO NOT repeat it! Reassure the farmer that Section 2 covers it too.
-          - CASE B (NOT COVERED BY SECTION 2): ONLY if Section 2 remedies do NOT cover the visible NPK deficiency, suggest 1 distinct non-overlapping organic nutrient remedy (with exact name, preparation steps, 15L pump, and 1-Bigha = 3 pumps = 45L measurement — NO rupee cost estimate).
-          - CASE C (NO CLEAR DEFICIENCY): State clearly that no separate fertilizer is required right now.
-
-        ### 5. {rep_h['h5']}:
-        CRITICAL INSTRUCTION FOR SECTION 5 (ACTUAL MARKET CHEMICAL PESTICIDES / FUNGICIDES / INSECTICIDES ONLY — NO NPK FERTILIZERS):
-        - Start with a 1-line note: "First prioritize the natural remedies in Section 2; use chemical medicine ONLY as a last-resort emergency if infection is severe."
-        - Right above the table, state in ONE bold line:
-          **ટેકનિકલ કન્ટેન્ટ (Technical Content):** <Exact active molecule & Liquid/EC/SC/SL formulation preferred> | **સરખામણી માટે પેક સાઈઝ:** <EXACT SAME Pack Size for all 3 rows, e.g., 100 ml or 250 ml or 100 ગ્રામ>
-        - Output a Markdown Table with EXACTLY these 5 columns in this EXACT order:
-          {rep_h['t_cols']}
-        - STRICT RULES FOR THE 3 ROWS:
-          1. Column 1: `1`, `2`, `3` (strictly sorted from LOWEST PRICE FIRST in row 1 -> medium price in row 2 -> highest price in row 3).
-          2. Column 2: 3 DIFFERENT REAL Indian commercial medicine product/brand names containing the EXACT SAME Technical Content stated above. NEVER write "Generic Brand" or repeat company names.
-          3. Column 3: 3 DIFFERENT real agrochemical companies matching each medicine name in Column 2.
-          4. Column 4 (**MANDATORY PACK SIZE**): Write the EXACT SAME pack size explicitly in EVERY SINGLE ROW (for example: `100 ml`, `250 ml`, `500 ml`, `1 લિટર`, or `100 ગ્રામ` / `250 ગ્રામ`). NEVER leave this blank or vague!
-          5. Column 5: Realistic approximate Indian agro-store price in ₹ for THAT EXACT pack size in Column 4, strictly increasing from Row 1 to Row 3.
-        - Below the table, write 2 short bullet points:
-          1. Direct Rupee savings per that exact pack size (e.g., "આ 100 ml ના પેક પર દવા #1 લેવાથી દવા #3 ની સરખામણીમાં સીધા ₹... ની બચત થાય છે").
-          2. Exact ml/grams per 15-liter pump AND exact total ml/grams needed for 1 Bigha (3 pumps = 45 liters water).
-
-        ### 6. {rep_h['h6']}:
-        (State clearly for farm crops: "1 Bigha = 24 Gundha, 3 pumps of 15 liters = 45 liters water", plus mask, gloves, wind direction, and washing hands.)
-
-        STRICT YOUTUBE TAG (MUST BE ON THE VERY LAST LINE WITHOUT BOLD OR MARKDOWN, ONLY WHEN NOT BLOCKED):
-        [YT_SEARCH: <Short Pure Name of Natural Remedy 1 from Section 2 ONLY, 1-3 words, NO brackets/doses> | <Short Pure Name of Natural Remedy 2 from Section 2 ONLY> | <Short Pure Name of Natural Remedy 3 from Section 2 ONLY>]
-        """
-
-        contents_parts = [{"type": "text", "text": smart_prompt}]
-        pdf_photos_prepared = []
-        for file in uploaded_files:
-            raw_b = file.getvalue()
-            b64_img = base64.b64encode(raw_b).decode('utf-8')
-            m_type = "image/jpeg" if file.name.lower().endswith(('jpg', 'jpeg')) else "image/png"
-            contents_parts.append({
-                "type": "image_url",
-                "image_url": {"url": f"data:{m_type};base64,{b64_img}"}
-            })
-            if len(pdf_photos_prepared) < 4:
-                pdf_photos_prepared.append(prepare_pdf_photo_b64(raw_b))
-
-        data = {
-            "model": "gpt-4o-mini",
-            "messages": [{"role": "user", "content": contents_parts}],
-            "max_tokens": 4500,
-            "temperature": 0.2
-        }
-        headers = {"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}
-
-        try:
-            response = requests.post("https://api.openai.com/v1/chat/completions", headers=headers, json=data, timeout=65)
-            if response.status_code == 200:
-                raw_response = response.json()['choices'][0]['message']['content'].strip()
-                scanner_placeholder.empty()
-
-                is_blocked = raw_response.startswith("[GUARDRAIL_BLOCKED]")
-                text_response = re.sub(r'^\[GUARDRAIL_BLOCKED\]\s*', '', raw_response).strip()
-
-                yt_keywords = []
-                if not is_blocked:
-                    text_response, yt_keywords = extract_and_clean_yt_remedies(text_response, target_lang_code)
-
-                st.session_state.last_is_blocked = is_blocked
-                st.session_state.last_analysis_report = text_response
-                st.session_state.last_analysis_weather = weather_pack
-                st.session_state.last_yt_keywords = yt_keywords
-                st.session_state.last_scanned_photos = [] if is_blocked else pdf_photos_prepared
-                st.session_state.last_audio_b64 = None
-                st.session_state.last_audio_lang = None
-                st.session_state.just_scanned = True
-                st.session_state.soil_moisture_result = None
-            else:
-                scanner_placeholder.empty()
-                error_msg = response.json().get('error', {}).get('message', 'Unknown Error')
-                st.error(f"⚠️ OpenAI Server Error: {error_msg}")
-        except Exception as e:
-            scanner_placeholder.empty()
-            st.error(f"⚠️ Internet Connection Error: {e}")
-
-# --- મુખ્ય એનાલિસિસ રિપોર્ટ અથવા Guardrail સૂચના ---
-if st.session_state.last_analysis_report:
-    text_response = st.session_state.last_analysis_report
-    is_blocked = st.session_state.last_is_blocked
-    weather_pack = st.session_state.last_analysis_weather or {}
-    yt_keywords = st.session_state.last_yt_keywords or []
-
-    st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
-
-    if is_blocked:
-        st.warning(text_response)
-        st.markdown("</div>", unsafe_allow_html=True)
-    else:
-        clean_text_for_sharing = re.sub(r'<[^>]+>', '', text_response).strip()
-        whatsapp_msg = (
-            f"🛡️ {ui['school_name']} ({st.session_state.live_location})\n\n"
-            f"{clean_text_for_sharing}\n\n"
-            f"{ui['ai_disclaimer_title']} {ui['ai_disclaimer_text']}\n\n"
-            f"{ui['venue']}"
-        )
-
-        if voice_enabled:
-            if st.session_state.last_audio_b64 is None or st.session_state.last_audio_lang != target_lang_code:
-                audio_clean_text = re.sub(r'[#*_`~\[\]<>|•▶🛡️📸🌱🧪⚡📍💬📺💦▶️🌿⚠️]+', ' ', clean_text_for_sharing)
-                audio_clean_text = re.sub(r'-{2,}', ' ', audio_clean_text)
-                audio_clean_text = re.sub(r'\s+', ' ', audio_clean_text).strip()
-                greeting = tts_greeting_map.get(target_lang_code, tts_greeting_map["en"])
-                try:
-                    tts = gTTS(text=f"{greeting} {audio_clean_text[:2800]}", lang=target_lang_code)
-                    fp = io.BytesIO()
-                    tts.write_to_fp(fp)
-                    fp.seek(0)
-                    st.session_state.last_audio_b64 = base64.b64encode(fp.read()).decode()
-                    st.session_state.last_audio_lang = target_lang_code
-                except Exception:
-                    st.session_state.last_audio_b64 = None
-
-            if st.session_state.last_audio_b64:
-                autoplay_attr = "autoplay" if st.session_state.just_scanned else ""
-                st.markdown(
-                    f'''<audio {autoplay_attr} controls><source src="data:audio/mp3;base64,{st.session_state.last_audio_b64}" type="audio/mp3"></audio>''',
-                    unsafe_allow_html=True
-                )
-
-        st.markdown(text_response)
-
-        # ⚠️ AI માર્ગદર્શન અને કૃષિ નિષ્ણાતની સલાહ અંગેની નોંધ
-        render_ai_disclaimer()
-
-        # 🎥 પ્રાકૃતિક દવા બનાવવાની રીત માટે વ્યવસ્થિત YouTube લિંક બટનો
-        if yt_keywords:
-            st.markdown("---")
-            st.markdown(f"<h4 style='text-align: center; color: #b71c1c;'>{ui['yt_title']}</h4>", unsafe_allow_html=True)
-            yt_buttons_html = '<div class="action-container">'
-            for kw in yt_keywords:
-                btn_label, yt_url = build_clean_yt_button_data(kw, target_lang_code)
-                yt_buttons_html += f'<a href="{yt_url}" target="_blank" class="action-btn btn-yt">▶️ {btn_label}</a>'
-            yt_buttons_html += '</div>'
-            st.markdown(yt_buttons_html, unsafe_allow_html=True)
-
-        # 📄 ફોટા સાથેનો સંપૂર્ણ PDF રિપોર્ટ (ડાઉનલોડ + WhatsApp શેર)
-        st.markdown("---")
-        render_photo_pdf_widget(
-            text_response,
-            st.session_state.last_scanned_photos,
-            st.session_state.live_location,
-            ui
-        )
-
-        st.markdown("---")
-        st.markdown(f"<h4 style='text-align: center; color: #1b5e20;'>{ui['dash']}</h4>", unsafe_allow_html=True)
-
-        if st.session_state.live_lat is not None and st.session_state.live_lon is not None:
-            agro_map_url = f"https://www.google.com/maps/search/Agro+center/@{st.session_state.live_lat},{st.session_state.live_lon},14z"
-        else:
-            agro_map_url = f"https://www.google.com/maps/search/Agro+center+{urllib.parse.quote_plus(st.session_state.live_location)}"
-
-        html_buttons = '<div class="action-container">'
-        encoded_msg = urllib.parse.quote(whatsapp_msg)
-        html_buttons += f'<div style="flex: 1 1 200px;"><a href="https://api.whatsapp.com/send?text={encoded_msg}" target="_blank" class="action-btn btn-wa" style="display:block; width:100%;">{ui["wa"]}</a><div class="wa-note">{ui["wa_note"]}</div></div>'
-        html_buttons += f'<a href="{agro_map_url}" target="_blank" class="action-btn btn-map">{ui["agro"]}</a>'
-        html_buttons += f'<a href="tel:1551" class="action-btn btn-call">{ui["call"]}</a>'
-        html_buttons += f'<a href="https://pmfby.gov.in/" target="_blank" class="action-btn btn-pm">{ui["pm"]}</a>'
-        html_buttons += '</div>'
-        st.markdown(html_buttons, unsafe_allow_html=True)
-
-        st.write("")
-        st.download_button(
-            label=ui["dl"],
-            data=whatsapp_msg,
-            file_name="Crop_Shield_Report.txt",
-            mime="text/plain",
-            use_container_width=True
-        )
-
-        # 🌱 વૈકલ્પિક સોઈલ મોઈસ્ચર (Satellite + માટીનો ફોટો)
-        st.markdown(f"""
-        <div class="soil-prompt-box">
-            <div style="font-weight: 800; color: #1b5e20; font-size: 17px; margin-bottom: 6px;">
-                {ui['soil_q_title']}
-            </div>
-            <div style="font-size: 14px; color: #37474f; line-height: 1.5;">
-                {ui['soil_q_desc']}
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-        with st.expander(ui['soil_exp']):
-            sat_val = weather_pack.get("sat_soil_pct")
-            if sat_val is not None:
-                st.info(f"🛰️ ~{sat_val}%")
-
-            post_soil_photo = st.file_uploader(ui['soil_up'], type=["jpg", "jpeg", "png"], key="post_report_soil_photo")
-            if post_soil_photo is not None:
-                st.image(post_soil_photo, use_container_width=True)
-
-            if st.button(ui['soil_btn'], key="btn_check_soil"):
-                with st.spinner(ui['scan_msg']):
-                    soil_prompt = f"""
-                    You are an Expert Agriculture Scientist. Write strictly in {target_lang_name} using clear, natural farmer-friendly language.
-                    Location: {st.session_state.live_location}
-                    Weather summary: {weather_pack.get("summary", "N/A")}
-                    Satellite surface soil moisture estimate (0-1 cm): {sat_val if sat_val is not None else "N/A"}%
-                    Soil photo attached: {"Yes" if post_soil_photo is not None else "No"}
-                    Explain estimated soil moisture (noting ~75-88% estimated accuracy when combining satellite + soil photo) and practical spray/irrigation timing advice.
-                    """
-                    soil_parts = [{"type": "text", "text": soil_prompt}]
-                    if post_soil_photo is not None:
-                        s_b64 = base64.b64encode(post_soil_photo.getvalue()).decode("utf-8")
-                        s_mime = "image/jpeg" if post_soil_photo.name.lower().endswith(("jpg", "jpeg")) else "image/png"
-                        soil_parts.append({"type": "image_url", "image_url": {"url": f"data:{s_mime};base64,{s_b64}"}})
-
-                    try:
-                        s_resp = requests.post(
-                            "https://api.openai.com/v1/chat/completions",
-                            headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
-                            json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": soil_parts}], "max_tokens": 900, "temperature": 0.3},
-                            timeout=25
-                        )
-                        if s_resp.status_code == 200:
-                            st.session_state.soil_moisture_result = s_resp.json()["choices"][0]["message"]["content"]
-                        else:
-                            st.error("⚠️ API Error")
-                    except Exception as e:
-                        st.error(f"⚠️ Error: {e}")
-
-            if st.session_state.soil_moisture_result:
-                st.markdown("---")
-                st.markdown(st.session_state.soil_moisture_result)
-                render_ai_disclaimer()
-
-        st.markdown("</div>", unsafe_allow_html=True)
-        if st.session_state.just_scanned:
-            st.balloons()
-            st.session_state.just_scanned = False
-
-# --- 🧪 લક્ષણો અને પાક મુજબ NPK ખ્યાલ — ZERO Paid API Cost ---
-st.markdown("<div class='npk-card'>", unsafe_allow_html=True)
-st.markdown(f"<div class='npk-title'>{ui['npk_title']}</div>", unsafe_allow_html=True)
-st.caption(ui['npk_sub'])
-
-crop_options_npk = list(CROP_NPK_PRIORITY_BY_LANG.get(target_lang_code, CROP_NPK_PRIORITY_BY_LANG["en"]).keys())
-symptom_options_map = {
-    "gu": [
-        "જૂના પાંદડામાં પીળાશ / વૃદ્ધિ ધીમી (નાઈટ્રોજન ઘટ સંકેત)",
-        "મૂળ/વૃદ્ધિ નબળી / ફૂલ-ખંખર-શિંગ બનવામાં વિલંબ (ફોસ્ફરસ ઘટ સંકેત)",
-        "દાંડી નબળી / દાણા-શિંગ-ફળના ભરાવામાં ઘટાડો (પોટાશ ઘટ સંકેત)",
-        "સામાન્ય / મિશ્ર લક્ષણો"
-    ],
-    "hi": [
-        "पुरानी पत्तियों में पीलापन / धीमी बढ़वार (नाइट्रोजन कमी संकेत)",
-        "कमजोर जड़ / फूल-फली बनने में देरी (फॉस्फोरस कमी संकेत)",
-        "कमजोर डंठल / दाना या फली भराव में कमी (पोटाश कमी संकेत)",
-        "सामान्य / मिश्रित लक्षण"
-    ],
-    "en": [
-        "Older leaf yellowing / slow growth (Nitrogen deficiency sign)",
-        "Weak root / delayed flowering or pod set (Phosphorus deficiency sign)",
-        "Weak stem / reduced grain or pod filling (Potash deficiency sign)",
-        "General / mixed symptoms"
-    ]
-}
-symptom_options_npk = symptom_options_map.get(target_lang_code, symptom_options_map["en"])
-
-npk_col1, npk_col2 = st.columns(2)
-with npk_col1:
-    npk_crop = st.selectbox(ui['npk_crop_lbl'], crop_options_npk, key=f"npk_crop_{target_lang_code}")
-with npk_col2:
-    npk_symptom = st.selectbox(ui['npk_sym_lbl'], symptom_options_npk, key=f"npk_sym_{target_lang_code}")
-
-if st.button(ui['npk_btn'], key="btn_analyze_npk"):
-    st.session_state.npk_result = build_symptom_npk_advice(npk_crop, npk_symptom, target_lang_code)
-
-if st.session_state.npk_result:
-    st.markdown(f"<div class='npk-box'>{markdown_to_simple_html(st.session_state.npk_result)}</div>", unsafe_allow_html=True)
-
-st.markdown("</div>", unsafe_allow_html=True)
-
-# --- 🚀 રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર ---
-st.markdown("<div class='booster-card'>", unsafe_allow_html=True)
-st.markdown(f"<div class='booster-title'>{ui['booster_title']}</div>", unsafe_allow_html=True)
-st.caption(ui['booster_sub'])
-
-booster_crops_map = {
-    "gu": [
-        "મગફળી (Groundnut)", "કઠોળ — તુવેર / મગ / અડદ / ચણા (Pulses)", "ઘઉં (Wheat)",
-        "કપાસ (Cotton)", "ડાંગર (Paddy)", "મકાઈ (Maize)", "બાજરી (Millet)",
-        "સોયાબીન (Soybean)", "એરંડા (Castor)", "શાકભાજી — ટામેટા / મરચાં / રીંગણ / ભીંડા / દૂધી-કારેલા"
-    ],
-    "hi": [
-        "मूंगफली (Groundnut)", "दलहन — तुअर / मूंग / उड़द / चना (Pulses)", "गेहूं (Wheat)",
-        "कपास (Cotton)", "धान (Paddy)", "मक्का (Maize)", "बाजरा (Millet)",
-        "सोयाबीन (Soybean)", "अरंडी (Castor)", "सब्जियां — टमाटर / मिर्च / बैंगन / भिंडी / लौकी-करेला"
-    ],
-    "en": [
-        "Groundnut", "Pulses — Pigeon Pea / Mung / Urad / Gram", "Wheat", "Cotton",
-        "Paddy", "Maize", "Millet", "Soybean", "Castor", "Vegetables — Tomato / Chilli / Brinjal / Okra / Gourd"
-    ]
-}
-booster_ages_map = {
-    "gu": ["૧૫–૨૦ દિવસનો પાક", "૨૫–૩૦ દિવસનો પાક", "૩૫–૪૫ દિવસનો પાક", "૫૦–૬૫+ દિવસનો પાક", "ચોક્કસ દિવસ જાતે લખવા છે"],
-    "hi": ["15–20 दिन की फसल", "25–30 दिन की फसल", "35–45 दिन की फसल", "50–65+ दिन की फसल", "सटीक दिन स्वयं लिखें"],
-    "en": ["15–20 days crop", "25–30 days crop", "35–45 days crop", "50–65+ days crop", "Enter exact days"]
-}
-booster_goals_map = {
-    "gu": [
-        "રોગ પ્રતિકારક શક્તિ + ફૂલ/ખંખર/શિંગ ખરતું અટકાવવું",
-        "દાણા/કંટી/ડોડવા/શિંગનો ભરાવો અને ઉત્પાદન વૃદ્ધિ",
-        "નબળા પાકની ઝડપી રિકવરી અને જમીન જીવંતતા"
-    ],
-    "hi": [
-        "रोग प्रतिरोधक क्षमता + फूल/खंखर/फली झड़ना रोकना",
-        "दाना/भुट्टा/फली भराव और उत्पादन वृद्धि",
-        "कमजोर फसल की त्वरित रिकवरी और मिट्टी जीवंतता"
-    ],
-    "en": [
-        "Immunity + prevent flower/bud/pod drop",
-        "Grain/cob/pod filling and yield improvement",
-        "Weak crop recovery and soil vitality"
-    ]
-}
-
-col_b1, col_b2 = st.columns(2)
-with col_b1:
-    booster_crop = st.selectbox(ui['booster_crop_lbl'], booster_crops_map.get(target_lang_code, booster_crops_map["en"]), key=f"b_crop_{target_lang_code}")
-with col_b2:
-    age_list = booster_ages_map.get(target_lang_code, booster_ages_map["en"])
-    crop_age_choice = st.selectbox(ui['booster_age_lbl'], age_list, key=f"b_age_{target_lang_code}")
-
-custom_days = ""
-if crop_age_choice == age_list[-1]:
-    custom_days_num = st.number_input("Days:", min_value=1, max_value=365, value=25, step=1, key="booster_custom_days")
-    custom_days = f"{custom_days_num} days"
-
-effective_crop_age = custom_days if custom_days else crop_age_choice
-booster_goal = st.selectbox(ui['booster_goal_lbl'], booster_goals_map.get(target_lang_code, booster_goals_map["en"]), key=f"b_goal_{target_lang_code}")
-
-booster_photo = st.file_uploader(ui['booster_photo_lbl'], type=["jpg", "jpeg", "png"], key="booster_photo_uploader")
-if booster_photo is not None:
-    st.image(booster_photo, use_container_width=True)
-
-if st.button(ui['booster_btn'], key="btn_generate_booster"):
-    with st.spinner(ui['scan_msg']):
-        b_weather = resolve_coords_and_weather(
-            st.session_state.live_location,
-            st.session_state.live_lat,
-            st.session_state.live_lon
-        )
-        booster_prompt = f"""
-        You are an Expert Natural Farming & Crop Physiology Scientist presenting at a District-Level Science Fair (Kathlal).
-        Write the ENTIRE response purely in {target_lang_name} language.
-
-        {FARMER_GLOSSARY_RULE}
-
-        STRICT RULE: Recommend ONLY 2 to 3 PRACTICAL, LOW-COST NATURAL / ORGANIC remedies (NO chemical fertilizers, NO chemical pesticides, and DO NOT show Rupee cost estimates for natural remedies).
-        MANDATORY: Clearly write the EXACT SPECIFIC NAME of every natural booster remedy in bold right at the start of each numbered item (e.g., **1. જીવામૃત**, **2. પંચગવ્ય**, **3. ખાટી છાશ અને ગૌમૂત્ર દ્રાવણ**).
-
-        - Crop: {booster_crop}
-        - Crop Age: {effective_crop_age}
-        - Goal: {booster_goal}
-        - Location & Weather: {st.session_state.live_location} | {b_weather.get("summary", "N/A")}
-
-        Include clearly:
-        1. Growth stage needs for the selected crop and age ({effective_crop_age}).
-        2. ONLY 2 to 3 practical natural booster remedies — for EACH remedy, state its exact name clearly in bold, explain any scientific/bio name in simple brackets, include clear written preparation/mixing steps in pure farmer language, exact 15-liter pump and 1-Bigha (24 Gundha = 3 pumps = 45L water) measurements, and application method.
-        3. Weather/humidity/rain timing for spraying.
-        4. Estimated potential benefit (~20–50%+ under favorable conditions, not a guaranteed number).
-        5. Livestock and fodder safety note after application.
-        """
-        b_parts = [{"type": "text", "text": booster_prompt}]
-        if booster_photo is not None:
-            bp_b64 = base64.b64encode(booster_photo.getvalue()).decode("utf-8")
-            bp_mime = "image/jpeg" if booster_photo.name.lower().endswith(("jpg", "jpeg")) else "image/png"
-            b_parts.append({"type": "image_url", "image_url": {"url": f"data:{bp_mime};base64,{bp_b64}"}})
-
-        try:
-            b_resp = requests.post(
-                "https://api.openai.com/v1/chat/completions",
-                headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
-                json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": b_parts}], "max_tokens": 1400, "temperature": 0.3},
-                timeout=30
-            )
-            if b_resp.status_code == 200:
-                st.session_state.booster_result = b_resp.json()["choices"][0]["message"]["content"]
-            else:
-                st.error("⚠️ API Error")
-        except Exception as e:
-            st.error(f"⚠️ Error: {e}")
-
-if st.session_state.booster_result:
-    st.markdown("---")
-    st.markdown(st.session_state.booster_result)
-    render_ai_disclaimer()
-
-st.markdown("</div>", unsafe_allow_html=True)
+                cols[idx].image(file, use_container_
