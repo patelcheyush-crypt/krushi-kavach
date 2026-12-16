@@ -232,6 +232,7 @@ UI_DICT = {
         "photo": "📸 પાક/છોડનો ફોટો પાડો (AI રોગ નિદાન)",
         "help": "💡 શ્રેષ્ઠ અને ચોક્કસ નિદાન માટે: બીમાર પાન (ઉપર અને નીચેની બાજુ) તથા આખા છોડના ૨ થી ૫ સાફ ફોટા અપલોડ કરો.",
         "btn_up": "અહીં ક્લિક કરી ફોટો પાડો", "btn_scan": "🚀 વિશ્લેષણ કરો", "scan_msg": "🔍 AI સ્કેન કરી રહ્યું છે...",
+        "force_scan_btn": "🌿 ફોટામાં પાંદડું છે — સીધું વિશ્લેષણ કરો",
         "translate_btn": "🌐 આ રિપોર્ટને ગુજરાતીમાં બદલો અને સાંભળો", "translating_msg": "🌐 પસંદ કરેલી ભાષામાં રિપોર્ટ તૈયાર થઈ રહ્યો છે...",
         "yt_title": "🎥 સૂચવેલી પ્રાકૃતિક દવા બનાવવાની રીતના સીધા YouTube વિડિયો",
         "pdf_sec_title": "📄 ફોટા સાથેનો સંપૂર્ણ PDF રિપોર્ટ (ડાઉનલોડ અને WhatsApp શેર)",
@@ -274,6 +275,7 @@ UI_DICT = {
         "photo": "📸 फसल/पौधे की फोटो लें (AI रोग निदान)",
         "help": "💡 सर्वोत्तम और सटीक निदान के लिए: बीमार पत्ते (ऊपर और नीचे की तरफ) तथा पूरे पौधे की 2 से 5 साफ फोटो अपलोड करें।",
         "btn_up": "फोटो अपलोड करने के लिए क्लिक करें", "btn_scan": "🚀 विश्लेषण करें", "scan_msg": "🔍 AI स्कैन कर रहा है...",
+        "force_scan_btn": "🌿 फोटो में पत्ता है — सीधा विश्लेषण करें",
         "translate_btn": "🌐 इस रिपोर्ट का हिंदी में अनुवाद करें और सुनें", "translating_msg": "🌐 चुनी गई भाषा में रिपोर्ट तैयार हो रही है...",
         "yt_title": "🎥 सुझाई गई प्राकृतिक दवा बनाने की विधि के सीधे YouTube वीडियो",
         "pdf_sec_title": "📄 फोटो सहित संपूर्ण PDF रिपोर्ट (डाउनलोड और WhatsApp शेयर)",
@@ -316,6 +318,7 @@ UI_DICT = {
         "photo": "📸 Take Crop/Plant Photo (AI Disease Diagnosis)",
         "help": "💡 For best accuracy: Upload 2 to 5 clear photos of affected leaves (top & underside) and the whole plant.",
         "btn_up": "Click here to upload photo", "btn_scan": "🚀 Analyze Plant", "scan_msg": "🔍 AI is scanning...",
+        "force_scan_btn": "🌿 Leaf is visible — Analyze directly",
         "translate_btn": "🌐 Translate this report to English & Listen", "translating_msg": "🌐 Translating report to selected language...",
         "yt_title": "🎥 Direct YouTube Videos for Recommended Natural Remedies",
         "pdf_sec_title": "📄 Complete PDF Report with Photo (Download & WhatsApp Share)",
@@ -341,14 +344,14 @@ UI_DICT = {
         "ai_disclaimer_title": "⚠️ Important Note (AI Guidance):",
         "ai_disclaimer_text": "All results and reports shown here are generated using advanced Artificial Intelligence (AI) for primary farmer guidance. For higher accuracy and severe conditions, please consult a local agriculture expert or Krishi Vigyan Kendra (KVK)."
     },
-    "mr": {"app_brand": "🛡️ AI कृषी कवच", "seed_title": "🌱 पेरणीपूर्वी: नैसर्गिक बीज कोटिंग", "seed_btn": "🌱 नैसर्गिक बीज कोटिंग पद्धत पहा", "photo": "📸 पीक/झाडाचा फोटो घ्या (AI रोग निदान)", "btn_scan": "🚀 विश्लेषण करा", "translate_btn": "🌐 हा अहवाल मराठीत भाषांतरित करा आणि ऐका", "pdf_dl_btn": "📄 फोटोसह PDF अहवाल तयार करा", "pdf_share_btn": "📲 PDF WhatsApp वर शेअर करा", "audio": "🔊 ऑडिओ अहवाल ऐका"},
-    "pa": {"app_brand": "🛡️ AI ਕ੍ਰਿਸ਼ੀ ਕਵਚ", "seed_title": "🌱 ਬਿਜਾਈ ਤੋਂ ਪਹਿਲਾਂ: ਕੁਦਰਤੀ ਬੀਜ ਕੋਟਿੰਗ", "seed_btn": "🌱 ਕੁਦਰਤੀ ਬੀਜ ਕੋਟਿੰਗ ਤਰੀਕਾ ਵੇਖੋ", "photo": "📸 ਫ਼ਸਲ/ਪੌਦੇ ਦੀ ਫੋਟੋ ਲਓ (AI ਰੋਗ ਜਾਂਚ)", "btn_scan": "🚀 ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ", "translate_btn": "🌐 ਇਸ ਰਿਪੋਰਟ ਦਾ ਪੰਜਾਬੀ ਵਿੱਚ ਅਨੁਵਾਦ ਕਰੋ ਅਤੇ ਸੁਣੋ", "pdf_dl_btn": "📄 ਫੋਟੋ ਸਮੇਤ PDF ਰਿਪੋਰਟ ਬਣਾਓ", "pdf_share_btn": "📲 PDF WhatsApp 'ਤੇ ਸ਼ੇਅਰ ਕਰੋ", "audio": "🔊 ਆਡੀਓ ਰਿਪੋਰਟ ਸੁਣੋ"},
-    "bn": {"app_brand": "🛡️ AI কৃষি কবচ", "seed_title": "🌱 বপনের আগে: প্রাকৃতিক বীজ কোটিং", "seed_btn": "🌱 প্রাকৃতিক বীজ কোটিং পদ্ধতি দেখুন", "photo": "📸 ফসল/গাছের ছবি তুলুন (AI রোগ নির্ণয়)", "btn_scan": "🚀 বিশ্লেষণ করুন", "translate_btn": "🌐 এই রিপোর্টটি বাংলায় অনুবাদ করুন এবং শুনুন", "pdf_dl_btn": "📄 ছবি সহ PDF রিপোর্ট তৈরি করুন", "pdf_share_btn": "📲 PDF WhatsApp-এ শেয়ার করুন", "audio": "🔊 অডিও রিপোর্ট শুনুন"},
-    "ta": {"app_brand": "🛡️ AI கிருஷி கவசம்", "seed_title": "🌱 விதைப்புக்கு முன்: இயற்கை விதை நேர்த்தி", "seed_btn": "🌱 இயற்கை விதை நேர்த்தி முறை காண்க", "photo": "📸 பயிர் புகைப்படம் எடுக்கவும் (AI நோய் கண்டறிதல்)", "btn_scan": "🚀 ஆய்வு செய்க", "translate_btn": "🌐 இந்த அறிக்கையை தமிழில் மொழிபெயர்த்து கேளுங்கள்", "pdf_dl_btn": "📄 புகைப்படத்துடன் PDF உருவாக்கவும்", "pdf_share_btn": "📲 PDF WhatsApp-இல் பகிரவும்", "audio": "🔊 ஆடியோ அறிக்கை கேளுங்கள்"},
-    "te": {"app_brand": "🛡️ AI కృషి కవచ్", "seed_title": "🌱 విత్తడానికి ముందు: సహజ విత్తన కోటింగ్", "seed_btn": "🌱 సహజ విత్తన కోటింగ్ విధానం చూడండి", "photo": "📸 పంట ఫోటో తీయండి (AI వ్యాధి నిర్ధారణ)", "btn_scan": "🚀 విశ్లేషించండి", "translate_btn": "🌐 ఈ నివేదికను తెలుగులో అనువదించి వినండి", "pdf_dl_btn": "📄 ఫోటోతో PDF తయారు చేయండి", "pdf_share_btn": "📲 PDF WhatsApp లో షేర్ చేయండి", "audio": "🔊 ఆడియో నివేదిక వినండి"},
-    "kn": {"app_brand": "🛡️ AI ಕೃಷಿ ಕವಚ", "seed_title": "🌱 ಬಿತ್ತನೆಗೂ ಮುನ್ನ: ನೈಸರ್ಗಿಕ ಬೀಜೋಪಚಾರ", "seed_btn": "🌱 ನೈಸರ್ಗಿಕ ಬೀಜೋಪಚಾರ ವಿಧಾನ ನೋಡಿ", "photo": "📸 ಬೆಳೆ ಫೋಟೋ ತೆಗೆಯಿರಿ (AI ರೋಗ ಪತ್ತೆ)", "btn_scan": "🚀 ವಿಶ್ಲೇಷಿಸಿ", "translate_btn": "🌐 ಈ ವರದಿಯನ್ನು ಕನ್ನಡಕ್ಕೆ ಅನುವಾದಿಸಿ ಮತ್ತು ಕೇಳಿ", "pdf_dl_btn": "📄 ಫೋಟೋ ಸಹಿತ PDF ತಯಾರಿಸಿ", "pdf_share_btn": "📲 PDF WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ", "audio": "🔊 ಆಡಿಯೋ ವರದಿ ಕೇಳಿ"},
-    "ml": {"app_brand": "🛡️ AI കൃഷി കവച്", "seed_title": "🌱 വിതയ്ക്കുന്നതിന് മുമ്പ്: പ്രകൃതിദത്ത വിത്ത് കോട്ടിംഗ്", "seed_btn": "🌱 വിത്ത് കോട്ടിംഗ് രീതി കാണുക", "photo": "📸 വിളയുടെ ഫോട്ടോ എടുക്കുക (AI രോഗനിർണയം)", "btn_scan": "🚀 വിശകലനം ചെയ്യുക", "translate_btn": "🌐 ഈ റിപ്പോർട്ട് മലയാളത്തിലേക്ക് വിവർത്തനം ചെയ്ത് കേൾക്കുക", "pdf_dl_btn": "📄 ഫോട്ടോ സഹിതം PDF നിർമ്മിക്കുക", "pdf_share_btn": "📲 PDF WhatsApp-ൽ ഷെയർ ചെയ്യുക", "audio": "🔊 ഓഡിയോ റിപ്പോർട്ട് കേൾക്കുക"},
-    "or": {"app_brand": "🛡️ AI କୃଷି କବଚ", "seed_title": "🌱 ବୁଣିବା ପୂର୍ବରୁ: ପ୍ରାକୃତିକ ବିହନ କୋଟିଂ", "seed_btn": "🌱 ବିହନ କୋଟିଂ ପ୍ରଣାଳୀ ଦେଖନ୍ତୁ", "photo": "📸 ଫସଲର ଫଟୋ ନିଅନ୍ତୁ (AI ରୋଗ ଚିହ୍ନଟ)", "btn_scan": "🚀 ବିଶ୍ଳେଷଣ କରନ୍ତୁ", "translate_btn": "🌐 ଏହି ରିପୋର୍ଟକୁ ଓଡ଼ିଆରେ ଅନୁବାଦ କରନ୍ତୁ", "pdf_dl_btn": "📄 ଫଟୋ ସହିତ PDF ତିଆରି କରନ୍ତୁ", "pdf_share_btn": "📲 PDF WhatsApp ରେ ସେୟାର କରନ୍ତୁ", "audio": "🔊 ଅଡିଓ ରିପୋର୍ଟ ଶୁଣନ୍ତୁ"}
+    "mr": {"app_brand": "🛡️ AI कृषी कवच", "seed_title": "🌱 पेरणीपूर्वी: नैसर्गिक बीज कोटिंग", "seed_btn": "🌱 नैसर्गिक बीज कोटिंग पद्धत पहा", "photo": "📸 पीक/झाडाचा फोटो घ्या (AI रोग निदान)", "btn_scan": "🚀 विश्लेषण करा", "force_scan_btn": "🌿 फोटोत पान आहे — थेट विश्लेषण करा", "translate_btn": "🌐 हा अहवाल मराठीत भाषांतरित करा आणि ऐका", "pdf_dl_btn": "📄 फोटोसह PDF अहवाल तयार करा", "pdf_share_btn": "📲 PDF WhatsApp वर शेअर करा", "audio": "🔊 ऑडिओ अहवाल ऐका"},
+    "pa": {"app_brand": "🛡️ AI ਕ੍ਰਿਸ਼ੀ ਕਵਚ", "seed_title": "🌱 ਬਿਜਾਈ ਤੋਂ ਪਹਿਲਾਂ: ਕੁਦਰਤੀ ਬੀਜ ਕੋਟਿੰਗ", "seed_btn": "🌱 ਕੁਦਰਤੀ ਬੀਜ ਕੋਟਿੰਗ ਤਰੀਕਾ ਵੇਖੋ", "photo": "📸 ਫ਼ਸਲ/ਪੌਦੇ ਦੀ ਫੋਟੋ ਲਓ (AI ਰੋਗ ਜਾਂਚ)", "btn_scan": "🚀 ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ", "force_scan_btn": "🌿 ਫੋਟੋ ਵਿੱਚ ਪੱਤਾ ਹੈ — ਸਿੱਧਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ", "translate_btn": "🌐 ਇਸ ਰਿਪੋਰਟ ਦਾ ਪੰਜਾਬੀ ਵਿੱਚ ਅਨੁਵਾਦ ਕਰੋ ਅਤੇ ਸੁਣੋ", "pdf_dl_btn": "📄 ਫੋਟੋ ਸਮੇਤ PDF ਰਿਪੋਰਟ ਬਣਾਓ", "pdf_share_btn": "📲 PDF WhatsApp 'ਤੇ ਸ਼ੇਅਰ ਕਰੋ", "audio": "🔊 ਆਡੀਓ ਰਿਪੋਰਟ ਸੁਣੋ"},
+    "bn": {"app_brand": "🛡️ AI কৃষি কবচ", "seed_title": "🌱 বপনের আগে: প্রাকৃতিক বীজ কোটিং", "seed_btn": "🌱 প্রাকৃতিক বীজ কোটিং পদ্ধতি দেখুন", "photo": "📸 ফসল/গাছের ছবি তুলুন (AI রোগ নির্ণয়)", "btn_scan": "🚀 বিশ্লেষণ করুন", "force_scan_btn": "🌿 ছবিতে পাতা আছে — সরাসরি বিশ্লেষণ করুন", "translate_btn": "🌐 এই রিপোর্টটি বাংলায় অনুবাদ করুন এবং শুনুন", "pdf_dl_btn": "📄 ছবি সহ PDF রিপোর্ট তৈরি করুন", "pdf_share_btn": "📲 PDF WhatsApp-এ শেয়ার করুন", "audio": "🔊 অডিও রিপোর্ট শুনুন"},
+    "ta": {"app_brand": "🛡️ AI கிருஷி கவசம்", "seed_title": "🌱 விதைப்புக்கு முன்: இயற்கை விதை நேர்த்தி", "seed_btn": "🌱 இயற்கை விதை நேர்த்தி முறை காண்க", "photo": "📸 பயிர் புகைப்படம் எடுக்கவும் (AI நோய் கண்டறிதல்)", "btn_scan": "🚀 ஆய்வு செய்க", "force_scan_btn": "🌿 இலை தெரிகிறது — நேரடியாக ஆய்வு செய்க", "translate_btn": "🌐 இந்த அறிக்கையை தமிழில் மொழிபெயர்த்து கேளுங்கள்", "pdf_dl_btn": "📄 புகைப்படத்துடன் PDF உருவாக்கவும்", "pdf_share_btn": "📲 PDF WhatsApp-இல் பகிரவும்", "audio": "🔊 ஆடியோ அறிக்கை கேளுங்கள்"},
+    "te": {"app_brand": "🛡️ AI కృషి కవచ్", "seed_title": "🌱 విత్తడానికి ముందు: సహజ విత్తన కోటింగ్", "seed_btn": "🌱 సహజ విత్తన కోటింగ్ విధానం చూడండి", "photo": "📸 పంట ఫోటో తీయండి (AI వ్యాధి నిర్ధారణ)", "btn_scan": "🚀 విశ్లేషించండి", "force_scan_btn": "🌿 ఆకు కనిపిస్తోంది — నేరుగా విశ్లేషించండి", "translate_btn": "🌐 ఈ నివేదికను తెలుగులో అనువదించి వినండి", "pdf_dl_btn": "📄 ఫోటోతో PDF తయారు చేయండి", "pdf_share_btn": "📲 PDF WhatsApp లో షేర్ చేయండి", "audio": "🔊 ఆడియో నివేదిక వినండి"},
+    "kn": {"app_brand": "🛡️ AI ಕೃಷಿ ಕವಚ", "seed_title": "🌱 ಬಿತ್ತನೆಗೂ ಮುನ್ನ: ನೈಸರ್ಗಿಕ ಬೀಜೋಪಚಾರ", "seed_btn": "🌱 ನೈಸರ್ಗಿಕ ಬೀಜೋಪಚಾರ ವಿಧಾನ ನೋಡಿ", "photo": "📸 ಬೆಳೆ ಫೋಟೋ ತೆಗೆಯಿರಿ (AI ರೋಗ ಪತ್ತೆ)", "btn_scan": "🚀 ವಿಶ್ಲೇಷಿಸಿ", "force_scan_btn": "🌿 ಎಲೆ ಕಾಣಿಸುತ್ತಿದೆ — ನೇರವಾಗಿ ವಿಶ್ಲೇಷಿಸಿ", "translate_btn": "🌐 ಈ ವರದಿಯನ್ನು ಕನ್ನಡಕ್ಕೆ ಅನುವಾದಿಸಿ ಮತ್ತು ಕೇಳಿ", "pdf_dl_btn": "📄 ಫೋಟೋ ಸಹಿತ PDF ತಯಾರಿಸಿ", "pdf_share_btn": "📲 PDF WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ", "audio": "🔊 ಆಡಿಯೋ ವರದಿ ಕೇಳಿ"},
+    "ml": {"app_brand": "🛡️ AI കൃഷി കവച്", "seed_title": "🌱 വിതയ്ക്കുന്നതിന് മുമ്പ്: പ്രകൃതിദത്ത വിത്ത് കോട്ടിംഗ്", "seed_btn": "🌱 വിത്ത് കോട്ടിംഗ് രീതി കാണുക", "photo": "📸 വിളയുടെ ഫോട്ടോ എടുക്കുക (AI രോഗനിർണയം)", "btn_scan": "🚀 വിശകലനം ചെയ്യുക", "force_scan_btn": "🌿 ഇല കാണുന്നുണ്ട് — നേരിട്ട് വിശകലനം ചെയ്യുക", "translate_btn": "🌐 ഈ റിപ്പോർട്ട് മലയാളത്തിലേക്ക് വിവർത്തനം ചെയ്ത് കേൾക്കുക", "pdf_dl_btn": "📄 ഫോട്ടോ സഹിതം PDF നിർമ്മിക്കുക", "pdf_share_btn": "📲 PDF WhatsApp-ൽ ഷെയർ ചെയ്യുക", "audio": "🔊 ഓഡിയോ റിപ്പോർട്ട് കേൾക്കുക"},
+    "or": {"app_brand": "🛡️ AI କୃଷି କବଚ", "seed_title": "🌱 ବୁଣିବା ପୂର୍ବରୁ: ପ୍ରାକୃତିକ ବିହନ କୋଟିଂ", "seed_btn": "🌱 ବିହନ କୋଟିଂ ପ୍ରଣାଳୀ ଦେଖନ୍ତୁ", "photo": "📸 ଫସଲର ଫଟୋ ନିଅନ୍ତୁ (AI ରୋଗ ଚିହ୍ନଟ)", "btn_scan": "🚀 ବିଶ୍ଳେଷଣ କରନ୍ତୁ", "force_scan_btn": "🌿 ପତ୍ର ଅଛି — ସିଧା ବିଶ୍ଳେଷଣ କରନ୍ତୁ", "translate_btn": "🌐 ଏହି ରିପୋର୍ଟକୁ ଓଡ଼ିଆରେ ଅନୁବାଦ କରନ୍ତୁ", "pdf_dl_btn": "📄 ଫଟୋ ସହିତ PDF ତିଆରି କରନ୍ତୁ", "pdf_share_btn": "📲 PDF WhatsApp ରେ ସେୟାର କରନ୍ତୁ", "audio": "🔊 ଅଡିଓ ରିପୋର୍ଟ ଶୁଣନ୍ତୁ"}
 }
 ui = {**UI_DICT["en"], **UI_DICT.get(target_lang_code, {})}
 
@@ -377,21 +380,30 @@ if not API_KEY:
     st.stop()
 
 # ==========================================================
-# 🖼️ ફોટો Auto-Rotate (EXIF ફિક્સ) અને હાઈ-ક્લેરિટી ઓપ્ટિમાઇઝર
+# 🖼️ ફોટો Auto-Rotate (EXIF ફિક્સ) + RGBA-to-White-RGB ઓપ્ટિમાઇઝર
 # ==========================================================
-def prepare_img_b64(raw_bytes, max_side=1024, quality=85):
-    """મોબાઇલ કેમેરાના આડા-અવળા ફોટા સીધા કરી સાફ JPEG બનાવે છે જેથી પાંદડા ચોકસાઈથી સ્કેન થાય."""
+def prepare_img_b64(raw_bytes, fallback_name="img.jpg", max_side=1024, quality=86):
     try:
         if HAS_PIL:
             img = Image.open(io.BytesIO(raw_bytes))
-            img = ImageOps.exif_transpose(img).convert("RGB")
+            img = ImageOps.exif_transpose(img)
+            if img.mode in ("RGBA", "LA", "P"):
+                bg = Image.new("RGB", img.size, (255, 255, 255))
+                if img.mode == "P":
+                    img = img.convert("RGBA")
+                bg.paste(img, mask=img.split()[-1] if "A" in img.mode else None)
+                img = bg
+            else:
+                img = img.convert("RGB")
             img.thumbnail((max_side, max_side))
             buf = io.BytesIO()
             img.save(buf, format="JPEG", quality=quality)
             return "image/jpeg", base64.b64encode(buf.getvalue()).decode("utf-8")
     except Exception:
         pass
-    return "image/jpeg", base64.b64encode(raw_bytes).decode("utf-8")
+    ext = fallback_name.lower().split(".")[-1]
+    mime = "image/png" if ext == "png" else ("image/webp" if ext == "webp" else "image/jpeg")
+    return mime, base64.b64encode(raw_bytes).decode("utf-8")
 
 # ==========================================================
 # 🌐 જે-તે ભાષા મુજબ શુદ્ધ ખેડૂત શબ્દાવલી નિયમ (ZERO LANGUAGE MIXING)
@@ -877,6 +889,119 @@ def md_to_html(md_text):
     return re.sub(r'\*(.+?)\*', r'<i>\1</i>', re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', md_text)).replace("\n", "<br>")
 
 # ==========================================================
+# 🔍 મુખ્ય પાંદડા સ્કેન ફંક્શન (System + User split — ZERO ખોટા બ્લોક)
+# ==========================================================
+def run_crop_ai_scan(scan_imgs, w_pack, lang_code, force_analyze=False):
+    en_n, nat_n, scr_n, _ = LANG_META.get(lang_code, LANG_META["en"])
+    lang_full = f"{en_n} ({nat_n})"
+    rh = REPORT_HEADINGS.get(lang_code, REPORT_HEADINGS["en"])
+    glossary = get_farmer_glossary_rule(lang_code)
+
+    if force_analyze:
+        scope_rule = "The user has confirmed this photo shows a crop/plant leaf. Focus directly on the leaf/plant region in the image and ALWAYS provide the complete crop diagnosis and natural remedy report. Do NOT output [GUARDRAIL_BLOCKED]."
+    else:
+        scope_rule = f"""
+IMAGE ACCEPTANCE POLICY (ALWAYS PREFER ANALYZING LEAVES):
+- Your PRIMARY job is to diagnose the crop/plant leaf shown in the photo(s).
+- ALWAYS ACCEPT AND ANALYZE if ANY leaf, crop, plant, stem, bud, flower, pod, or fruit is visible ANYWHERE in the photo — INCLUDING:
+  * A leaf held in a farmer's hand or fingers (ignore the hand, focus on the leaf).
+  * A leaf with a blurry field, soil, grass, table, or sky background.
+  * A heavily diseased, yellow, brown, spotted, curled, or dry leaf.
+  * A photo of a leaf taken from a printed poster, chart, book, or phone/computer screen during exhibition demo.
+- ONLY output `[GUARDRAIL_BLOCKED]` (on line 1, followed by a brief polite message in {lang_full} asking for a leaf photo) if there is LITERALLY NO leaf, crop, or plant anywhere in any image (for example: ONLY a human face/selfie, ONLY an empty palm/arm, ONLY a bare wooden log/furniture with no leaves, or ONLY a car/text bill with no plant).
+"""
+
+    sys_msg = f"""You are a helpful, expert Indian Natural Farming & Agriculture Scientist for the 'AI Krushi Kavach' District Science Exhibition app.
+{glossary}
+{scope_rule}"""
+
+    user_text = f"""Examine the uploaded crop/plant leaf photo(s) carefully and generate the complete farmer report 100% purely in **{lang_full}** ({scr_n} ONLY). Translate any English heading labels below into {lang_full} if {en_n} is not English.
+
+### 1. {rh['h1']}:
+- State Crop/Plant Name, Exact Disease/Pest/Deficiency Name, Category (Fungal/Bacterial/Viral/Sucking Pest/Chewing Pest/Nutrient Deficiency), visible leaf symptoms, estimated damage %, early action warning, and PMFBY note ONLY if farm crop damage >= 80%.
+
+### 2. {rh['h2']}:
+Give **3 BEST, PRACTICAL, LOW-COST natural/organic remedies** scientifically suited to Section 1 (prioritize homemade farm solutions like 7-10 day Sour Buttermilk, Neemastra, Brahmastra, Agniastra, Sunthastra, Dashparni Ark, Garlic-Chilli Extract, Cow Urine+Turmeric+Asafoetida, Jeevamrut; include affordable bio-inputs like Trichoderma viride, Pseudomonas, Neem Oil when appropriate and ALWAYS explain them in simple brackets in {lang_full}).
+- **STRICT: DO NOT write any Rupee (₹) cost estimate for natural remedies in Section 2!**
+- **MANDATORY NAMING RULE:** ALWAYS write the ACTUAL SPECIFIC NAME of each natural remedy in the `####` heading after `—` AND in the first bullet (`{rh['r_name']}`):
+
+#### {rh['r1']} — <EXACT NATURAL REMEDY 1 NAME IN {lang_full}>
+- **{rh['r_name']}:** <Exact Name of Remedy 1>
+- **{rh['r_ing']}:** <Exact ingredients & quantities in pure simple farmer words>
+- **{rh['r_prep']}:** <Clear 3-4 step-by-step preparation/mixing method in text>
+- **{rh['r_pump']}:** <Exact dose for 15L pump or 1L home bottle>
+- **{rh['r_bigha']}:** <Exact total quantity for 1 Bigha = 3 pumps = 45L water>
+- **{rh['r_spray']}:** <Cloth filtering, upper/lower leaf coverage, morning/evening timing, repeat interval>
+
+#### {rh['r2']} — <EXACT NATURAL REMEDY 2 NAME IN {lang_full}>
+- **{rh['r_name']}:** <Exact Name of Remedy 2>
+- **{rh['r_ing']}:** ...
+- **{rh['r_prep']}:** ...
+- **{rh['r_pump']}:** ...
+- **{rh['r_bigha']}:** ...
+- **{rh['r_spray']}:** ...
+
+#### {rh['r3']} — <EXACT NATURAL REMEDY 3 NAME IN {lang_full}>
+- **{rh['r_name']}:** <Exact Name of Remedy 3>
+- **{rh['r_ing']}:** ...
+- **{rh['r_prep']}:** ...
+- **{rh['r_pump']}:** ...
+- **{rh['r_bigha']}:** ...
+- **{rh['r_spray']}:** ...
+
+### 3. {rh['h3']} ({st.session_state.live_location}):
+({w_pack['summary']} Explain rain probability, humidity %, temperature/wind, and best spray time window in {lang_full}.)
+
+### 4. {rh['h4']}:
+Check visible N/P/K deficiency signs (visual estimate, not lab test). Compare with Section 2 remedies: if already covered (e.g. Jeevamrut/Panchagavya/cow urine), DO NOT repeat—reassure farmer; if NOT covered, suggest 1 distinct organic nutrient remedy (with name, preparation, 15L pump & 1-Bigha dose, NO cost); if none, state no extra fertilizer needed.
+
+### 5. {rh['h5']}:
+(ACTUAL MARKET CHEMICAL PESTICIDES/FUNGICIDES/INSECTICIDES ONLY — NO NPK FERTILIZERS)
+- 1-line note: prioritize Section 2 natural remedies first; use chemical ONLY in severe emergency.
+- Bold line above table: **{rh['tech_lbl']}:** <Active molecule & Liquid EC/SC/SL preferred> | **{rh['pack_lbl']}:** <EXACT SAME pack size for all 3 rows, e.g. 100 ml / 250 ml / 100 g>
+- Output a 5-column Markdown table: {rh['t_cols']}
+  1) Col 1: `1`, `2`, `3` sorted LOWEST PRICE FIRST.
+  2) Col 2: 3 DIFFERENT REAL Indian commercial brand names with THAT EXACT technical content.
+  3) Col 3: 3 DIFFERENT real agrochemical companies matching Col 2.
+  4) Col 4 (MANDATORY): Write the EXACT SAME pack size explicitly in EVERY ROW (e.g. `100 ml`, `250 ml`, `100 g` in {lang_full}).
+  5) Col 5: Realistic Indian market price in ₹ for THAT exact pack size, strictly increasing Row 1 -> Row 3.
+- Below table, 2 bullets: (1) Direct Rupee savings per that pack size (Medicine #1 vs #3); (2) Exact ml/g per 15L pump AND total for 1 Bigha (3 pumps = 45L).
+
+### 6. {rh['h6']}:
+(State clearly: 1 Bigha = 24 Gundha, 3 pumps of 15L = 45L water, plus mask, gloves, wind direction, washing hands.)
+
+LAST LINE ONLY (plain text, when not blocked):
+[YT_SEARCH: <Short Pure Name of Remedy 1 in {lang_full}> | <Short Pure Name of Remedy 2 in {lang_full}> | <Short Pure Name of Remedy 3 in {lang_full}>]"""
+
+    user_content = [{"type": "image_url", "image_url": {"url": f"data:{m};base64,{b}", "detail": "high"}} for m, b in scan_imgs]
+    user_content.append({"type": "text", "text": user_text})
+
+    resp = requests.post(
+        "https://api.openai.com/v1/chat/completions",
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
+        json={
+            "model": "gpt-4o-mini",
+            "messages": [
+                {"role": "system", "content": sys_msg},
+                {"role": "user", "content": user_content}
+            ],
+            "max_tokens": 4500,
+            "temperature": 0.2
+        },
+        timeout=65
+    )
+    if resp.status_code != 200:
+        return None, None, None, resp.json().get('error', {}).get('message', 'Unknown Error')
+
+    raw = resp.json()['choices'][0]['message']['content'].strip()
+    cleaned_raw = re.sub(r'^\*{0,2}\[GUARDRAIL_BLOCKED\]\*{0,2}\s*', '', raw).strip()
+    is_blocked = (not force_analyze) and bool(re.match(r'^\*{0,2}\[GUARDRAIL_BLOCKED\]', raw))
+    yt_kw = []
+    if not is_blocked:
+        cleaned_raw, yt_kw = extract_and_clean_yt_remedies(cleaned_raw, lang_code)
+    return is_blocked, cleaned_raw, yt_kw, None
+
+# ==========================================================
 # 🧪 NPK ખ્યાલ ડેટાબેઝ
 # ==========================================================
 NPK_PRIORITY = {
@@ -956,7 +1081,7 @@ def build_npk_advice(crop_name, sym, lang_code):
 for k, v in {
     'live_location': None, 'live_lat': None, 'live_lon': None, 'last_gps': None, 'gps_locked': False,
     'last_analysis_report': None, 'last_report_lang': None, 'last_analysis_weather': None,
-    'last_yt_keywords': [], 'last_scanned_photos': [], 'last_is_blocked': False,
+    'last_yt_keywords': [], 'last_scanned_photos': [], 'last_scan_imgs': [], 'last_is_blocked': False,
     'last_audio_b64': None, 'last_audio_lang': None, 'last_audio_err': None,
     'just_scanned': False, 'soil_moisture_result': None, 'seed_coating_html': None,
     'booster_result': None, 'npk_result': None, 'active_lang_code': target_lang_code
@@ -1047,7 +1172,7 @@ st.markdown("</div>", unsafe_allow_html=True)
 # --- 📸 ફોટો અપલોડ (AI રોગ નિદાન) ---
 st.markdown(f"<div class='custom-card'><div class='section-title'>{ui['photo']}</div>", unsafe_allow_html=True)
 st.info(ui['help'])
-uploaded_files = st.file_uploader(ui['btn_up'], type=["jpg", "jpeg", "png"], accept_multiple_files=True, label_visibility="collapsed")
+uploaded_files = st.file_uploader(ui['btn_up'], type=["jpg", "jpeg", "png", "webp"], accept_multiple_files=True, label_visibility="collapsed")
 st.markdown("</div>", unsafe_allow_html=True)
 
 if uploaded_files:
@@ -1066,126 +1191,33 @@ if uploaded_files:
         image_preview.empty()
         scanner_placeholder = st.empty()
         f0 = uploaded_files[0]
-        m_p, b64_p = prepare_img_b64(f0.getvalue(), max_side=720, quality=80)
+        m_p, b64_p = prepare_img_b64(f0.getvalue(), f0.name, max_side=720, quality=80)
         scanner_placeholder.markdown(f"<div class='custom-card' style='text-align:center;'><div class='section-title'>{ui['scan_msg']}</div><div class='scanner-container' style='max-width:400px;margin:0 auto;'><img src='data:{m_p};base64,{b64_p}' class='scanner-img'/><div class='scanner-line'></div></div></div>", unsafe_allow_html=True)
 
         w_pack = resolve_coords_and_weather(st.session_state.live_location, st.session_state.live_lat, st.session_state.live_lon)
-        glossary_rule = get_farmer_glossary_rule(target_lang_code)
-
-        smart_prompt = f"""
-        CRITICAL INSTRUCTION: You are an Expert Indian Natural Farming & Agriculture Scientist participating in a District-Level Science Fair Demonstration.
-
-        {glossary_rule}
-
-        SMART LEAF-FOCUSED VALIDATION RULE (AVOID FALSE REJECTIONS — READ VERY CAREFULLY):
-        1. ALWAYS ALLOW AND ANALYZE if ANY real crop, plant, leaf, foliage, seedling, stem with leaves, pod, or fruit is visible ANYWHERE in ANY of the uploaded images — EVEN IF:
-           - A farmer's hand or fingers are holding the leaf/plant (IGNORE the hand/fingers completely and focus ONLY on the leaf/plant!).
-           - The background or edges are blurry farm soil, field, grass, floor, table, wall, or sky (IGNORE the blurry background and analyze the visible leaf/plant portion!).
-           - The leaf is heavily diseased, yellow, brown, dried, spotted, curled, or pest-damaged (that is why the farmer uploaded it!).
-           - The image is slightly soft/out-of-focus around the edges as long as a leaf or plant part is recognizable.
-        2. ONLY REJECT (start with `[GUARDRAIL_BLOCKED]` on line 1, output NO diagnosis/remedies/medicines/[YT_SEARCH:]) when you are 100% CERTAIN there is ZERO real plant/crop/leaf anywhere in ANY of the images — specifically ONLY if the ENTIRE image is:
-           - ONLY a human face/hand/body with ZERO plant/leaf present.
-           - ONLY a bare cut wooden log/furniture/stump with ZERO leaves or green/crop plant parts.
-           - ONLY a mobile/computer screen, screenshot, document, cartoon, toy, vehicle, or unrelated non-plant object with ZERO real leaves/plants.
-           When rejected, politely explain in {target_lang_full} ({t_script}) and ask for a photo showing the crop/plant leaves.
-        3. GOLDEN RULE: When in doubt, if ANY leaf or plant tissue is visible, DO NOT BLOCK — focus strictly on the visible leaf/plant part and give the full report!
-
-        WHEN A LEAF / PLANT IS VISIBLE:
-        Focus directly on the visible leaf/plant portion across ALL uploaded images together. Write 100% purely in **{target_lang_full}** using **{t_script} ONLY** (translate any English template headings below into {target_lang_full} if not English).
-
-        ### 1. {rep_h['h1']}:
-        - State Crop/Plant Name, Exact Disease/Pest/Deficiency Name, Category (Fungal/Bacterial/Viral/Sucking Pest/Chewing Pest/Nutrient Deficiency), visible leaf symptoms, estimated damage %, early action warning, and PMFBY note ONLY if farm crop damage >= 80%.
-
-        ### 2. {rep_h['h2']}:
-        Give **3 BEST, PRACTICAL, LOW-COST natural/organic remedies** matched scientifically to Section 1 (prioritize farm-available homemade solutions like 7-10 day Sour Buttermilk, Neemastra, Brahmastra, Agniastra, Sunthastra, Dashparni Ark, Garlic-Chilli Extract, Cow Urine+Turmeric+Asafoetida, Jeevamrut; include affordable bio-inputs like Trichoderma viride, Pseudomonas, Neem Oil only when suited and ALWAYS explain them in simple brackets in {target_lang_full}).
-        - **STRICT: DO NOT write any Rupee (₹) cost estimate for natural remedies in Section 2!**
-        - **MANDATORY NAMING RULE:** ALWAYS write the ACTUAL SPECIFIC NAME of each natural remedy in the `####` heading after `—` AND in the first bullet (`{rep_h['r_name']}`), strictly in {target_lang_full}:
-
-        #### {rep_h['r1']} — <EXACT NATURAL REMEDY 1 NAME IN {target_lang_full} (simple bracket explanation if bio-input)>
-        - **{rep_h['r_name']}:** <Exact Name of Remedy 1>
-        - **{rep_h['r_ing']}:** <Exact ingredients & quantities in pure simple farmer words>
-        - **{rep_h['r_prep']}:** <Clear 3-4 step-by-step preparation/mixing method in text>
-        - **{rep_h['r_pump']}:** <Exact dose for 15L pump or 1L home bottle>
-        - **{rep_h['r_bigha']}:** <Exact total quantity for 1 Bigha = 3 pumps = 45L water>
-        - **{rep_h['r_spray']}:** <Cloth filtering, upper/lower leaf coverage, morning/evening timing, repeat interval>
-
-        #### {rep_h['r2']} — <EXACT NATURAL REMEDY 2 NAME IN {target_lang_full}>
-        - **{rep_h['r_name']}:** <Exact Name of Remedy 2>
-        - **{rep_h['r_ing']}:** ...
-        - **{rep_h['r_prep']}:** ...
-        - **{rep_h['r_pump']}:** ...
-        - **{rep_h['r_bigha']}:** ...
-        - **{rep_h['r_spray']}:** ...
-
-        #### {rep_h['r3']} — <EXACT NATURAL REMEDY 3 NAME IN {target_lang_full}>
-        - **{rep_h['r_name']}:** <Exact Name of Remedy 3>
-        - **{rep_h['r_ing']}:** ...
-        - **{rep_h['r_prep']}:** ...
-        - **{rep_h['r_pump']}:** ...
-        - **{rep_h['r_bigha']}:** ...
-        - **{rep_h['r_spray']}:** ...
-
-        ### 3. {rep_h['h3']} ({st.session_state.live_location}):
-        ({w_pack['summary']} Explain rain probability, humidity %, temperature/wind, and best spray window in {target_lang_full}.)
-
-        ### 4. {rep_h['h4']}:
-        Check visible N/P/K deficiency signs (visual estimate, not lab test). Compare with Section 2 remedies: if already covered (e.g. Jeevamrut/Panchagavya/cow urine), DO NOT repeat—reassure farmer; if NOT covered, suggest 1 distinct organic nutrient remedy (with name, preparation, 15L pump & 1-Bigha dose, NO cost); if none, state no extra fertilizer needed.
-
-        ### 5. {rep_h['h5']}:
-        (ACTUAL MARKET CHEMICAL PESTICIDES/FUNGICIDES/INSECTICIDES ONLY — NO NPK FERTILIZERS)
-        - 1-line note: prioritize Section 2 natural remedies first; use chemical ONLY in severe emergency.
-        - Bold line above table: **{rep_h['tech_lbl']}:** <Active molecule & Liquid EC/SC/SL preferred> | **{rep_h['pack_lbl']}:** <EXACT SAME pack size for all 3 rows, e.g. 100 ml / 250 ml / 100 g>
-        - Output a 5-column Markdown table: {rep_h['t_cols']}
-          1) Col 1: `1`, `2`, `3` sorted LOWEST PRICE FIRST.
-          2) Col 2: 3 DIFFERENT REAL Indian commercial brand names with THAT EXACT technical content.
-          3) Col 3: 3 DIFFERENT real agrochemical companies matching Col 2.
-          4) Col 4 (MANDATORY): Write the EXACT SAME pack size explicitly in EVERY ROW (e.g. `100 ml`, `250 ml`, `100 g` in {target_lang_full}).
-          5) Col 5: Realistic Indian market price in ₹ for THAT exact pack size, strictly increasing Row 1 -> Row 3.
-        - Below table, 2 bullets: (1) Direct Rupee savings per that pack size (Medicine #1 vs #3); (2) Exact ml/g per 15L pump AND total for 1 Bigha (3 pumps = 45L).
-
-        ### 6. {rep_h['h6']}:
-        (State clearly: 1 Bigha = 24 Gundha, 3 pumps of 15L = 45L water, plus mask, gloves, wind direction, washing hands.)
-
-        VERIFY 100% OF TEXT IS IN {target_lang_full} ({t_script}) WITH ZERO OTHER REGIONAL SCRIPT WORDS.
-        LAST LINE ONLY (plain text, when not blocked):
-        [YT_SEARCH: <Short Pure Name of Remedy 1 in {target_lang_full}> | <Short Pure Name of Remedy 2 in {target_lang_full}> | <Short Pure Name of Remedy 3 in {target_lang_full}>]
-        """
-
-        parts = [{"type": "text", "text": smart_prompt}]
-        pdf_photos = []
+        scan_imgs, pdf_photos = [], []
         for f in uploaded_files:
             rb = f.getvalue()
-            scan_mime, scan_b64 = prepare_img_b64(rb, max_side=1024, quality=85)
-            parts.append({"type": "image_url", "image_url": {"url": f"data:{scan_mime};base64,{scan_b64}", "detail": "high"}})
+            scan_imgs.append(prepare_img_b64(rb, f.name, max_side=1024, quality=86))
             if len(pdf_photos) < 4:
-                pdf_photos.append(prepare_img_b64(rb, max_side=720, quality=78))
+                pdf_photos.append(prepare_img_b64(rb, f.name, max_side=720, quality=78))
 
         try:
-            resp = requests.post(
-                "https://api.openai.com/v1/chat/completions",
-                headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
-                json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": parts}], "max_tokens": 4500, "temperature": 0.2},
-                timeout=65
-            )
+            blocked, txt, yt_kw, err_msg = run_crop_ai_scan(scan_imgs, w_pack, target_lang_code, force_analyze=False)
             scanner_placeholder.empty()
-            if resp.status_code == 200:
-                raw = resp.json()['choices'][0]['message']['content'].strip()
-                blocked = raw.startswith("[GUARDRAIL_BLOCKED]")
-                txt = re.sub(r'^\[GUARDRAIL_BLOCKED\]\s*', '', raw).strip()
-                yt_kw = []
-                if not blocked:
-                    txt, yt_kw = extract_and_clean_yt_remedies(txt, target_lang_code)
+            if err_msg:
+                st.error(f"⚠️ OpenAI Error: {err_msg}")
+            else:
                 st.session_state.last_is_blocked = blocked
                 st.session_state.last_analysis_report = txt
                 st.session_state.last_report_lang = target_lang_code
                 st.session_state.last_analysis_weather = w_pack
                 st.session_state.last_yt_keywords = yt_kw
-                st.session_state.last_scanned_photos = [] if blocked else pdf_photos
+                st.session_state.last_scan_imgs = scan_imgs
+                st.session_state.last_scanned_photos = pdf_photos
                 st.session_state.last_audio_b64 = st.session_state.last_audio_lang = st.session_state.last_audio_err = None
-                st.session_state.just_scanned = True
+                st.session_state.just_scanned = not blocked
                 st.session_state.soil_moisture_result = None
-            else:
-                st.error(f"⚠️ OpenAI Error: {resp.json().get('error', {}).get('message', 'Unknown')}")
         except Exception as e:
             scanner_placeholder.empty()
             st.error(f"⚠️ Connection Error: {e}")
@@ -1214,6 +1246,23 @@ if st.session_state.last_analysis_report:
 
     if is_blocked:
         st.warning(text_response)
+        if st.session_state.last_scan_imgs:
+            if st.button(ui["force_scan_btn"], key="btn_force_scan"):
+                with st.spinner(ui["scan_msg"]):
+                    try:
+                        _, f_txt, f_yt, f_err = run_crop_ai_scan(st.session_state.last_scan_imgs, w_pack, target_lang_code, force_analyze=True)
+                        if f_err:
+                            st.error(f"⚠️ OpenAI Error: {f_err}")
+                        else:
+                            st.session_state.last_is_blocked = False
+                            st.session_state.last_analysis_report = f_txt
+                            st.session_state.last_report_lang = target_lang_code
+                            st.session_state.last_yt_keywords = f_yt or []
+                            st.session_state.last_audio_b64 = st.session_state.last_audio_lang = st.session_state.last_audio_err = None
+                            st.session_state.just_scanned = True
+                            st.rerun()
+                    except Exception as e:
+                        st.error(f"⚠️ Connection Error: {e}")
         st.markdown("</div>", unsafe_allow_html=True)
     else:
         clean_txt = re.sub(r'<[^>]+>', '', text_response).strip()
@@ -1266,7 +1315,7 @@ if st.session_state.last_analysis_report:
             sv = w_pack.get("sat_soil_pct")
             if sv is not None:
                 st.info(f"🛰️ ~{sv}%")
-            soil_pic = st.file_uploader(ui['soil_up'], type=["jpg", "jpeg", "png"], key="post_report_soil_photo")
+            soil_pic = st.file_uploader(ui['soil_up'], type=["jpg", "jpeg", "png", "webp"], key="post_report_soil_photo")
             if soil_pic is not None:
                 st.image(soil_pic, use_container_width=True)
             if st.button(ui['soil_btn'], key="btn_check_soil"):
@@ -1274,7 +1323,7 @@ if st.session_state.last_analysis_report:
                     sp = f"You are an Expert Agriculture Scientist.\n{get_farmer_glossary_rule(target_lang_code)}\nLocation: {st.session_state.live_location}\nWeather: {w_pack.get('summary','N/A')}\nSatellite soil moisture (0-1cm): {sv if sv is not None else 'N/A'}%\nSoil photo attached: {'Yes' if soil_pic else 'No'}\nWrite 100% in {target_lang_full} ({t_script}). Explain estimated soil moisture (~75-88% accuracy when combining satellite + soil photo) and spray/irrigation timing advice."
                     sparts = [{"type": "text", "text": sp}]
                     if soil_pic is not None:
-                        sm, sb = prepare_img_b64(soil_pic.getvalue(), max_side=800, quality=80)
+                        sm, sb = prepare_img_b64(soil_pic.getvalue(), soil_pic.name, max_side=800, quality=80)
                         sparts.append({"type": "image_url", "image_url": {"url": f"data:{sm};base64,{sb}"}})
                     try:
                         sr = requests.post("https://api.openai.com/v1/chat/completions", headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}, json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": sparts}], "max_tokens": 900, "temperature": 0.3}, timeout=25)
@@ -1344,7 +1393,7 @@ with bc2:
 
 eff_age = f"{st.number_input('Days:', min_value=1, max_value=365, value=25, step=1, key='booster_custom_days')} days" if age_choice == age_opts[-1] else age_choice
 b_goal = st.selectbox(ui['booster_goal_lbl'], b_goals.get(target_lang_code, b_goals["en"]), key=f"b_goal_{target_lang_code}")
-b_pic = st.file_uploader(ui['booster_photo_lbl'], type=["jpg", "jpeg", "png"], key="booster_photo_uploader")
+b_pic = st.file_uploader(ui['booster_photo_lbl'], type=["jpg", "jpeg", "png", "webp"], key="booster_photo_uploader")
 if b_pic is not None:
     st.image(b_pic, use_container_width=True)
 
@@ -1360,7 +1409,7 @@ if st.button(ui['booster_btn'], key="btn_generate_booster"):
         """
         bparts = [{"type": "text", "text": bp}]
         if b_pic is not None:
-            bm, bb = prepare_img_b64(b_pic.getvalue(), max_side=800, quality=80)
+            bm, bb = prepare_img_b64(b_pic.getvalue(), b_pic.name, max_side=800, quality=80)
             bparts.append({"type": "image_url", "image_url": {"url": f"data:{bm};base64,{bb}"}})
         try:
             br = requests.post("https://api.openai.com/v1/chat/completions", headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}, json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": bparts}], "max_tokens": 1400, "temperature": 0.3}, timeout=30)
