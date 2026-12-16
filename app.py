@@ -7,7 +7,14 @@ import urllib.parse
 import re
 import os
 
-# GPS લાઈવ લોકેશન માટે લાઈબ્રેરી ચેક
+# ઓટોમેટિક GPS (અક્ષાંશ-રેખાંશ) ટ્રેકિંગ માટે streamlit-js-eval
+try:
+    from streamlit_js_eval import get_geolocation
+    HAS_JS_EVAL = True
+except ImportError:
+    HAS_JS_EVAL = False
+
+# મેન્યુઅલ GPS બટન માટે streamlit_geolocation
 try:
     from streamlit_geolocation import streamlit_geolocation
     HAS_GEOLOCATION = True
@@ -66,6 +73,7 @@ div.stButton > button:first-child:hover { transform: scale(1.02); }
 .npk-box { background: #e0f2f1; border-left: 5px solid #00695c; padding: 15px; border-radius: 12px; margin-top: 12px; line-height: 1.65; color: #1b262c; }
 .seed-box { background: #f9fbe7; border-left: 5px solid #558b2f; padding: 16px; border-radius: 12px; margin-top: 14px; line-height: 1.65; color: #1b262c; }
 .disclaimer-box { background: #fff8e1; border-left: 5px solid #f57c00; padding: 13px 15px; border-radius: 12px; margin-top: 16px; font-size: 13.5px; color: #4e342e; line-height: 1.55; }
+.gps-coords-pill { background: #e8f5e9; border: 1px solid #81c784; color: #1b5e20; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-top: -6px; margin-bottom: 10px; }
 
 /* રાસાયણિક દવા ભાવ + પેક સાઈઝ સરખામણી ટેબલ */
 .stMarkdown table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
@@ -165,7 +173,7 @@ tts_greeting_map = {
     "pa": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਕਿਸਾਨ ਵੀਰੋ। ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਇਸ ਤਰ੍ਹਾਂ ਹੈ।"
 }
 
-# 🌟 રિપોર્ટના શીર્ષકો 🌟
+# 🌟 રિપોર્ટના શીર્ષકો અને પ્રાકૃતિક ઉપાયોના ફરજિયાત નામ ફોર્મેટ 🌟
 report_headings_by_lang = {
     "gu": {
         "h1": "પાક/છોડ, રોગની ઓળખ અને તીવ્રતા (%)",
@@ -174,7 +182,16 @@ report_headings_by_lang = {
         "h4": "પાન પરથી NPK ઊણપ ખ્યાલ (અલગ ખાતરની જરૂર છે કે નહીં?)",
         "h5": "રાસાયણિક દવાઓ (માત્ર કટોકટી વિકલ્પ — એક જ કન્ટેન્ટ, ૩ દવા, કંપની, પેક સાઈઝ અને ઓછાથી વધુ ભાવ)",
         "h6": "માપની ગણતરી અને સાવચેતી (૧ વીઘા = ૨૪ ગુંઠા)",
-        "t_cols": "| ક્રમ | દવાનું નામ | કંપનીનું નામ | પેક સાઈઝ (ml/ગ્રામ) | અંદાજિત ભાવ (₹) |"
+        "t_cols": "| ક્રમ | દવાનું નામ | કંપનીનું નામ | પેક સાઈઝ (ml/ગ્રામ) | અંદાજિત ભાવ (₹) |",
+        "r1": "૧. મુખ્ય સૌથી અસરકારક ઉપાય",
+        "r2": "૨. શક્તિશાળી સહાયક ઉપાય",
+        "r3": "૩. રોગપ્રતિકારક અને નિવારણ ઉપાય",
+        "r_name": "પ્રાકૃતિક ઉપાયનું નામ",
+        "r_ing": "જરૂરી સામગ્રી",
+        "r_prep": "બનાવવાની અને તૈયાર કરવાની સંપૂર્ણ રીત",
+        "r_pump": "૧૫ લિટર પંપમાં ચોક્કસ માપ",
+        "r_bigha": "૧ વીઘા (૨૪ ગુંઠા = ૩ પંપ = ૪૫ લિટર પાણી) માટે કુલ માપ",
+        "r_spray": "છંટકાવ/ઉપયોગની રીત અને ગાળો"
     },
     "hi": {
         "h1": "फसल/पौधे, रोग की पहचान और तीव्रता (%)",
@@ -183,7 +200,16 @@ report_headings_by_lang = {
         "h4": "पत्ते से NPK कमी की समझ (क्या अलग खाद की आवश्यकता है?)",
         "h5": "रासायनिक दवाएं (केवल आपातकालीन विकल्प — एक ही कंटेंट, 3 दवाएं, कंपनी, पैक साइज और कम से अधिक भाव)",
         "h6": "माप की गणना और सावधानियां (1 बीघा = 24 गुंठा)",
-        "t_cols": "| क्रम | दवा का नाम | कंपनी का नाम | पैक साइज (ml/ग्राम) | अनुमानित भाव (₹) |"
+        "t_cols": "| क्रम | दवा का नाम | कंपनी का नाम | पैक साइज (ml/ग्राम) | अनुमानित भाव (₹) |",
+        "r1": "1. मुख्य सबसे असरदार उपाय",
+        "r2": "2. शक्तिशाली सहायक उपाय",
+        "r3": "3. रोग प्रतिरोधक और निवारण उपाय",
+        "r_name": "प्राकृतिक उपाय का नाम",
+        "r_ing": "आवश्यक सामग्री",
+        "r_prep": "बनाने और तैयार करने की पूरी विधि",
+        "r_pump": "15 लीटर पंप में सटीक माप",
+        "r_bigha": "1 बीघा (24 गुंठा = 3 पंप = 45 लीटर पानी) के लिए कुल माप",
+        "r_spray": "छिड़काव/उपयोग की विधि और अंतराल"
     },
     "en": {
         "h1": "Crop/Plant, Disease Identification & Severity (%)",
@@ -192,7 +218,16 @@ report_headings_by_lang = {
         "h4": "Leaf NPK Deficiency Insight (Is Extra Fertilizer Needed?)",
         "h5": "Chemical Medicines (Emergency Fallback Only — Same Content, 3 Medicines, Companies, Pack Size & Low-to-High Price)",
         "h6": "Measurement Calculation & Safety Precautions (1 Bigha = 24 Gundha)",
-        "t_cols": "| No. | Medicine Name | Company Name | Pack Size (ml/g) | Est. Price (₹) |"
+        "t_cols": "| No. | Medicine Name | Company Name | Pack Size (ml/g) | Est. Price (₹) |",
+        "r1": "1. Primary Most Effective Remedy",
+        "r2": "2. Strong Supporting Remedy",
+        "r3": "3. Immunity & Preventive Remedy",
+        "r_name": "Natural Remedy Name",
+        "r_ing": "Required Ingredients",
+        "r_prep": "Complete Step-by-Step Preparation Method",
+        "r_pump": "Exact Dose per 15-Liter Pump",
+        "r_bigha": "Total Quantity for 1 Bigha (24 Gundha = 3 Pumps = 45L Water)",
+        "r_spray": "Spraying/Application Method & Interval"
     }
 }
 rep_h = report_headings_by_lang.get(target_lang_code, report_headings_by_lang["en"])
@@ -211,8 +246,10 @@ ui_dict = {
         "guide_lbl": "👨‍🏫 માર્ગદર્શક શિક્ષક:",
         "guide_name": "ચેયુષભાઈ એન પટેલ",
         "loc": "📍 લાઈવ લોકેશન:",
-        "gps_hint": "📡 સાચું લાઈવ GPS લોકેશન મેળવવા બાજુના બટન પર ક્લિક કરો:",
-        "manual_loc_ph": "જો લોકેશનમાં ભૂલ હોય તો અહીં સુધારો:",
+        "gps_hint": "📡 સચોટ લાઈવ GPS (અક્ષાંશ-રેખાંશ) ટ્રેક કરવા બાજુના બટન પર ક્લિક કરો:",
+        "gps_coords_lbl": "🛰️ સચોટ GPS લોક — અક્ષાંશ (Lat):",
+        "gps_lon_lbl": "રેખાંશ (Lon):",
+        "manual_loc_ph": "જો લોકેશનમાં સુધારો કરવો હોય તો અહીં લખો:",
         "seed_title": "🌱 વાવણીની શરૂઆત: પ્રાકૃતિક બીજ કોટિંગ",
         "seed_sub": "પ્રાકૃતિક બીજ કોટિંગ અને તેની રીત — બિયારણને ફૂગ, મૂળનો સડો અને જમીનની જીવાતથી બચાવવા તથા મજબૂત ઉગાવા માટે પાક પસંદ કરો:",
         "seed_crop_lbl": "વાવણીનો પાક પસંદ કરો:",
@@ -267,7 +304,9 @@ ui_dict = {
         "guide_lbl": "👨‍🏫 मार्गदर्शक शिक्षक:",
         "guide_name": "चेयुषभाई एन पटेल",
         "loc": "📍 लाइव लोकेशन:",
-        "gps_hint": "📡 सटीक लाइव GPS लोकेशन के लिए बटन पर क्लिक करें:",
+        "gps_hint": "📡 सटीक लाइव GPS (अक्षांश-देशांतर) ट्रैक करने के लिए बटन पर क्लिक करें:",
+        "gps_coords_lbl": "🛰️ सटीक GPS लॉक — अक्षांश (Lat):",
+        "gps_lon_lbl": "देशांतर (Lon):",
         "manual_loc_ph": "यदि लोकेशन में सुधार करना हो तो यहाँ लिखें:",
         "seed_title": "🌱 बुवाई की शुरुआत: प्राकृतिक बीज कोटिंग",
         "seed_sub": "प्राकृतिक बीज कोटिंग और उसकी विधि — बीज को फफूंद, जड़ सड़न और मिट्टी के कीटों से बचाने व मजबूत अंकुरण के लिए फसल चुनें:",
@@ -323,7 +362,9 @@ ui_dict = {
         "guide_lbl": "👨‍🏫 Guide Teacher:",
         "guide_name": "Cheyushbhai N Patel",
         "loc": "📍 Live Location:",
-        "gps_hint": "📡 Tap the button to detect your exact live GPS location:",
+        "gps_hint": "📡 Tap the button to track exact live GPS coordinates (Lat/Lon):",
+        "gps_coords_lbl": "🛰️ Exact GPS Locked — Latitude:",
+        "gps_lon_lbl": "Longitude:",
         "manual_loc_ph": "Edit location manually if needed:",
         "seed_title": "🌱 Pre-Sowing: Natural Seed Coating",
         "seed_sub": "Natural seed coating and method — select your crop to protect seeds from soil fungus, root rot, and soil pests while boosting germination:",
@@ -788,35 +829,56 @@ def build_clean_yt_button_data(kw, lang_code):
     yt_url = f"https://www.youtube.com/results?search_query={urllib.parse.quote_plus(search_text)}"
     return label_text, yt_url
 
-# 🌟 લાઈવ લોકેશન અને હવામાન 🌟
+# 🌟 સચોટ લાઈવ GPS (અક્ષાંશ-રેખાંશ) → ગામ/તાલુકો/જિલ્લો અને હવામાન 🌟
 def get_location_from_coords(lat, lon):
+    """અક્ષાંશ-રેખાંશ પરથી સૌથી સચોટ ગામ/શહેર, તાલુકો અને જિલ્લો મેળવે છે."""
+    try:
+        res = requests.get(
+            f"https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lon}&format=json&addressdetails=1",
+            headers={"User-Agent": "AI-Krushi-Kavach-ScienceFair/2.0"},
+            timeout=5
+        ).json()
+        addr = res.get("address", {})
+        place = (
+            addr.get("village")
+            or addr.get("hamlet")
+            or addr.get("suburb")
+            or addr.get("town")
+            or addr.get("city")
+            or ""
+        )
+        district = addr.get("county") or addr.get("state_district") or ""
+        state = addr.get("state") or ""
+
+        parts = []
+        for p in (place, district, state):
+            p_clean = p.strip()
+            if p_clean and all(p_clean.lower() != x.lower() for x in parts):
+                parts.append(p_clean)
+        if parts:
+            return ", ".join(parts[:3])
+    except Exception:
+        pass
+
     try:
         res = requests.get(
             f"https://api.bigdatacloud.net/data/reverse-geocode-client?latitude={lat}&longitude={lon}&localityLanguage=en",
             timeout=4
         ).json()
-        city = res.get("city") or res.get("locality") or ""
+        locality = res.get("locality") or ""
+        city = res.get("city") or ""
         state = res.get("principalSubdivision") or ""
-        if city and state:
-            return f"{city}, {state}"
-        elif city:
-            return city
+        parts = []
+        for p in (locality, city, state):
+            p_clean = p.strip()
+            if p_clean and all(p_clean.lower() != x.lower() for x in parts):
+                parts.append(p_clean)
+        if parts:
+            return ", ".join(parts[:3])
     except Exception:
         pass
-    try:
-        res = requests.get(
-            f"https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lon}&format=json",
-            headers={"User-Agent": "AI-Krushi-Kavach-ScienceFair/1.0"},
-            timeout=4
-        ).json()
-        addr = res.get("address", {})
-        place = addr.get("village") or addr.get("town") or addr.get("city") or addr.get("county") or ""
-        state = addr.get("state") or ""
-        if place and state:
-            return f"{place}, {state}"
-    except Exception:
-        pass
-    return f"{lat:.4f}, {lon:.4f}"
+
+    return f"{lat:.5f}, {lon:.5f}"
 
 def get_auto_location():
     try:
@@ -834,7 +896,7 @@ def get_auto_location():
     return "Kheda, Gujarat"
 
 def resolve_coords_and_weather(location_text, lat=None, lon=None):
-    cache_key = f"{location_text}_{lat}_{lon}"
+    cache_key = f"{location_text}_{round(lat, 4) if lat is not None else None}_{round(lon, 4) if lon is not None else None}"
     if st.session_state.get("weather_cache_key") == cache_key and st.session_state.get("weather_cache_data"):
         return st.session_state["weather_cache_data"]
 
@@ -881,6 +943,7 @@ def resolve_coords_and_weather(location_text, lat=None, lon=None):
                     sat_soil_pct = round(min(max(avg_m3 * 100 * 1.8, 5.0), 95.0), 1)
 
             summary = (
+                f"GPS Coordinates ({lat:.5f}, {lon:.5f}): "
                 f"Today rain probability {today_rain}% (tomorrow {tomorrow_rain}%, 3-day max {max_rain}%), "
                 f"current air humidity {curr_humidity if curr_humidity is not None else 'N/A'}%, "
                 f"temperature {curr_temp if curr_temp is not None else 'N/A'}°C, "
@@ -1003,7 +1066,7 @@ def build_symptom_npk_advice(crop_name, symptom_choice, lang_code):
         remedies = "1. **જીવામૃત:** ૧૫ લિટર પંપમાં ૧ લિટર (૧ વીઘા = ૩ પંપમાં કુલ ૩ લિટર).\n2. **પંચગવ્ય:** ૧૫ લિટર પંપમાં ૨૫૦ મિલી."
     return f"**પાક:** {crop_name}\n\n**આ પાકમાં વધુ ધ્યાન રાખવા જેવું તત્વ:** **{top_elem}** — {crop_note}\n\n**{def_title}:** {def_reason}\n\n**પ્રાકૃતિક ઉપાયો (૧૫ લિટર પંપ અને ૧ વીઘા = ૨૪ ગુંઠા મુજબ):**\n{remedies}\n\n*નોંધ: આ લક્ષણો પરથી ઝડપી પ્રાથમિક ખ્યાલ છે; ચોક્કસ માટી પરીક્ષણ માટે કૃષિ નિષ્ણાત/કૃષિ વિજ્ઞાન કેન્દ્રનો સંપર્ક કરવો.*"
 
-# --- ખેડૂતની શુદ્ધ અને સરળ ભાષા માટે AI શબ્દાવલી નિયમ (ખોટા અનુવાદ અટકાવવા) ---
+# --- ખેડૂતની શુદ્ધ અને સરળ ભાષા માટે AI શબ્દાવલી નિયમ ---
 FARMER_GLOSSARY_RULE = """
 STRICT FARMER-FRIENDLY LANGUAGE & TERMINOLOGY ACCURACY GUARDRAIL (CRITICAL — ZERO MISTRANSLATIONS):
 - Write in clear, natural, everyday spoken farmer language in the target language so any rural farmer can understand immediately without confusion.
@@ -1026,7 +1089,8 @@ STRICT FARMER-FRIENDLY LANGUAGE & TERMINOLOGY ACCURACY GUARDRAIL (CRITICAL — Z
 
 # --- Session State ---
 for k, v in {
-    'live_location': None, 'live_lat': None, 'live_lon': None, 'last_gps': None,
+    'live_location': None, 'live_lat': None, 'live_lon': None,
+    'last_gps': None, 'gps_locked': False,
     'last_analysis_report': None, 'last_analysis_weather': None, 'last_yt_keywords': [],
     'last_is_blocked': False, 'last_audio_b64': None, 'last_audio_lang': None,
     'just_scanned': False, 'soil_moisture_result': None,
@@ -1035,9 +1099,48 @@ for k, v in {
     if k not in st.session_state:
         st.session_state[k] = get_auto_location() if k == 'live_location' else v
 
-# --- લાઈવ લોકેશન, ઓડિયો અને વિઝિટર કાર્ડ ---
+if "manual_loc_input" not in st.session_state:
+    st.session_state["manual_loc_input"] = st.session_state.live_location
+
+def apply_gps_coords(lat, lon):
+    """GPS માંથી આવેલા અક્ષાંશ-રેખાંશ સેવ કરીને સચોટ ગામ/શહેરનું નામ અપડેટ કરે છે."""
+    lat_r = round(float(lat), 5)
+    lon_r = round(float(lon), 5)
+    if st.session_state.last_gps != (lat_r, lon_r):
+        st.session_state.last_gps = (lat_r, lon_r)
+        st.session_state.live_lat = lat_r
+        st.session_state.live_lon = lon_r
+        st.session_state.gps_locked = True
+        detected_place = get_location_from_coords(lat_r, lon_r)
+        st.session_state.live_location = detected_place
+        st.session_state["manual_loc_input"] = detected_place
+
+def on_manual_loc_change():
+    """માત્ર જ્યારે યુઝર જાતે ટેક્સ્ટ બોક્સમાં લોકેશન બદલે ત્યારે જ અપડેટ થાય."""
+    new_val = st.session_state.get("manual_loc_input", "").strip()
+    if new_val and new_val != st.session_state.live_location:
+        st.session_state.live_location = new_val
+        st.session_state.live_lat = None
+        st.session_state.live_lon = None
+        st.session_state.gps_locked = False
+
+# --- લાઈવ GPS લોકેશન (ઓટો અક્ષાંશ-રેખાંશ + મેન્યુઅલ બટન), ઓડિયો અને વિઝિટર કાર્ડ ---
 st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
 
+# 1) પેજ ખૂલતાની સાથે જ ઓટોમેટિક GPS અક્ષાંશ-રેખાંશ ટ્રેક (જો streamlit-js-eval હોય)
+if HAS_JS_EVAL and not st.session_state.gps_locked:
+    try:
+        auto_gps = get_geolocation(component_key="auto_gps_tracker")
+        if isinstance(auto_gps, dict):
+            coords = auto_gps.get("coords") or {}
+            a_lat = coords.get("latitude")
+            a_lon = coords.get("longitude")
+            if a_lat is not None and a_lon is not None:
+                apply_gps_coords(a_lat, a_lon)
+    except Exception:
+        pass
+
+# 2) મેન્યુઅલ / રી-ટ્રેક GPS બટન
 if HAS_GEOLOCATION:
     col_gps_text, col_gps_btn = st.columns([4, 1])
     with col_gps_text:
@@ -1045,20 +1148,23 @@ if HAS_GEOLOCATION:
     with col_gps_btn:
         gps_data = streamlit_geolocation()
 
-    if gps_data and gps_data.get("latitude") and gps_data.get("longitude"):
-        lat, lon = gps_data["latitude"], gps_data["longitude"]
-        if st.session_state.last_gps != (lat, lon):
-            st.session_state.last_gps = (lat, lon)
-            st.session_state.live_lat = lat
-            st.session_state.live_lon = lon
-            st.session_state.live_location = get_location_from_coords(lat, lon)
+    if gps_data and gps_data.get("latitude") is not None and gps_data.get("longitude") is not None:
+        apply_gps_coords(gps_data["latitude"], gps_data["longitude"])
 
 st.success(f"{ui['loc']} **{st.session_state.live_location}**")
-manual_loc = st.text_input(ui['manual_loc_ph'], value=st.session_state.live_location, label_visibility="collapsed")
-if manual_loc != st.session_state.live_location:
-    st.session_state.live_location = manual_loc
-    st.session_state.live_lat = None
-    st.session_state.live_lon = None
+
+if st.session_state.live_lat is not None and st.session_state.live_lon is not None:
+    st.markdown(
+        f"<div class='gps-coords-pill'>{ui['gps_coords_lbl']} {st.session_state.live_lat:.5f} &nbsp;|&nbsp; {ui['gps_lon_lbl']} {st.session_state.live_lon:.5f}</div>",
+        unsafe_allow_html=True
+    )
+
+st.text_input(
+    ui['manual_loc_ph'],
+    key="manual_loc_input",
+    on_change=on_manual_loc_change,
+    label_visibility="collapsed"
+)
 
 voice_enabled = st.toggle(ui['audio'], value=True)
 
@@ -1175,18 +1281,36 @@ if uploaded_files:
         ### 2. {rep_h['h2']}:
         THIS IS THE MOST IMPORTANT SECTION — GIVE PRACTICAL, FARMER-FRIENDLY, PROVEN NATURAL REMEDIES THAT ARE GENUINELY MUCH CHEAPER AND MORE SUITABLE THAN CHEMICAL PESTICIDES!
         - Select **3 BEST, PRACTICAL, LOW-COST natural/organic remedies** specifically matched to the exact problem in Section 1:
-          • Prioritize **homemade farm-available solutions FIRST** (so the farmer doesn't have to buy costly bottles — e.g., **૭-૧૦ દિવસ જૂની ખાટી છાશ**, **નીમાસ્ત્ર**, **બ્રહ્માસ્ત્ર**, **અગ્નિઅસ્ત્ર**, **સુંઠાસ્ત્ર**, **દશપર્ણી અર્ક**, **લસણ-મરચા અર્ક**, **ગૌમૂત્ર + હળદર-હિંગ**, **જીવામૃત**).
-          • Include affordable bio-inputs (like **ટ્રાઇકોડર્મા વિરિડી**, **સ્યુડોમોનાસ**, **લીમડાનું તેલ**) ONLY when scientifically appropriate and ALWAYS cheaper than chemical sprays — AND immediately explain in simple brackets what that bio-input is and where to get it!
-        - Rank them clearly as **1. મુખ્ય સૌથી અસરકારક ઉપાય**, **2. શક્તિશાળી સહાયક ઉપાય**, and **3. રોગપ્રતિકારક અને નિવારણ ઉપાય**.
-        - **STRICT RULE: DO NOT write or estimate any Rupee (₹) cost for natural remedies in Section 2!** (Farmers already have buttermilk, cow dung, cow urine, neem leaves at home, so skip cost estimates completely in Section 2.)
-        - MANDATORY DETAILS UNDER EACH OF THE 3 REMEDIES (written clearly in plain farmer language):
-          • **જરૂરી સામગ્રી:** Exact list & quantities in pure, simple farmer words (no mistranslations!).
-          • **બનાવવાની અને તૈયાર કરવાની સંપૂર્ણ રીત:** Clear 3–4 practical steps so a farmer can prepare and mix it directly by reading this text.
-            - For homemade solutions (ખાટી છાશ, નીમાસ્ત્ર, બ્રહ્માસ્ત્ર, અગ્નિઅસ્ત્ર, સુંઠાસ્ત્ર, દશપર્ણી અર્ક, જીવામૃત): exact mixing/boiling/fermenting days and cloth filtering steps.
-            - For bio-inputs (ટ્રાઇકોડર્મા વિરિડી, સ્યુડોમોનાસ, લીમડાનું તેલ): clearly explain in brackets what it is, where it is available (કૃષિ કેન્દ્ર / એગ્રો), and step-by-step how to mix/multiply and apply it (never mix bio-fungicides with chemical fungicides).
-          • **૧૫ લિટર પંપમાં ચોક્કસ માપ** (and 1-liter spray bottle dose for home/garden plants).
-          • **૧ વીઘા (૨૪ ગુંઠા = ૩ પંપ = ૪૫ લિટર પાણી) માટે કુલ માપ**.
-          • **છંટકાવ/ઉપયોગની રીત અને ગાળો** (cotton cloth filtering, spraying upper & lower leaf surfaces, morning/evening timing, repeat interval).
+          • Prioritize **homemade farm-available solutions FIRST** (e.g., **૭–૧૦ દિવસ જૂની ખાટી છાશ**, **નીમાસ્ત્ર**, **બ્રહ્માસ્ત્ર**, **અગ્નિઅસ્ત્ર**, **સુંઠાસ્ત્ર**, **દશપર્ણી અર્ક**, **લસણ-મરચા અર્ક**, **ગૌમૂત્ર + હળદર-હિંગ દ્રાવણ**, **જીવામૃત**).
+          • Include affordable bio-inputs (like **ટ્રાઇકોડર્મા વિરિડી**, **સ્યુડોમોનાસ**, **લીમડાનું તેલ**) ONLY when scientifically appropriate and cheaper than chemical sprays — AND immediately explain in simple brackets what it is and where to get it.
+        - **STRICT RULE: DO NOT write or estimate any Rupee (₹) cost for natural remedies in Section 2!**
+        - **CRITICAL NON-NEGOTIABLE NAMING RULE (NEVER OMIT THE ACTUAL REMEDY NAME!):**
+          In ALL 3 remedies below, you MUST write the ACTUAL SPECIFIC NAME of the natural remedy directly in the `####` heading after `—` AND again in the first bullet (`{rep_h['r_name']}`). NEVER leave a heading with only `{rep_h['r1']}` or `{rep_h['r2']}` without naming the remedy!
+          Follow this EXACT template for all 3 remedies in {target_lang_name}:
+
+        #### {rep_h['r1']} — <WRITE EXACT SPECIFIC NATURAL REMEDY NAME HERE (plus simple bracket explanation if bio-input)>
+        - **{rep_h['r_name']}:** <Exact Name of Remedy 1>
+        - **{rep_h['r_ing']}:** <Exact list & quantities in pure simple farmer words>
+        - **{rep_h['r_prep']}:** <Clear 3–4 step-by-step preparation/mixing method in text>
+        - **{rep_h['r_pump']}:** <Exact dose for 15L pump or 1L home bottle>
+        - **{rep_h['r_bigha']}:** <Exact total quantity for 1 Bigha = 3 pumps = 45L water>
+        - **{rep_h['r_spray']}:** <Filtering with cloth, upper/lower leaf spraying, morning/evening timing, repeat interval>
+
+        #### {rep_h['r2']} — <WRITE EXACT SPECIFIC NATURAL REMEDY 2 NAME HERE (plus simple bracket explanation if bio-input)>
+        - **{rep_h['r_name']}:** <Exact Name of Remedy 2>
+        - **{rep_h['r_ing']}:** ...
+        - **{rep_h['r_prep']}:** ...
+        - **{rep_h['r_pump']}:** ...
+        - **{rep_h['r_bigha']}:** ...
+        - **{rep_h['r_spray']}:** ...
+
+        #### {rep_h['r3']} — <WRITE EXACT SPECIFIC NATURAL REMEDY 3 NAME HERE (plus simple bracket explanation if bio-input)>
+        - **{rep_h['r_name']}:** <Exact Name of Remedy 3>
+        - **{rep_h['r_ing']}:** ...
+        - **{rep_h['r_prep']}:** ...
+        - **{rep_h['r_pump']}:** ...
+        - **{rep_h['r_bigha']}:** ...
+        - **{rep_h['r_spray']}:** ...
 
         ### 3. {rep_h['h3']} ({st.session_state.live_location}):
         ({weather_details} Explain rain probability, humidity %, temperature/wind, and the exact best time window to spray the natural remedies from Section 2.)
@@ -1196,7 +1320,7 @@ if uploaded_files:
         - First, examine the leaf/plant photo for any preliminary signs of Nitrogen (N), Phosphorus (P), or Potash (K) deficiency (note briefly it is a visual estimate, not a lab soil test).
         - SECOND, compare against the natural remedies ALREADY recommended in Section 2:
           - CASE A (ALREADY COVERED BY SECTION 2): If any natural remedy in Section 2 (like Jeevamrut, Panchagavya, cow urine, sour buttermilk) ALREADY fulfills this deficiency, DO NOT repeat it! Reassure the farmer that Section 2 covers it too.
-          - CASE B (NOT COVERED BY SECTION 2): ONLY if Section 2 remedies do NOT cover the visible NPK deficiency, suggest 1 distinct non-overlapping organic nutrient remedy (with preparation steps, 15L pump, and 1-Bigha = 3 pumps = 45L measurement — NO rupee cost estimate).
+          - CASE B (NOT COVERED BY SECTION 2): ONLY if Section 2 remedies do NOT cover the visible NPK deficiency, suggest 1 distinct non-overlapping organic nutrient remedy (with exact name, preparation steps, 15L pump, and 1-Bigha = 3 pumps = 45L measurement — NO rupee cost estimate).
           - CASE C (NO CLEAR DEFICIENCY): State clearly that no separate fertilizer is required right now.
 
         ### 5. {rep_h['h5']}:
@@ -1332,10 +1456,15 @@ if st.session_state.last_analysis_report:
         st.markdown("---")
         st.markdown(f"<h4 style='text-align: center; color: #1b5e20;'>{ui['dash']}</h4>", unsafe_allow_html=True)
 
+        if st.session_state.live_lat is not None and st.session_state.live_lon is not None:
+            agro_map_url = f"https://www.google.com/maps/search/Agro+center/@{st.session_state.live_lat},{st.session_state.live_lon},14z"
+        else:
+            agro_map_url = f"https://www.google.com/maps/search/Agro+center+{urllib.parse.quote_plus(st.session_state.live_location)}"
+
         html_buttons = '<div class="action-container">'
         encoded_msg = urllib.parse.quote(whatsapp_msg)
         html_buttons += f'<div style="flex: 1 1 200px;"><a href="https://api.whatsapp.com/send?text={encoded_msg}" target="_blank" class="action-btn btn-wa" style="display:block; width:100%;">{ui["wa"]}</a><div class="wa-note">{ui["wa_note"]}</div></div>'
-        html_buttons += f'<a href="https://www.google.com/maps/search/Agro+center+near+me" target="_blank" class="action-btn btn-map">{ui["agro"]}</a>'
+        html_buttons += f'<a href="{agro_map_url}" target="_blank" class="action-btn btn-map">{ui["agro"]}</a>'
         html_buttons += f'<a href="tel:1551" class="action-btn btn-call">{ui["call"]}</a>'
         html_buttons += f'<a href="https://pmfby.gov.in/" target="_blank" class="action-btn btn-pm">{ui["pm"]}</a>'
         html_buttons += '</div>'
@@ -1530,6 +1659,7 @@ if st.button(ui['booster_btn'], key="btn_generate_booster"):
         {FARMER_GLOSSARY_RULE}
 
         STRICT RULE: Recommend ONLY 2 to 3 PRACTICAL, LOW-COST NATURAL / ORGANIC remedies (NO chemical fertilizers, NO chemical pesticides, and DO NOT show Rupee cost estimates for natural remedies).
+        MANDATORY: Clearly write the EXACT SPECIFIC NAME of every natural booster remedy in bold right at the start of each numbered item (e.g., **1. જીવામૃત**, **2. પંચગવ્ય**, **3. ખાટી છાશ અને ગૌમૂત્ર દ્રાવણ**).
 
         - Crop: {booster_crop}
         - Crop Age: {effective_crop_age}
@@ -1538,7 +1668,7 @@ if st.button(ui['booster_btn'], key="btn_generate_booster"):
 
         Include clearly:
         1. Growth stage needs for the selected crop and age ({effective_crop_age}).
-        2. ONLY 2 to 3 practical natural booster remedies — for EACH remedy, explain any scientific/bio name in simple brackets, include clear written preparation/mixing steps in pure farmer language, exact 15-liter pump and 1-Bigha (24 Gundha = 3 pumps = 45L water) measurements, and application method.
+        2. ONLY 2 to 3 practical natural booster remedies — for EACH remedy, state its exact name clearly in bold, explain any scientific/bio name in simple brackets, include clear written preparation/mixing steps in pure farmer language, exact 15-liter pump and 1-Bigha (24 Gundha = 3 pumps = 45L water) measurements, and application method.
         3. Weather/humidity/rain timing for spraying.
         4. Estimated potential benefit (~20–50%+ under favorable conditions, not a guaranteed number).
         5. Livestock and fodder safety note after application.
