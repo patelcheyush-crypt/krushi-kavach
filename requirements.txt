@@ -2,3 +2,4 @@ streamlit
 requests
 gtts
 streamlit-geolocation
+streamlit-js-eval
