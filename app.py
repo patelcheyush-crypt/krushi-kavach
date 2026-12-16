@@ -12,7 +12,7 @@ import html as html_lib
 from datetime import datetime
 
 try:
-    from PIL import Image
+    from PIL import Image, ImageOps
     HAS_PIL = True
 except ImportError:
     HAS_PIL = False
@@ -377,6 +377,23 @@ if not API_KEY:
     st.stop()
 
 # ==========================================================
+# 🖼️ ફોટો Auto-Rotate (EXIF ફિક્સ) અને હાઈ-ક્લેરિટી ઓપ્ટિમાઇઝર
+# ==========================================================
+def prepare_img_b64(raw_bytes, max_side=1024, quality=85):
+    """મોબાઇલ કેમેરાના આડા-અવળા ફોટા સીધા કરી સાફ JPEG બનાવે છે જેથી પાંદડા ચોકસાઈથી સ્કેન થાય."""
+    try:
+        if HAS_PIL:
+            img = Image.open(io.BytesIO(raw_bytes))
+            img = ImageOps.exif_transpose(img).convert("RGB")
+            img.thumbnail((max_side, max_side))
+            buf = io.BytesIO()
+            img.save(buf, format="JPEG", quality=quality)
+            return "image/jpeg", base64.b64encode(buf.getvalue()).decode("utf-8")
+    except Exception:
+        pass
+    return "image/jpeg", base64.b64encode(raw_bytes).decode("utf-8")
+
+# ==========================================================
 # 🌐 જે-તે ભાષા મુજબ શુદ્ધ ખેડૂત શબ્દાવલી નિયમ (ZERO LANGUAGE MIXING)
 # ==========================================================
 def get_farmer_glossary_rule(lang_code):
@@ -466,18 +483,6 @@ def translate_full_report(report_md, target_code):
 # ==========================================================
 # 📄 ફોટા સાથેનો પ્રોપર PDF જનરેટર (તમામ ૧૧ લિપિના ફોન્ટ સાથે)
 # ==========================================================
-def prepare_pdf_photo_b64(raw_bytes):
-    try:
-        if HAS_PIL:
-            img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
-            img.thumbnail((720, 720))
-            buf = io.BytesIO()
-            img.save(buf, format="JPEG", quality=78)
-            return "image/jpeg", base64.b64encode(buf.getvalue()).decode("utf-8")
-    except Exception:
-        pass
-    return "image/jpeg", base64.b64encode(raw_bytes).decode("utf-8")
-
 def format_inline_md(text):
     esc = html_lib.escape(text)
     esc = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', esc)
@@ -851,13 +856,16 @@ def resolve_coords_and_weather(location_text, lat=None, lon=None):
                 f"&hourly=soil_moisture_0_to_1cm&daily=precipitation_probability_max&timezone=auto&forecast_days=3",
                 timeout=6
             ).json()
-            rains = w.get("daily", {}).get("precipitation_probability_max", [0, 0, 0])
+            rains = w.get("daily", {}).get("precipitation_probability_max") or [0, 0, 0]
+            r0 = rains[0] if len(rains) > 0 else 0
+            r1 = rains[1] if len(rains) > 1 else 0
+            rmax = max(rains) if rains else 0
             curr = w.get("current", {})
             slist = [x for x in w.get("hourly", {}).get("soil_moisture_0_to_1cm", [])[:6] if x is not None]
             sat_pct = round(min(max((sum(slist)/len(slist))*180, 5.0), 95.0), 1) if slist else None
             out = {
                 "lat": lat, "lon": lon, "sat_soil_pct": sat_pct,
-                "summary": f"GPS ({lat:.5f}, {lon:.5f}): Today rain {rains[0]}% (tomorrow {rains[1]}%, 3-day max {max(rains)}%), humidity {curr.get('relative_humidity_2m','N/A')}%, temp {curr.get('temperature_2m','N/A')}°C, wind {curr.get('wind_speed_10m','N/A')} km/h."
+                "summary": f"GPS ({lat:.5f}, {lon:.5f}): Today rain {r0}% (tomorrow {r1}%, 3-day max {rmax}%), humidity {curr.get('relative_humidity_2m','N/A')}%, temp {curr.get('temperature_2m','N/A')}°C, wind {curr.get('wind_speed_10m','N/A')} km/h."
             }
     except Exception:
         pass
@@ -1058,8 +1066,7 @@ if uploaded_files:
         image_preview.empty()
         scanner_placeholder = st.empty()
         f0 = uploaded_files[0]
-        b64_p = base64.b64encode(f0.getvalue()).decode('utf-8')
-        m_p = "image/jpeg" if f0.name.lower().endswith(('jpg', 'jpeg')) else "image/png"
+        m_p, b64_p = prepare_img_b64(f0.getvalue(), max_side=720, quality=80)
         scanner_placeholder.markdown(f"<div class='custom-card' style='text-align:center;'><div class='section-title'>{ui['scan_msg']}</div><div class='scanner-container' style='max-width:400px;margin:0 auto;'><img src='data:{m_p};base64,{b64_p}' class='scanner-img'/><div class='scanner-line'></div></div></div>", unsafe_allow_html=True)
 
         w_pack = resolve_coords_and_weather(st.session_state.live_location, st.session_state.live_lat, st.session_state.live_lon)
@@ -1070,15 +1077,24 @@ if uploaded_files:
 
         {glossary_rule}
 
-        STRICT VALIDATION GUARDRAIL (CHECK FIRST):
-        The image MUST clearly show a living crop/plant WITH LEAVES.
-        REJECT (start with `[GUARDRAIL_BLOCKED]` on line 1, output NO diagnosis/remedies/medicines/[YT_SEARCH:]) if the image is bare wood/timber/stump without leaves, human skin/body, screen/screenshot, cartoon, toy, document, or non-plant object. Explain politely in {target_lang_full} ({t_script}) and ask for a clear photo of a crop/plant with leaves.
+        SMART LEAF-FOCUSED VALIDATION RULE (AVOID FALSE REJECTIONS — READ VERY CAREFULLY):
+        1. ALWAYS ALLOW AND ANALYZE if ANY real crop, plant, leaf, foliage, seedling, stem with leaves, pod, or fruit is visible ANYWHERE in ANY of the uploaded images — EVEN IF:
+           - A farmer's hand or fingers are holding the leaf/plant (IGNORE the hand/fingers completely and focus ONLY on the leaf/plant!).
+           - The background or edges are blurry farm soil, field, grass, floor, table, wall, or sky (IGNORE the blurry background and analyze the visible leaf/plant portion!).
+           - The leaf is heavily diseased, yellow, brown, dried, spotted, curled, or pest-damaged (that is why the farmer uploaded it!).
+           - The image is slightly soft/out-of-focus around the edges as long as a leaf or plant part is recognizable.
+        2. ONLY REJECT (start with `[GUARDRAIL_BLOCKED]` on line 1, output NO diagnosis/remedies/medicines/[YT_SEARCH:]) when you are 100% CERTAIN there is ZERO real plant/crop/leaf anywhere in ANY of the images — specifically ONLY if the ENTIRE image is:
+           - ONLY a human face/hand/body with ZERO plant/leaf present.
+           - ONLY a bare cut wooden log/furniture/stump with ZERO leaves or green/crop plant parts.
+           - ONLY a mobile/computer screen, screenshot, document, cartoon, toy, vehicle, or unrelated non-plant object with ZERO real leaves/plants.
+           When rejected, politely explain in {target_lang_full} ({t_script}) and ask for a photo showing the crop/plant leaves.
+        3. GOLDEN RULE: When in doubt, if ANY leaf or plant tissue is visible, DO NOT BLOCK — focus strictly on the visible leaf/plant part and give the full report!
 
-        ONLY IF valid plant WITH leaves:
-        Analyze ALL uploaded images together. Write 100% purely in **{target_lang_full}** using **{t_script} ONLY** (translate any English template headings below into {target_lang_full} if not English).
+        WHEN A LEAF / PLANT IS VISIBLE:
+        Focus directly on the visible leaf/plant portion across ALL uploaded images together. Write 100% purely in **{target_lang_full}** using **{t_script} ONLY** (translate any English template headings below into {target_lang_full} if not English).
 
         ### 1. {rep_h['h1']}:
-        - State Crop/Plant Name, Exact Disease/Pest/Deficiency Name, Category (Fungal/Bacterial/Viral/Sucking Pest/Chewing Pest/Nutrient Deficiency), visible symptoms, estimated damage %, early action warning, and PMFBY note ONLY if farm crop damage >= 80%.
+        - State Crop/Plant Name, Exact Disease/Pest/Deficiency Name, Category (Fungal/Bacterial/Viral/Sucking Pest/Chewing Pest/Nutrient Deficiency), visible leaf symptoms, estimated damage %, early action warning, and PMFBY note ONLY if farm crop damage >= 80%.
 
         ### 2. {rep_h['h2']}:
         Give **3 BEST, PRACTICAL, LOW-COST natural/organic remedies** matched scientifically to Section 1 (prioritize farm-available homemade solutions like 7-10 day Sour Buttermilk, Neemastra, Brahmastra, Agniastra, Sunthastra, Dashparni Ark, Garlic-Chilli Extract, Cow Urine+Turmeric+Asafoetida, Jeevamrut; include affordable bio-inputs like Trichoderma viride, Pseudomonas, Neem Oil only when suited and ALWAYS explain them in simple brackets in {target_lang_full}).
@@ -1139,10 +1155,10 @@ if uploaded_files:
         pdf_photos = []
         for f in uploaded_files:
             rb = f.getvalue()
-            mt = "image/jpeg" if f.name.lower().endswith(('jpg', 'jpeg')) else "image/png"
-            parts.append({"type": "image_url", "image_url": {"url": f"data:{mt};base64,{base64.b64encode(rb).decode('utf-8')}"}})
+            scan_mime, scan_b64 = prepare_img_b64(rb, max_side=1024, quality=85)
+            parts.append({"type": "image_url", "image_url": {"url": f"data:{scan_mime};base64,{scan_b64}", "detail": "high"}})
             if len(pdf_photos) < 4:
-                pdf_photos.append(prepare_pdf_photo_b64(rb))
+                pdf_photos.append(prepare_img_b64(rb, max_side=720, quality=78))
 
         try:
             resp = requests.post(
@@ -1258,8 +1274,8 @@ if st.session_state.last_analysis_report:
                     sp = f"You are an Expert Agriculture Scientist.\n{get_farmer_glossary_rule(target_lang_code)}\nLocation: {st.session_state.live_location}\nWeather: {w_pack.get('summary','N/A')}\nSatellite soil moisture (0-1cm): {sv if sv is not None else 'N/A'}%\nSoil photo attached: {'Yes' if soil_pic else 'No'}\nWrite 100% in {target_lang_full} ({t_script}). Explain estimated soil moisture (~75-88% accuracy when combining satellite + soil photo) and spray/irrigation timing advice."
                     sparts = [{"type": "text", "text": sp}]
                     if soil_pic is not None:
-                        sm = "image/jpeg" if soil_pic.name.lower().endswith(("jpg", "jpeg")) else "image/png"
-                        sparts.append({"type": "image_url", "image_url": {"url": f"data:{sm};base64,{base64.b64encode(soil_pic.getvalue()).decode('utf-8')}"}})
+                        sm, sb = prepare_img_b64(soil_pic.getvalue(), max_side=800, quality=80)
+                        sparts.append({"type": "image_url", "image_url": {"url": f"data:{sm};base64,{sb}"}})
                     try:
                         sr = requests.post("https://api.openai.com/v1/chat/completions", headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}, json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": sparts}], "max_tokens": 900, "temperature": 0.3}, timeout=25)
                         if sr.status_code == 200:
@@ -1344,8 +1360,8 @@ if st.button(ui['booster_btn'], key="btn_generate_booster"):
         """
         bparts = [{"type": "text", "text": bp}]
         if b_pic is not None:
-            bm = "image/jpeg" if b_pic.name.lower().endswith(("jpg", "jpeg")) else "image/png"
-            bparts.append({"type": "image_url", "image_url": {"url": f"data:{bm};base64,{base64.b64encode(b_pic.getvalue()).decode('utf-8')}"}})
+            bm, bb = prepare_img_b64(b_pic.getvalue(), max_side=800, quality=80)
+            bparts.append({"type": "image_url", "image_url": {"url": f"data:{bm};base64,{bb}"}})
         try:
             br = requests.post("https://api.openai.com/v1/chat/completions", headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}, json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": bparts}], "max_tokens": 1400, "temperature": 0.3}, timeout=30)
             if br.status_code == 200:
