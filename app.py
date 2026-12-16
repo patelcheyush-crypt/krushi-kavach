@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import requests
 import base64
 from gtts import gTTS
@@ -6,6 +7,15 @@ import io
 import urllib.parse
 import re
 import os
+import html as html_lib
+from datetime import datetime
+
+# PDF માટે અપલોડ કરેલા ફોટા હળવા કરવા Pillow
+try:
+    from PIL import Image
+    HAS_PIL = True
+except ImportError:
+    HAS_PIL = False
 
 # ઓટોમેટિક GPS (અક્ષાંશ-રેખાંશ) ટ્રેકિંગ માટે streamlit-js-eval
 try:
@@ -234,6 +244,8 @@ rep_h = report_headings_by_lang.get(target_lang_code, report_headings_by_lang["e
 
 ui_dict = {
     "gu": {
+        "app_brand": "🛡️ AI કૃષિ કવચ",
+        "app_tagline": "પ્રાકૃતિકની પહેલથી પાક, પ્રકૃતિ અને પૈસાનો રક્ષક",
         "school_name": "શ્રી ચિત્રાસર પ્રાથમિક શાળા",
         "school_addr": "મુ. ચિત્રાસર, તા. ખેડા, જી. ખેડા",
         "fair_title": "જિલ્લા કક્ષાનું વિજ્ઞાન, ગણિત અને પર્યાવરણ પ્રદર્શન : ૨૦૨૬-૨૭",
@@ -262,13 +274,20 @@ ui_dict = {
         "btn_scan": "🚀 વિશ્લેષણ કરો",
         "scan_msg": "🔍 AI સ્કેન કરી રહ્યું છે...",
         "yt_title": "🎥 સૂચવેલી પ્રાકૃતિક દવા બનાવવાની રીતના સીધા YouTube વિડિયો",
+        "pdf_sec_title": "📄 ફોટા સાથેનો સંપૂર્ણ PDF રિપોર્ટ (ડાઉનલોડ અને WhatsApp શેર)",
+        "pdf_dl_btn": "📄 ફોટા સાથેનો રિપોર્ટ PDF બનાવો",
+        "pdf_share_btn": "📲 ફોટા સાથેનો PDF WhatsApp માં શેર કરો",
+        "pdf_photo_lbl": "📸 ખેડૂતે અપલોડ કરેલો પાક/છોડનો ફોટો",
+        "pdf_making": "⏳ ફોટા સાથેનો PDF રિપોર્ટ તૈયાર થઈ રહ્યો છે...",
+        "pdf_done_dl": "✅ PDF રિપોર્ટ ડાઉનલોડ થઈ ગયો છે! હવે તમે તેને WhatsApp માં પણ શેર કરી શકો છો.",
+        "pdf_done_share": "✅ PDF શેર કરવા માટે તૈયાર છે!",
         "dash": "🛠️ ખેડૂત/ગાર્ડન હેલ્પલાઇન ડેશબોર્ડ",
-        "wa": "💬 WhatsApp માં શેર કરો",
-        "wa_note": "(નોંધ: ફોટો તમારે જાતે એટેચ કરવો પડશે)",
+        "wa": "💬 WhatsApp માં ટેક્સ્ટ શેર કરો",
+        "wa_note": "(ફોટા સાથે મોકલવા ઉપરનું PDF બટન વાપરો)",
         "agro": "📍 નજીકનો એગ્રો/નર્સરી સ્ટોર",
         "call": "📞 કિસાન કોલ સેન્ટર",
         "pm": "🌾 પાક વીમા યોજના",
-        "dl": "📄 રિપોર્ટ સેવ કરો",
+        "dl": "📝 સાદો ટેક્સ્ટ રિપોર્ટ (.txt) સેવ કરો",
         "audio": "🔊 ઓડિયો રિપોર્ટ સાંભળો",
         "visitors": "👁️ કુલ મુલાકાતીઓ:",
         "soil_q_title": "🌱 શું તમારે તમારી જમીનમાં રહેલો ભેજ (Soil Moisture) પણ જાણવો છે?",
@@ -292,6 +311,8 @@ ui_dict = {
         "ai_disclaimer_text": "અહીં આપેલા તમામ પરિણામો અને રિપોર્ટ એડવાન્સ આર્ટિફિશિયલ ઇન્ટેલિજન્સ (AI) ના ઉપયોગથી તૈયાર કરવામાં આવ્યા છે. આ ખેડૂતોને પ્રાથમિક માર્ગદર્શન અને સાચી દિશા આપવા માટે છે; વધુ ચોકસાઈ અને ગંભીર પરિસ્થિતિમાં સ્થાનિક કૃષિ નિષ્ણાત અથવા કૃષિ વિજ્ઞાન કેન્દ્ર (KVK) ની સલાહ અવશ્ય લેવી."
     },
     "hi": {
+        "app_brand": "🛡️ AI कृषि कवच",
+        "app_tagline": "प्राकृतिक पहल से फसल, प्रकृति और पैसों का रक्षक",
         "school_name": "श्री चित्रासर प्राथमिक शाला",
         "school_addr": "मु. चित्रासर, ता. खेड़ा, जिला खेड़ा",
         "fair_title": "जिला स्तरीय विज्ञान, गणित और पर्यावरण प्रदर्शनी : 2026-27",
@@ -320,13 +341,20 @@ ui_dict = {
         "btn_scan": "🚀 विश्लेषण करें",
         "scan_msg": "🔍 AI स्कैन कर रहा है...",
         "yt_title": "🎥 सुझाई गई प्राकृतिक दवा बनाने की विधि के सीधे YouTube वीडियो",
+        "pdf_sec_title": "📄 फोटो सहित संपूर्ण PDF रिपोर्ट (डाउनलोड और WhatsApp शेयर)",
+        "pdf_dl_btn": "📄 फोटो सहित रिपोर्ट PDF बनाएं",
+        "pdf_share_btn": "📲 फोटो सहित PDF WhatsApp पर शेयर करें",
+        "pdf_photo_lbl": "📸 किसान द्वारा अपलोड की गई फसल/पौधे की फोटो",
+        "pdf_making": "⏳ फोटो सहित PDF रिपोर्ट तैयार हो रही है...",
+        "pdf_done_dl": "✅ PDF रिपोर्ट डाउनलोड हो गई है! अब आप इसे WhatsApp पर भी शेयर कर सकते हैं।",
+        "pdf_done_share": "✅ PDF शेयर करने के लिए तैयार है!",
         "dash": "🛠️ किसान/गार्डन हेल्पलाइन डैशबोर्ड",
-        "wa": "💬 WhatsApp पर शेयर करें",
-        "wa_note": "(नोट: फोटो आपको खुद अटैच करना होगा)",
+        "wa": "💬 WhatsApp पर टेक्स्ट शेयर करें",
+        "wa_note": "(फोटो सहित भेजने के लिए ऊपर का PDF बटन उपयोग करें)",
         "agro": "📍 नजदीकी एग्रो/नर्सरी स्टोर",
         "call": "📞 किसान कॉल सेंटर",
         "pm": "🌾 फसल बीमा योजना",
-        "dl": "📄 रिपोर्ट सेव करें",
+        "dl": "📝 साधारण टेक्स्ट रिपोर्ट (.txt) सेव करें",
         "audio": "🔊 ऑडियो रिपोर्ट सुनें",
         "visitors": "👁️ कुल विज़िटर:",
         "soil_q_title": "🌱 क्या आप अपनी मिट्टी की नमी (Soil Moisture) भी जानना चाहते हैं?",
@@ -350,6 +378,8 @@ ui_dict = {
         "ai_disclaimer_text": "यहाँ दिए गए सभी परिणाम और रिपोर्ट एडवांस आर्टिफिशियल इंटेलिजेंस (AI) के उपयोग से तैयार किए गए हैं। यह प्रारंभिक मार्गदर्शन के लिए है; अधिक सटीकता और गंभीर स्थिति में स्थानीय कृषि विशेषज्ञ या कृषि विज्ञान केंद्र (KVK) की सलाह अवश्य लें।"
     },
     "en": {
+        "app_brand": "🛡️ AI Krushi Kavach",
+        "app_tagline": "Protecting Crops, Nature & Money Through Natural Farming",
         "school_name": "Shri Chitrasar Primary School",
         "school_addr": "Mo. Chitrasar, Tal. Kheda, Dist. Kheda",
         "fair_title": "District-Level Science, Mathematics & Environment Exhibition : 2026-27",
@@ -378,13 +408,20 @@ ui_dict = {
         "btn_scan": "🚀 Analyze Plant",
         "scan_msg": "🔍 AI is scanning...",
         "yt_title": "🎥 Direct YouTube Videos for Recommended Natural Remedies",
+        "pdf_sec_title": "📄 Complete PDF Report with Photo (Download & WhatsApp Share)",
+        "pdf_dl_btn": "📄 Generate PDF Report with Photo",
+        "pdf_share_btn": "📲 Share PDF Report on WhatsApp",
+        "pdf_photo_lbl": "📸 Uploaded Crop/Plant Photo",
+        "pdf_making": "⏳ Generating PDF report with photo...",
+        "pdf_done_dl": "✅ PDF report downloaded! You can now share it on WhatsApp.",
+        "pdf_done_share": "✅ PDF ready to share!",
         "dash": "🛠️ Farmer/Garden Helpline Dashboard",
-        "wa": "💬 Share on WhatsApp",
-        "wa_note": "(Note: Attach photo manually in WhatsApp)",
+        "wa": "💬 Share Text on WhatsApp",
+        "wa_note": "(Use the PDF button above to send with photo)",
         "agro": "📍 Nearby Agro/Nursery Store",
         "call": "📞 Kisan Call Center",
         "pm": "🌾 Crop Insurance (PMFBY)",
-        "dl": "📄 Save Report",
+        "dl": "📝 Save Plain Text Report (.txt)",
         "audio": "🔊 Listen to Audio Report",
         "visitors": "👁️ Total Visitors:",
         "soil_q_title": "🌱 Would you also like to check your Soil Moisture?",
@@ -416,6 +453,377 @@ def render_ai_disclaimer():
         <b>{ui['ai_disclaimer_title']}</b> {ui['ai_disclaimer_text']}
     </div>
     """, unsafe_allow_html=True)
+
+# ==========================================================
+# 📄 ફોટા સાથેનો પ્રોપર PDF રિપોર્ટ જનરેટર (ગુજરાતી/હિન્દી ૧૦૦% શુદ્ધ ફોન્ટ)
+# ==========================================================
+def prepare_pdf_photo_b64(raw_bytes):
+    """PDF ફાઇલ હળવી અને સાફ રહે તે માટે ફોટો ઓપ્ટિમાઇઝ કરે છે."""
+    try:
+        if HAS_PIL:
+            img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+            img.thumbnail((720, 720))
+            buf = io.BytesIO()
+            img.save(buf, format="JPEG", quality=78)
+            return "image/jpeg", base64.b64encode(buf.getvalue()).decode("utf-8")
+    except Exception:
+        pass
+    return "image/jpeg", base64.b64encode(raw_bytes).decode("utf-8")
+
+def format_inline_md(text):
+    escaped = html_lib.escape(text)
+    escaped = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', escaped)
+    escaped = re.sub(r'\*(.+?)\*', r'<em>\1</em>', escaped)
+    return escaped
+
+def markdown_report_to_pdf_html(md_text):
+    """રિપોર્ટના હેડિંગ, બુલેટ પોઇન્ટ અને ૫-કોલમ ટેબલને સ્વચ્છ HTML માં ફેરવે છે."""
+    lines = md_text.splitlines()
+    html_parts = []
+    i = 0
+    n = len(lines)
+
+    while i < n:
+        line = lines[i].strip()
+        if not line:
+            i += 1
+            continue
+
+        # Markdown Table
+        if line.startswith("|") and "|" in line[1:]:
+            table_lines = []
+            while i < n and lines[i].strip().startswith("|"):
+                table_lines.append(lines[i].strip())
+                i += 1
+            if len(table_lines) >= 2:
+                headers = [c.strip() for c in table_lines[0].strip("|").split("|")]
+                body_start = 2 if re.match(r'^[\|\s:\-]+$', table_lines[1]) else 1
+                tbl = ['<table class="pdf-table"><thead><tr>']
+                for h in headers:
+                    tbl.append(f'<th>{format_inline_md(h)}</th>')
+                tbl.append('</tr></thead><tbody>')
+                for r_line in table_lines[body_start:]:
+                    cells = [c.strip() for c in r_line.strip("|").split("|")]
+                    if not any(cells):
+                        continue
+                    tbl.append('<tr>')
+                    for c in cells:
+                        tbl.append(f'<td>{format_inline_md(c)}</td>')
+                    tbl.append('</tr>')
+                tbl.append('</tbody></table>')
+                html_parts.append("".join(tbl))
+            continue
+
+        # Headings
+        if line.startswith("#### "):
+            html_parts.append(f'<h4 class="pdf-h4">{format_inline_md(line[5:].strip())}</h4>')
+        elif line.startswith("### "):
+            html_parts.append(f'<h3 class="pdf-h3">{format_inline_md(line[4:].strip())}</h3>')
+        elif line.startswith("## "):
+            html_parts.append(f'<h3 class="pdf-h3">{format_inline_md(line[3:].strip())}</h3>')
+        elif line.startswith(("- ", "• ", "* ")):
+            html_parts.append(f'<div class="pdf-bullet">• {format_inline_md(line[2:].strip())}</div>')
+        elif re.match(r'^(\d+|[\u0AE6-\u0AEF]+|[\u0966-\u096F]+)[\.\)]\s+', line):
+            html_parts.append(f'<div class="pdf-bullet">{format_inline_md(line)}</div>')
+        else:
+            html_parts.append(f'<p class="pdf-p">{format_inline_md(line)}</p>')
+        i += 1
+
+    return "\n".join(html_parts)
+
+def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels):
+    """ખેડૂતના ફોટા + AI કૃષિ કવચ હેડર + સંપૂર્ણ રિપોર્ટ સાથેનો 1-ક્લિક PDF ડાઉનલોડ અને WhatsApp શેર વિજેટ."""
+    now_str = datetime.now().strftime("%d/%m/%Y • %I:%M %p")
+    loc_safe = html_lib.escape(location_text or "")
+    school_safe = html_lib.escape(ui_labels["school_name"])
+    venue_safe = html_lib.escape(ui_labels["venue"])
+    brand_safe = html_lib.escape(ui_labels["app_brand"])
+    tagline_safe = html_lib.escape(ui_labels["app_tagline"])
+    photo_lbl_safe = html_lib.escape(ui_labels["pdf_photo_lbl"])
+    disc_title_safe = html_lib.escape(ui_labels["ai_disclaimer_title"])
+    disc_text_safe = html_lib.escape(ui_labels["ai_disclaimer_text"])
+
+    photos_html = ""
+    if photos_list:
+        shown_photos = photos_list[:4]
+        img_tags = ""
+        max_w = "46%" if len(shown_photos) > 1 else "58%"
+        max_h = "155px" if len(shown_photos) > 1 else "195px"
+        for mime, b64_data in shown_photos:
+            img_tags += (
+                f'<img src="data:{mime};base64,{b64_data}" '
+                f'style="max-width:{max_w}; max-height:{max_h}; object-fit:contain; '
+                f'border-radius:8px; border:2px solid #81c784; background:#ffffff; padding:3px;" />'
+            )
+        photos_html = f"""
+        <div class="pdf-photo-box">
+            <div class="pdf-photo-title">{photo_lbl_safe}</div>
+            <div class="pdf-photo-grid">{img_tags}</div>
+        </div>
+        """
+
+    body_html = markdown_report_to_pdf_html(report_md)
+
+    pdf_doc_html = f"""
+    <div id="pdf-root" style="width:740px; background:#ffffff; color:#1b262c; font-family:'Noto Sans Gujarati','Noto Sans Devanagari','Noto Sans',Arial,sans-serif; padding:12px 16px; box-sizing:border-box;">
+        <style>
+            .pdf-header {{
+                background: linear-gradient(135deg, #1b5e20, #2e7d32);
+                color: #ffffff;
+                padding: 12px 16px;
+                border-radius: 12px;
+                text-align: center;
+                margin-bottom: 10px;
+                border: 2px solid #1b5e20;
+            }}
+            .pdf-brand {{ font-size: 24px; font-weight: 900; margin: 0; letter-spacing: 0.3px; }}
+            .pdf-tagline {{ font-size: 12px; color: #ffe082; font-weight: 700; margin: 3px 0 6px 0; }}
+            .pdf-meta {{
+                display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+                background: rgba(255,255,255,0.14); padding: 5px 10px; border-radius: 8px;
+                font-size: 11px; color: #ffffff; font-weight: 600;
+            }}
+            .pdf-photo-box {{
+                background: #f1f8e9; border: 1.5px solid #a5d6a7; border-radius: 10px;
+                padding: 8px 10px; margin-bottom: 10px; text-align: center;
+                page-break-inside: avoid; break-inside: avoid;
+            }}
+            .pdf-photo-title {{ font-size: 12px; font-weight: 800; color: #1b5e20; margin-bottom: 6px; }}
+            .pdf-photo-grid {{ display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }}
+            .pdf-h3 {{
+                color: #1b5e20; font-size: 14px; font-weight: 800;
+                margin: 10px 0 4px 0; padding: 4px 8px;
+                background: #e8f5e9; border-left: 4px solid #2e7d32; border-radius: 4px;
+                page-break-after: avoid; break-after: avoid;
+            }}
+            .pdf-h4 {{
+                color: #2e7d32; font-size: 13px; font-weight: 800;
+                margin: 8px 0 3px 0; padding-bottom: 2px; border-bottom: 1px dashed #c8e6c9;
+                page-break-after: avoid; break-after: avoid;
+            }}
+            .pdf-bullet {{ font-size: 11.8px; line-height: 1.48; margin: 2px 0 2px 8px; color: #212121; }}
+            .pdf-p {{ font-size: 11.8px; line-height: 1.48; margin: 3px 0; color: #212121; }}
+            .pdf-table {{
+                width: 100%; border-collapse: collapse; margin: 7px 0; font-size: 11.2px;
+                page-break-inside: avoid; break-inside: avoid;
+            }}
+            .pdf-table th {{
+                background: #2e7d32; color: #ffffff; padding: 6px 5px;
+                text-align: left; border: 1px solid #1b5e20; font-weight: 700;
+            }}
+            .pdf-table td {{
+                padding: 5px; border: 1px solid #cfd8dc; background: #ffffff; color: #212121;
+            }}
+            .pdf-table tr:nth-child(even) td {{ background: #f1f8e9; }}
+            .pdf-disclaimer {{
+                background: #fff8e1; border-left: 4px solid #f57c00; border-radius: 6px;
+                padding: 8px 10px; margin-top: 10px; font-size: 11px; line-height: 1.45; color: #4e342e;
+                page-break-inside: avoid; break-inside: avoid;
+            }}
+            .pdf-footer {{
+                text-align: center; font-size: 10.5px; color: #546e7a;
+                margin-top: 8px; padding-top: 6px; border-top: 1px dashed #b0bec5; font-weight: 600;
+            }}
+        </style>
+        <div class="pdf-header">
+            <div class="pdf-brand">{brand_safe}</div>
+            <div class="pdf-tagline">{tagline_safe}</div>
+            <div class="pdf-meta">
+                <span>🏫 {school_safe}</span>
+                <span>📍 {loc_safe}</span>
+                <span>📅 {now_str}</span>
+            </div>
+        </div>
+        {photos_html}
+        <div class="pdf-body">{body_html}</div>
+        <div class="pdf-disclaimer">
+            <strong>{disc_title_safe}</strong> {disc_text_safe}
+        </div>
+        <div class="pdf-footer">{brand_safe} • {school_safe} • {venue_safe}</div>
+    </div>
+    """
+
+    pdf_b64 = base64.b64encode(pdf_doc_html.encode("utf-8")).decode("ascii")
+    file_stamp = datetime.now().strftime("%Y%m%d_%H%M")
+    pdf_filename = f"AI_Krushi_Kavach_Report_{file_stamp}.pdf"
+
+    widget_template = """
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Noto+Sans+Gujarati:wght@400;700;800;900&display=swap" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+        <style>
+            * { box-sizing: border-box; }
+            body {
+                margin: 0; padding: 0; background: #ffffff;
+                font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', Arial, sans-serif;
+                overflow: hidden;
+            }
+            #ui-panel {
+                position: relative; z-index: 20; background: #f1f8e9;
+                border: 2px solid #4caf50; border-radius: 15px;
+                padding: 12px 14px; text-align: center; min-height: 148px;
+            }
+            .panel-title {
+                color: #1b5e20; font-size: 15px; font-weight: 800; margin-bottom: 10px;
+            }
+            .btn-row {
+                display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+            }
+            .pdf-btn {
+                flex: 1 1 220px; border: none; border-radius: 12px; padding: 12px 14px;
+                font-size: 14.5px; font-weight: 800; color: #ffffff; cursor: pointer;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.16); transition: 0.2s;
+                font-family: inherit;
+            }
+            .pdf-btn:hover { opacity: 0.93; transform: translateY(-1px); }
+            .pdf-btn:disabled { opacity: 0.65; cursor: wait; }
+            .btn-dl { background: linear-gradient(135deg, #d32f2f, #b71c1c); }
+            .btn-sh { background: linear-gradient(135deg, #25D366, #128C7E); }
+            #status-msg {
+                margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #1b5e20; min-height: 18px;
+            }
+            #pdf-stage {
+                position: absolute; top: 0; left: 0; z-index: 1; width: 740px; background: #ffffff;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="ui-panel">
+            <div class="panel-title">__TITLE__</div>
+            <div class="btn-row">
+                <button id="btn-dl" class="pdf-btn btn-dl" onclick="generatePDF('download')">__DL_BTN__</button>
+                <button id="btn-sh" class="pdf-btn btn-sh" onclick="generatePDF('share')">__SH_BTN__</button>
+            </div>
+            <div id="status-msg"></div>
+        </div>
+        <div id="pdf-stage"></div>
+
+        <script>
+            const PDF_B64 = "__PDF_B64__";
+            const PDF_FILENAME = "__PDF_FILENAME__";
+            const MSG_MAKING = "__MSG_MAKING__";
+            const MSG_DONE_DL = "__MSG_DONE_DL__";
+            const MSG_DONE_SH = "__MSG_DONE_SH__";
+            let cachedBlob = null;
+
+            function decodeUtf8Base64(b64) {
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                return new TextDecoder('utf-8').decode(bytes);
+            }
+
+            function triggerBlobDownload(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = PDF_FILENAME;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+            }
+
+            async function buildPdfBlob() {
+                if (cachedBlob) return cachedBlob;
+                if (typeof html2pdf === 'undefined') {
+                    throw new Error("PDF library loading");
+                }
+                const stage = document.getElementById('pdf-stage');
+                stage.innerHTML = decodeUtf8Base64(PDF_B64);
+
+                const imgs = Array.from(stage.querySelectorAll('img'));
+                await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => { img.onload = res; img.onerror = res; })));
+                if (document.fonts && document.fonts.ready) {
+                    try { await document.fonts.ready; } catch (e) {}
+                }
+
+                const target = stage.querySelector('#pdf-root') || stage;
+                const opt = {
+                    margin: [6, 6, 8, 6],
+                    filename: PDF_FILENAME,
+                    image: { type: 'jpeg', quality: 0.92 },
+                    html2canvas: { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff' },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['css', 'legacy'] }
+                };
+
+                const blob = await html2pdf().set(opt).from(target).outputPdf('blob');
+                stage.innerHTML = "";
+                cachedBlob = blob;
+                return blob;
+            }
+
+            async function generatePDF(mode) {
+                const dlBtn = document.getElementById('btn-dl');
+                const shBtn = document.getElementById('btn-sh');
+                const status = document.getElementById('status-msg');
+                dlBtn.disabled = true;
+                shBtn.disabled = true;
+                status.style.color = "#e65100";
+                status.textContent = MSG_MAKING;
+
+                try {
+                    const blob = await buildPdfBlob();
+                    if (mode === 'share') {
+                        const pdfFile = new File([blob], PDF_FILENAME, { type: 'application/pdf' });
+                        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                            try {
+                                await navigator.share({
+                                    title: 'AI કૃષિ કવચ - રિપોર્ટ',
+                                    text: 'AI કૃષિ કવચ - ફોટા સાથેનો પાક નિદાન રિપોર્ટ (PDF)',
+                                    files: [pdfFile]
+                                });
+                                status.style.color = "#1b5e20";
+                                status.textContent = MSG_DONE_SH;
+                                dlBtn.disabled = false;
+                                shBtn.disabled = false;
+                                return;
+                            } catch (shareErr) {
+                                if (shareErr && shareErr.name === 'AbortError') {
+                                    status.textContent = "";
+                                    dlBtn.disabled = false;
+                                    shBtn.disabled = false;
+                                    return;
+                                }
+                            }
+                        }
+                        triggerBlobDownload(blob);
+                        status.style.color = "#1b5e20";
+                        status.textContent = MSG_DONE_DL;
+                    } else {
+                        triggerBlobDownload(blob);
+                        status.style.color = "#1b5e20";
+                        status.textContent = MSG_DONE_DL;
+                    }
+                } catch (err) {
+                    status.style.color = "#c62828";
+                    status.textContent = "⚠️ PDF લોડ થઈ રહ્યું છે — ૨ સેકન્ડ પછી ફરી ક્લિક કરો.";
+                } finally {
+                    dlBtn.disabled = false;
+                    shBtn.disabled = false;
+                }
+            }
+        </script>
+    </body>
+    </html>
+    """
+
+    final_widget_html = (
+        widget_template
+        .replace("__TITLE__", html_lib.escape(ui_labels["pdf_sec_title"]))
+        .replace("__DL_BTN__", html_lib.escape(ui_labels["pdf_dl_btn"]))
+        .replace("__SH_BTN__", html_lib.escape(ui_labels["pdf_share_btn"]))
+        .replace("__PDF_B64__", pdf_b64)
+        .replace("__PDF_FILENAME__", pdf_filename)
+        .replace("__MSG_MAKING__", html_lib.escape(ui_labels["pdf_making"]))
+        .replace("__MSG_DONE_DL__", html_lib.escape(ui_labels["pdf_done_dl"]))
+        .replace("__MSG_DONE_SH__", html_lib.escape(ui_labels["pdf_done_share"]))
+    )
+    components.html(final_widget_html, height=168, scrolling=False)
 
 # --- વિજ્ઞાન મેળાની વિગતો ---
 st.markdown(f"""
@@ -1092,6 +1500,7 @@ for k, v in {
     'live_location': None, 'live_lat': None, 'live_lon': None,
     'last_gps': None, 'gps_locked': False,
     'last_analysis_report': None, 'last_analysis_weather': None, 'last_yt_keywords': [],
+    'last_scanned_photos': [],
     'last_is_blocked': False, 'last_audio_b64': None, 'last_audio_lang': None,
     'just_scanned': False, 'soil_moisture_result': None,
     'seed_coating_html': None, 'booster_result': None, 'npk_result': None
@@ -1127,7 +1536,6 @@ def on_manual_loc_change():
 # --- લાઈવ GPS લોકેશન (ઓટો અક્ષાંશ-રેખાંશ + મેન્યુઅલ બટન), ઓડિયો અને વિઝિટર કાર્ડ ---
 st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
 
-# 1) પેજ ખૂલતાની સાથે જ ઓટોમેટિક GPS અક્ષાંશ-રેખાંશ ટ્રેક (જો streamlit-js-eval હોય)
 if HAS_JS_EVAL and not st.session_state.gps_locked:
     try:
         auto_gps = get_geolocation(component_key="auto_gps_tracker")
@@ -1140,7 +1548,6 @@ if HAS_JS_EVAL and not st.session_state.gps_locked:
     except Exception:
         pass
 
-# 2) મેન્યુઅલ / રી-ટ્રેક GPS બટન
 if HAS_GEOLOCATION:
     col_gps_text, col_gps_btn = st.columns([4, 1])
     with col_gps_text:
@@ -1348,13 +1755,17 @@ if uploaded_files:
         """
 
         contents_parts = [{"type": "text", "text": smart_prompt}]
+        pdf_photos_prepared = []
         for file in uploaded_files:
-            b64_img = base64.b64encode(file.getvalue()).decode('utf-8')
+            raw_b = file.getvalue()
+            b64_img = base64.b64encode(raw_b).decode('utf-8')
             m_type = "image/jpeg" if file.name.lower().endswith(('jpg', 'jpeg')) else "image/png"
             contents_parts.append({
                 "type": "image_url",
                 "image_url": {"url": f"data:{m_type};base64,{b64_img}"}
             })
+            if len(pdf_photos_prepared) < 4:
+                pdf_photos_prepared.append(prepare_pdf_photo_b64(raw_b))
 
         data = {
             "model": "gpt-4o-mini",
@@ -1381,6 +1792,7 @@ if uploaded_files:
                 st.session_state.last_analysis_report = text_response
                 st.session_state.last_analysis_weather = weather_pack
                 st.session_state.last_yt_keywords = yt_keywords
+                st.session_state.last_scanned_photos = [] if is_blocked else pdf_photos_prepared
                 st.session_state.last_audio_b64 = None
                 st.session_state.last_audio_lang = None
                 st.session_state.just_scanned = True
@@ -1452,6 +1864,15 @@ if st.session_state.last_analysis_report:
                 yt_buttons_html += f'<a href="{yt_url}" target="_blank" class="action-btn btn-yt">▶️ {btn_label}</a>'
             yt_buttons_html += '</div>'
             st.markdown(yt_buttons_html, unsafe_allow_html=True)
+
+        # 📄 ફોટા સાથેનો સંપૂર્ણ PDF રિપોર્ટ (ડાઉનલોડ + WhatsApp શેર)
+        st.markdown("---")
+        render_photo_pdf_widget(
+            text_response,
+            st.session_state.last_scanned_photos,
+            st.session_state.live_location,
+            ui
+        )
 
         st.markdown("---")
         st.markdown(f"<h4 style='text-align: center; color: #1b5e20;'>{ui['dash']}</h4>", unsafe_allow_html=True)
