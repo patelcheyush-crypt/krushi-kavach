@@ -29,59 +29,287 @@ try:
 except ImportError:
     HAS_GEOLOCATION = False
 
-# --- પેજ સેટિંગ ---
+# --- પેજ સેટિંગ (Android APK ફ્રેન્ડલી) ---
 st.set_page_config(page_title="AI કૃષિ કવચ", page_icon="🛡️", layout="centered", initial_sidebar_state="collapsed")
 
-# --- CSS ---
+# --- પ્રીમિયમ એન્ડ્રોઇડ APK UI અને સેક્શન-વાઈઝ કલર થીમ CSS ---
 st.markdown("""
 <style>
-#MainMenu, footer, header {visibility: hidden;}
-.stApp { background-color: #f4f7f6; }
-.banner-container { width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 25px rgba(27,94,32,0.28); margin-top: -55px; margin-bottom: 18px; border: 3px solid #2e7d32; background: #1b5e20; }
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700;800;900&display=swap');
+
+#MainMenu, footer, header, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+.stApp {
+    background: linear-gradient(180deg, #dff5e3 0%, #f1f8e9 38%, #e8f5f3 72%, #f4f7f6 100%) !important;
+}
+
+.block-container {
+    padding-top: 0.75rem !important;
+    padding-bottom: 2rem !important;
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+    max-width: 740px !important;
+}
+
+/* પ્રીમિયમ ફ્રન્ટ-પેજ બેનર */
+.banner-container {
+    width: 100%; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 12px 30px rgba(27, 94, 32, 0.28);
+    margin-bottom: 16px; border: 3px solid #2e7d32; background: #1b5e20;
+}
 .banner-container img { width: 100%; display: block; object-fit: cover; }
-.banner-fallback { background: linear-gradient(135deg, #1b5e20, #2e7d32, #388e3c); padding: 28px 20px; border-radius: 20px; text-align: center; color: white; box-shadow: 0 6px 20px rgba(27,94,32,0.35); margin-top: -55px; margin-bottom: 18px; border: 2px solid #a5d6a7; }
-.banner-fallback h1 { font-size: clamp(28px, 6.5vw, 40px); font-weight: 900; margin: 0; color: #fff; }
-.banner-fallback p { font-size: clamp(14px, 3.2vw, 17px); margin: 6px 0 0 0; font-weight: bold; color: #ffe082; }
-.banner-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 20px; display: inline-block; font-size: 13px; font-weight: bold; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.35); color: #fff; }
-.lang-box { background: #fff; padding: 14px 18px; border-radius: 15px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); margin-bottom: 20px; border-left: 5px solid #2e7d32; }
-.info-card { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); margin-bottom: 25px; border-top: 5px solid #ff9800; text-align: center; }
-.info-title { color: #1b5e20; font-size: clamp(20px, 4vw, 24px); font-weight: 900; margin-bottom: 5px; }
-.info-highlight { color: #e65100; font-size: clamp(15px, 3.5vw, 18px); font-weight: 800; margin: 8px 0; }
-.info-text { font-size: clamp(14px, 3vw, 16px); color: #424242; margin-bottom: 5px; line-height: 1.5; }
-.info-date-venue { color: #d32f2f; font-weight: 900; font-size: clamp(15px, 3vw, 17px); margin-bottom: 10px; background: #ffebee; padding: 6px 12px; border-radius: 8px; display: inline-block; }
-.custom-card, .seed-card, .booster-card, .npk-card { background: #fff; padding: 20px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); margin-bottom: 25px; }
-.custom-card { border-top: 5px solid #4caf50; }
-.seed-card { border-top: 5px solid #689f38; }
-.npk-card { border-top: 5px solid #00897b; }
-.booster-card { border-top: 5px solid #ef6c00; }
-.section-title { color: #1b5e20; font-size: clamp(18px, 4vw, 22px); font-weight: bold; margin-bottom: 15px; border-bottom: 2px dashed #c8e6c9; padding-bottom: 10px; }
-.seed-title { color: #33691e; font-size: clamp(18px, 4vw, 22px); font-weight: bold; margin-bottom: 10px; border-bottom: 2px dashed #dcedc8; padding-bottom: 10px; }
-.npk-title { color: #00695c; font-size: clamp(18px, 4vw, 22px); font-weight: bold; margin-bottom: 12px; border-bottom: 2px dashed #b2dfdb; padding-bottom: 10px; }
-.booster-title { color: #e65100; font-size: clamp(18px, 4vw, 22px); font-weight: bold; margin-bottom: 12px; border-bottom: 2px dashed #ffe0b2; padding-bottom: 10px; }
-div.stButton > button:first-child { background: linear-gradient(90deg, #43a047, #2e7d32); color: white; border-radius: 50px; font-size: clamp(15px, 3.8vw, 19px); font-weight: bold; padding: 10px 18px; border: none; box-shadow: 0 6px 15px rgba(46,125,50,0.35); transition: 0.3s; width: 100%; }
-div.stButton > button:first-child:hover { transform: scale(1.02); }
-.action-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 15px; }
-.action-btn { padding: 12px 15px; border-radius: 12px; text-decoration: none !important; font-weight: bold; font-size: clamp(14px, 3vw, 16px); flex: 1 1 200px; text-align: center; color: white !important; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: 0.3s; }
-.action-btn:hover { opacity: 0.92; transform: translateY(-2px); }
-.btn-wa { background: linear-gradient(135deg, #25D366, #128C7E); }
-.btn-yt { background: linear-gradient(135deg, #FF0000, #b71c1c); }
-.btn-map { background: linear-gradient(135deg, #4285F4, #0d47a1); }
-.btn-call { background: linear-gradient(135deg, #9C27B0, #6A1B9A); }
-.btn-pm { background: linear-gradient(135deg, #f39c12, #d35400); }
-.scanner-container { position: relative; display: inline-block; overflow: hidden; width: 100%; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 3px solid #4caf50; }
+
+.banner-fallback {
+    background: linear-gradient(135deg, #0d3b1e 0%, #1b5e20 45%, #2e7d32 82%, #43a047 100%);
+    padding: 26px 18px 22px 18px; border-radius: 24px; text-align: center; color: #ffffff;
+    box-shadow: 0 12px 32px rgba(13, 59, 30, 0.34); margin-bottom: 16px;
+    border: 2px solid rgba(165, 214, 167, 0.6); position: relative; overflow: hidden;
+}
+.banner-fallback h1 {
+    font-size: clamp(28px, 7vw, 40px); font-weight: 900; margin: 4px 0 2px 0;
+    color: #ffffff; text-shadow: 0 3px 10px rgba(0,0,0,0.32); letter-spacing: 0.3px;
+}
+.banner-fallback p {
+    font-size: clamp(13.5px, 3.3vw, 16.5px); margin: 6px 0 0 0; font-weight: 700; color: #ffe082;
+}
+.banner-tag {
+    background: rgba(255,255,255,0.16); padding: 5px 14px; border-radius: 30px;
+    display: inline-block; font-size: 12.5px; font-weight: 800; margin-bottom: 8px;
+    border: 1px solid rgba(255,255,255,0.38); color: #ffffff; backdrop-filter: blur(6px);
+}
+
+/* સેક્શન કન્ટેનર (st.container(border=True)) માટે અલગ-અલગ કલર થીમ */
+.sec-hook { display: none; }
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 22px !important;
+    padding: 14px 16px 16px 16px !important;
+    margin-bottom: 16px !important;
+    background: #ffffff !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07) !important;
+    border: 1.5px solid #e2e8f0 !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 🌐 ભાષા કાર્ડ — Emerald-Gold */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-lang) {
+    background: linear-gradient(135deg, #ffffff 0%, #f1f8e9 100%) !important;
+    border: 1.5px solid #a5d6a7 !important;
+    border-left: 6px solid #2e7d32 !important;
+    padding: 10px 14px 12px 14px !important;
+}
+
+/* 📍 GPS & Audio — Ocean Sky Blue Theme */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-gps) {
+    background: linear-gradient(180deg, #e3f2fd 0%, #f7fbff 32%, #ffffff 100%) !important;
+    border: 1.5px solid #90caf9 !important;
+    border-top: 6px solid #1565c0 !important;
+    box-shadow: 0 10px 26px rgba(21, 101, 192, 0.11) !important;
+}
+
+/* 🌱 બીજ કોટિંગ — Botanical Olive & Lime Theme */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-seed) {
+    background: linear-gradient(180deg, #f1f8e9 0%, #fafdf5 34%, #ffffff 100%) !important;
+    border: 1.5px solid #aed581 !important;
+    border-top: 6px solid #558b2f !important;
+    box-shadow: 0 10px 26px rgba(85, 139, 47, 0.12) !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-seed) div.stButton > button {
+    background: linear-gradient(135deg, #7cb342 0%, #558b2f 55%, #33691e 100%) !important;
+    box-shadow: 0 6px 16px rgba(85, 139, 47, 0.36) !important;
+}
+
+/* 📸 AI સ્કેનર (Hero Section) — Forest Emerald Theme */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-scan) {
+    background: linear-gradient(180deg, #e8f5e9 0%, #f6fbf6 32%, #ffffff 100%) !important;
+    border: 2px solid #66bb6a !important;
+    border-top: 7px solid #1b5e20 !important;
+    box-shadow: 0 12px 30px rgba(27, 94, 32, 0.16) !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-scan) div.stButton > button {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 55%, #0d3b1e 100%) !important;
+    box-shadow: 0 8px 20px rgba(27, 94, 32, 0.42) !important;
+    font-size: clamp(16px, 4.2vw, 20px) !important;
+    padding: 13px 20px !important;
+}
+
+/* 📄 રિપોર્ટ કાર્ડ — Crisp White & Emerald Gold */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-report) {
+    background: linear-gradient(180deg, #f9fffb 0%, #ffffff 20%) !important;
+    border: 2px solid #80cbc4 !important;
+    border-top: 7px solid #00796b !important;
+    box-shadow: 0 12px 32px rgba(0, 121, 107, 0.14) !important;
+}
+
+/* 🧪 NPK ખ્યાલ — Deep Teal & Aqua Theme */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-npk) {
+    background: linear-gradient(180deg, #e0f2f1 0%, #f4fbfa 34%, #ffffff 100%) !important;
+    border: 1.5px solid #80cbc4 !important;
+    border-top: 6px solid #00796b !important;
+    box-shadow: 0 10px 26px rgba(0, 121, 107, 0.12) !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-npk) div.stButton > button {
+    background: linear-gradient(135deg, #26a69a 0%, #00897b 55%, #00695c 100%) !important;
+    box-shadow: 0 6px 16px rgba(0, 121, 107, 0.36) !important;
+}
+
+/* 🚀 શક્તિવર્ધક બૂસ્ટર — Sunset Orange & Amber Theme */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-booster) {
+    background: linear-gradient(180deg, #fff3e0 0%, #fffaf2 34%, #ffffff 100%) !important;
+    border: 1.5px solid #ffcc80 !important;
+    border-top: 6px solid #ef6c00 !important;
+    box-shadow: 0 10px 26px rgba(239, 108, 0, 0.13) !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.sec-booster) div.stButton > button {
+    background: linear-gradient(135deg, #fb8c00 0%, #ef6c00 55%, #d84315 100%) !important;
+    box-shadow: 0 6px 16px rgba(239, 108, 0, 0.38) !important;
+}
+
+/* સેક્શન હેડર પિલ */
+.sec-hdr {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px; border-radius: 14px; margin-bottom: 12px;
+    font-size: clamp(16.5px, 4vw, 20px); font-weight: 800; color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.hdr-gps     { background: linear-gradient(135deg, #1976d2, #0d47a1); }
+.hdr-seed    { background: linear-gradient(135deg, #689f38, #33691e); }
+.hdr-scan    { background: linear-gradient(135deg, #2e7d32, #1b5e20); }
+.hdr-npk     { background: linear-gradient(135deg, #00897b, #004d40); }
+.hdr-booster { background: linear-gradient(135deg, #f57c00, #e65100); }
+
+/* 🏫 શાળા અને પ્રદર્શન રોયલ કાર્ડ */
+.info-card {
+    background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+    border-radius: 22px; overflow: hidden; margin-bottom: 16px;
+    box-shadow: 0 10px 28px rgba(230, 81, 0, 0.13);
+    border: 1.5px solid #ffe0b2; text-align: center;
+}
+.info-top-bar {
+    background: linear-gradient(135deg, #e65100 0%, #f57c00 55%, #ff9800 100%);
+    padding: 14px 16px 12px 16px; color: #ffffff;
+}
+.info-title { font-size: clamp(19px, 4.4vw, 23px); font-weight: 900; margin: 0; color: #ffffff; text-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+.info-addr { font-size: clamp(13px, 3vw, 15px); color: #fff8e1; font-weight: 600; margin-top: 3px; }
+.info-body { padding: 14px 16px 16px 16px; }
+.info-highlight { color: #bf360c; font-size: clamp(14.5px, 3.5vw, 17px); font-weight: 800; margin-bottom: 8px; }
+.info-date-venue {
+    color: #b71c1c; font-weight: 900; font-size: clamp(14px, 3.2vw, 16px);
+    background: linear-gradient(135deg, #ffebee, #ffcdd2); padding: 6px 16px;
+    border-radius: 30px; display: inline-block; border: 1px solid #ef9a9a; margin-bottom: 10px;
+}
+.info-topic {
+    font-size: clamp(13.5px, 3vw, 15px); color: #37474f; line-height: 1.5;
+    background: #fff8e1; padding: 8px 12px; border-radius: 10px; border: 1px dashed #ffcc80;
+}
+.info-people-grid {
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 10px;
+    margin-top: 12px; text-align: left;
+}
+.info-person-box {
+    flex: 1 1 210px; background: linear-gradient(135deg, #f1f8e9, #ffffff);
+    padding: 11px 14px; border-radius: 14px; border: 1px solid #c5e1a5;
+    font-size: clamp(13px, 3vw, 14.5px); color: #1b262c; line-height: 1.55;
+}
+
+/* બટન, અપલોડર અને ઓડિયો (APK Touch Friendly) */
+div.stButton > button {
+    background: linear-gradient(135deg, #43a047, #2e7d32);
+    color: #ffffff !important; border-radius: 50px !important;
+    font-size: clamp(15px, 3.8vw, 18px) !important; font-weight: 800 !important;
+    padding: 11px 18px !important; border: none !important; width: 100% !important;
+    box-shadow: 0 6px 16px rgba(46, 125, 50, 0.34); transition: all 0.2s ease !important;
+}
+div.stButton > button:hover { transform: translateY(-1px); opacity: 0.96; }
+div.stButton > button:active { transform: scale(0.98); }
+
+[data-testid="stFileUploaderDropzone"] {
+    background: linear-gradient(135deg, #f1f8e9, #ffffff) !important;
+    border: 2.5px dashed #43a047 !important;
+    border-radius: 18px !important;
+    padding: 14px !important;
+}
+
+audio { width: 100% !important; border-radius: 30px !important; margin: 6px 0 12px 0 !important; }
+
+/* ઇનર કાર્ડ્સ અને એક્શન બટન */
+.action-container { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+.action-btn {
+    padding: 12px 14px; border-radius: 14px; text-decoration: none !important; font-weight: 800;
+    font-size: clamp(13.5px, 3.2vw, 15.5px); flex: 1 1 190px; text-align: center;
+    color: #ffffff !important; box-shadow: 0 5px 14px rgba(0,0,0,0.16); transition: 0.2s;
+}
+.action-btn:hover { opacity: 0.93; transform: translateY(-2px); }
+.btn-wa   { background: linear-gradient(135deg, #25D366, #128C7E); }
+.btn-yt   { background: linear-gradient(135deg, #ff1744, #b71c1c); }
+.btn-map  { background: linear-gradient(135deg, #4285F4, #0d47a1); }
+.btn-call { background: linear-gradient(135deg, #ab47bc, #6a1b9a); }
+.btn-pm   { background: linear-gradient(135deg, #ffa726, #e65100); }
+
+.scanner-container {
+    position: relative; display: inline-block; overflow: hidden; width: 100%;
+    border-radius: 18px; box-shadow: 0 8px 24px rgba(27,94,32,0.25); border: 3px solid #2e7d32;
+}
 .scanner-img { width: 100%; display: block; border-radius: 15px; }
-.scanner-line { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: #39ff14; box-shadow: 0 0 12px #39ff14, 0 0 24px #39ff14; animation: scan 1.5s infinite linear; }
+.scanner-line {
+    position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+    background: #39ff14; box-shadow: 0 0 14px #39ff14, 0 0 28px #39ff14;
+    animation: scan 1.5s infinite linear;
+}
 @keyframes scan { 0% { top: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-.wa-note { text-align: center; font-size: 12px; color: #d32f2f; margin-top: 5px; font-weight: bold; }
-.soil-prompt-box { background: #f1f8e9; border-left: 5px solid #2e7d32; padding: 15px; border-radius: 12px; margin-top: 18px; }
-.npk-box { background: #e0f2f1; border-left: 5px solid #00695c; padding: 15px; border-radius: 12px; margin-top: 12px; line-height: 1.65; color: #1b262c; }
-.seed-box { background: #f9fbe7; border-left: 5px solid #558b2f; padding: 16px; border-radius: 12px; margin-top: 14px; line-height: 1.65; color: #1b262c; }
-.disclaimer-box { background: #fff8e1; border-left: 5px solid #f57c00; padding: 13px 15px; border-radius: 12px; margin-top: 16px; font-size: 13.5px; color: #4e342e; line-height: 1.55; }
-.gps-coords-pill { background: #e8f5e9; border: 1px solid #81c784; color: #1b5e20; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-top: -6px; margin-bottom: 10px; }
-.stMarkdown table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-.stMarkdown th { background-color: #2e7d32; color: white; padding: 9px 6px; text-align: left; font-weight: bold; }
-.stMarkdown td { padding: 8px 6px; border-bottom: 1px solid #e0e0e0; background-color: #fff; color: #212121; }
-.stMarkdown tr:nth-child(even) td { background-color: #f1f8e9; }
+
+.wa-note { text-align: center; font-size: 12px; color: #c62828; margin-top: 5px; font-weight: 700; }
+.gps-coords-pill {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb); border: 1.5px solid #64b5f6;
+    color: #0d47a1; padding: 8px 12px; border-radius: 12px; font-size: 13px;
+    font-weight: 800; margin-top: -4px; margin-bottom: 10px; text-align: center;
+}
+.visitor-bar {
+    margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed #90caf9; text-align: center;
+}
+.seed-box {
+    background: linear-gradient(135deg, #f9fbe7, #f1f8e9); border-left: 5px solid #558b2f;
+    padding: 15px; border-radius: 14px; margin-top: 12px; line-height: 1.65; color: #1b262c;
+    box-shadow: inset 0 0 0 1px #dcedc8;
+}
+.npk-box {
+    background: linear-gradient(135deg, #e0f2f1, #f2fbfa); border-left: 5px solid #00796b;
+    padding: 15px; border-radius: 14px; margin-top: 12px; line-height: 1.65; color: #1b262c;
+    box-shadow: inset 0 0 0 1px #b2dfdb;
+}
+.soil-prompt-box {
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-left: 5px solid #2e7d32;
+    padding: 14px; border-radius: 14px; margin-top: 16px; border: 1px solid #c8e6c9;
+}
+.disclaimer-box {
+    background: linear-gradient(135deg, #fff8e1, #fff3e0); border-left: 5px solid #f57c00;
+    padding: 13px 15px; border-radius: 14px; margin-top: 16px; font-size: 13.5px;
+    color: #4e342e; line-height: 1.55; border: 1px solid #ffe0b2;
+}
+.app-footer {
+    text-align: center; padding: 12px 14px; margin-top: 6px; border-radius: 16px;
+    background: linear-gradient(135deg, #1b5e20, #2e7d32); color: #e8f5e9;
+    font-size: 13px; font-weight: 700; box-shadow: 0 6px 18px rgba(27,94,32,0.22);
+}
+
+/* રાસાયણિક દવા સરખામણી ટેબલ */
+.stMarkdown table {
+    width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px;
+    border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+.stMarkdown th {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32); color: #ffffff;
+    padding: 10px 7px; text-align: left; font-weight: 800;
+}
+.stMarkdown td { padding: 8px 7px; border-bottom: 1px solid #e0e0e0; background: #ffffff; color: #212121; }
+.stMarkdown tr:nth-child(even) td { background: #f1f8e9; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -97,7 +325,7 @@ if not API_KEY:
     st.stop()
 
 # ==========================================================
-# 🌐 ૧૧ ભાષાઓનું માસ્ટર રૂપરેખા (લિપિ, અવાજ, PDF ફોન્ટ)
+# 🌐 ૧૧ ભાષાઓનું માસ્ટર સેટિંગ
 # ==========================================================
 LANGUAGES = {
     "ગુજરાતી (Gujarati)": "gu", "हिंदी (Hindi)": "hi", "English": "en",
@@ -149,7 +377,7 @@ TTS_GREETING = {
 }
 
 # ==========================================================
-# 🌐 ૧૦૦% સંપૂર્ણ વેબસાઈટ લેંગ્વેજ પેક (gu, hi, en ઇન્સ્ટન્ટ + બાકી ૮ ઓટો JSON કેશ)
+# 🌐 ૧૦૦% સંપૂર્ણ વેબસાઈટ લેંગ્વેજ પેક (gu, hi, en ઇન્સ્ટન્ટ + ૮ ઓટો JSON કેશ)
 # ==========================================================
 BASE_PACKS = {
     "gu": {
@@ -161,6 +389,7 @@ BASE_PACKS = {
             "main_topic_lbl": "મુખ્ય વિષય:", "main_topic": "ટકાઉ અને વિકસિત ભારત માટે વિજ્ઞાન, ટેકનોલોજી અને ઈનોવેશન",
             "students_lbl": "👨‍🎓 બાળ વૈજ્ઞાનિકો:", "student1": "૧. મેઘાબેન દશરથભાઈ સોઢાપરમાર", "student2": "૨. ડિમ્પલબેન કાનજીભાઈ ઠાકોર",
             "guide_lbl": "👨‍🏫 માર્ગદર્શક શિક્ષક:", "guide_name": "ચેયુષભાઈ એન પટેલ",
+            "gps_sec_title": "📍 લાઈવ GPS લોકેશન અને ઓડિયો સેટિંગ",
             "loc": "📍 લાઈવ લોકેશન:", "gps_hint": "📡 સચોટ લાઈવ GPS (અક્ષાંશ-રેખાંશ) ટ્રેક કરવા બાજુના બટન પર ક્લિક કરો:",
             "gps_coords_lbl": "🛰️ સચોટ GPS લોક — અક્ષાંશ (Lat):", "gps_lon_lbl": "રેખાંશ (Lon):",
             "manual_loc_ph": "જો લોકેશનમાં સુધારો કરવો હોય તો અહીં લખો:",
@@ -224,6 +453,7 @@ BASE_PACKS = {
             "main_topic_lbl": "मुख्य विषय:", "main_topic": "टिकाऊ और विकसित भारत के लिए विज्ञान, प्रौद्योगिकी और नवाचार",
             "students_lbl": "👨‍🎓 बाल वैज्ञानिक:", "student1": "1. मेघाबेन दशरथभाई सोढापरमार", "student2": "2. डिम्पलबेन कानजीभाई ठाकोर",
             "guide_lbl": "👨‍🏫 मार्गदर्शक शिक्षक:", "guide_name": "चेयुषभाई एन पटेल",
+            "gps_sec_title": "📍 लाइव GPS लोकेशन और ऑडियो सेटिंग",
             "loc": "📍 लाइव लोकेशन:", "gps_hint": "📡 सटीक लाइव GPS (अक्षांश-देशांतर) ट्रैक करने के लिए बटन पर क्लिक करें:",
             "gps_coords_lbl": "🛰️ सटीक GPS लॉक — अक्षांश (Lat):", "gps_lon_lbl": "देशांतर (Lon):",
             "manual_loc_ph": "यदि लोकेशन में सुधार करना हो तो यहाँ लिखें:",
@@ -287,6 +517,7 @@ BASE_PACKS = {
             "main_topic_lbl": "Main Theme:", "main_topic": "Science, Technology and Innovation for a Sustainable and Developed India",
             "students_lbl": "👨‍🎓 Young Scientists:", "student1": "1. Meghaben Dashrathbhai Sodhaparmar", "student2": "2. Dimpalben Kanjibhai Thakor",
             "guide_lbl": "👨‍🏫 Guide Teacher:", "guide_name": "Cheyushbhai N Patel",
+            "gps_sec_title": "📍 Live GPS Location & Audio Settings",
             "loc": "📍 Live Location:", "gps_hint": "📡 Tap the button to track exact live GPS coordinates (Lat/Lon):",
             "gps_coords_lbl": "🛰️ Exact GPS Locked — Latitude:", "gps_lon_lbl": "Longitude:",
             "manual_loc_ph": "Edit location manually if needed:",
@@ -345,7 +576,6 @@ BASE_PACKS = {
 
 @st.cache_resource(show_spinner=False)
 def get_full_language_pack(lang_code, api_key):
-    """gu/hi/en ઇન્સ્ટન્ટ; બાકીની ૮ ભાષાઓ માટે આખી વેબસાઈટનું ૧૦૦% JSON ટ્રાન્સલેશન ૧ વાર કરી કાયમી કેશ કરે છે."""
     if lang_code in BASE_PACKS:
         return BASE_PACKS[lang_code]
     en_n, nat_n, scr_n, _ = LANG_META.get(lang_code, LANG_META["en"])
@@ -355,7 +585,7 @@ Rules:
 1. Return a valid JSON object with the EXACT SAME keys, structure, and array lengths as input.
 2. Preserve all emojis, `<b>`/`</b>` tags, markdown pipes `|` in `t_cols`, and numbers.
 3. Transliterate proper nouns (school name, Kathlal, student/guide names) cleanly into {scr_n}.
-4. Do NOT leave any English UI text untranslated (except technical abbreviations like AI, GPS, PDF, NPK, YouTube, WhatsApp, ml, g, kg).
+4. Do NOT leave English UI text untranslated (except AI, GPS, PDF, NPK, YouTube, WhatsApp, ml, g, kg).
 
 INPUT JSON:
 {json.dumps(src_pack, ensure_ascii=False)}"""
@@ -374,7 +604,7 @@ INPUT JSON:
         )
         if r.status_code == 200:
             parsed = json.loads(r.json()["choices"][0]["message"]["content"])
-            merged = {
+            return {
                 "ui": {**src_pack["ui"], **(parsed.get("ui") or {})},
                 "rep_h": {**src_pack["rep_h"], **(parsed.get("rep_h") or {})},
                 "crops": parsed["crops"] if isinstance(parsed.get("crops"), list) and len(parsed["crops"]) == len(src_pack["crops"]) else src_pack["crops"],
@@ -382,7 +612,6 @@ INPUT JSON:
                 "b_ages": parsed["b_ages"] if isinstance(parsed.get("b_ages"), list) and len(parsed["b_ages"]) == len(src_pack["b_ages"]) else src_pack["b_ages"],
                 "b_goals": parsed["b_goals"] if isinstance(parsed.get("b_goals"), list) and len(parsed["b_goals"]) == len(src_pack["b_goals"]) else src_pack["b_goals"],
             }
-            return merged
     except Exception:
         pass
     return src_pack
@@ -407,10 +636,10 @@ def translate_block_cached(text_content, target_code, is_html, api_key):
         pass
     return text_content
 
-# --- પ્રીમિયમ બેનર અને ભાષા પસંદગી ---
+# --- ટોપ બેનર અને ભાષા પસંદગી ---
 cur_sel = st.session_state.get("main_language_selector", "ગુજરાતી (Gujarati)")
 pre_code = LANGUAGES.get(cur_sel, "gu")
-with st.spinner("🌐 Loading language..."):
+with st.spinner("🌐 Loading..."):
     pre_pack = get_full_language_pack(pre_code, API_KEY)
 
 def render_top_banner(ui_labels):
@@ -435,9 +664,9 @@ def render_top_banner(ui_labels):
 
 render_top_banner(pre_pack["ui"])
 
-st.markdown("<div class='lang-box'>", unsafe_allow_html=True)
-selected_lang = st.selectbox("🌐 ભાષા પસંદ કરો / भाषा चुनें / Select Language:", list(LANGUAGES.keys()), key="main_language_selector")
-st.markdown("</div>", unsafe_allow_html=True)
+with st.container(border=True):
+    st.markdown('<div class="sec-hook sec-lang"></div>', unsafe_allow_html=True)
+    selected_lang = st.selectbox("🌐 ભાષા પસંદ કરો / भाषा चुनें / Select Language:", list(LANGUAGES.keys()), key="main_language_selector")
 
 target_lang_code = LANGUAGES[selected_lang]
 t_en, t_native, t_script, t_font = LANG_META.get(target_lang_code, LANG_META["en"])
@@ -456,18 +685,21 @@ booster_goal_labels = lang_pack["b_goals"]
 def render_ai_disclaimer():
     st.markdown(f"<div class='disclaimer-box'><b>{ui['ai_disclaimer_title']}</b> {ui['ai_disclaimer_text']}</div>", unsafe_allow_html=True)
 
-# --- વિજ્ઞાન મેળાની વિગતો (૧૦૦% પસંદ કરેલી ભાષામાં) ---
+# --- 🏫 શાળા અને વિજ્ઞાન પ્રદર્શન કાર્ડ (Royal Saffron & Gold) ---
 st.markdown(f"""
 <div class="info-card">
-    <div class="info-title">{ui['school_name']}</div>
-    <div class="info-text">{ui['school_addr']}</div>
-    <div class="info-highlight">{ui['fair_title']}</div>
-    <div class="info-date-venue">{ui['venue']}</div>
-    <hr style='border: 1px dashed #e0e0e0; margin: 15px 0;'>
-    <div class="info-text"><b>{ui['main_topic_lbl']}</b> {ui['main_topic']}</div>
-    <div style="display:flex; justify-content:space-around; flex-wrap:wrap; text-align:left; background:#f9fbe7; padding:15px; border-radius:10px; margin-top:15px;">
-        <div style="margin-bottom:10px;"><b>{ui['students_lbl']}</b><br>{ui['student1']}<br>{ui['student2']}</div>
-        <div><b>{ui['guide_lbl']}</b><br>{ui['guide_name']}</div>
+    <div class="info-top-bar">
+        <div class="info-title">🏫 {ui['school_name']}</div>
+        <div class="info-addr">{ui['school_addr']}</div>
+    </div>
+    <div class="info-body">
+        <div class="info-highlight">{ui['fair_title']}</div>
+        <div class="info-date-venue">{ui['venue']}</div>
+        <div class="info-topic"><b>{ui['main_topic_lbl']}</b> {ui['main_topic']}</div>
+        <div class="info-people-grid">
+            <div class="info-person-box"><b>{ui['students_lbl']}</b><br>{ui['student1']}<br>{ui['student2']}</div>
+            <div class="info-person-box"><b>{ui['guide_lbl']}</b><br>{ui['guide_name']}</div>
+        </div>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -499,7 +731,7 @@ def prepare_img_b64(raw_bytes, fallback_name="img.jpg", max_side=1024, quality=8
     return mime, base64.b64encode(raw_bytes).decode("utf-8")
 
 # ==========================================================
-# 🌐 શુદ્ધ ખેડૂત શબ્દાવલી નિયમ (ZERO LANGUAGE MIXING)
+# 🌐 શુદ્ધ ખેડૂત શબ્દાવલી નિયમ
 # ==========================================================
 def get_farmer_glossary_rule(lang_code):
     en_n, nat_n, scr_n, _ = LANG_META.get(lang_code, LANG_META["en"])
@@ -636,7 +868,7 @@ On the very last line output:
     return None, None
 
 # ==========================================================
-# 📄 ફોટા સાથેનો પ્રોપર PDF જનરેટર (તમામ ૧૧ લિપિના ફોન્ટ સાથે)
+# 📄 ફોટા સાથેનો પ્રોપર PDF જનરેટર
 # ==========================================================
 def format_inline_md(text):
     esc = html_lib.escape(text)
@@ -741,12 +973,12 @@ def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels, do
     <style>
         * { box-sizing:border-box; }
         body { margin:0; padding:0; background:#fff; font-family:__FONT_FAMILY__; overflow:hidden; }
-        #ui-panel { position:relative; z-index:20; background:#f1f8e9; border:2px solid #4caf50; border-radius:15px; padding:12px 14px; text-align:center; min-height:148px; }
+        #ui-panel { position:relative; z-index:20; background:linear-gradient(135deg,#e8f5e9,#f1f8e9); border:2px solid #4caf50; border-radius:16px; padding:13px 14px; text-align:center; min-height:150px; }
         .panel-title { color:#1b5e20; font-size:15px; font-weight:800; margin-bottom:10px; }
         .btn-row { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
-        .pdf-btn { flex:1 1 220px; border:none; border-radius:12px; padding:12px 14px; font-size:14.5px; font-weight:800; color:#fff; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.16); font-family:inherit; }
+        .pdf-btn { flex:1 1 220px; border:none; border-radius:13px; padding:12px 14px; font-size:14.5px; font-weight:800; color:#fff; cursor:pointer; box-shadow:0 5px 14px rgba(0,0,0,0.18); font-family:inherit; }
         .pdf-btn:disabled { opacity:0.65; cursor:wait; }
-        .btn-dl { background:linear-gradient(135deg,#d32f2f,#b71c1c); }
+        .btn-dl { background:linear-gradient(135deg,#e53935,#b71c1c); }
         .btn-sh { background:linear-gradient(135deg,#25D366,#128C7E); }
         #status-msg { margin-top:8px; font-size:12.5px; font-weight:700; color:#1b5e20; min-height:18px; }
         #pdf-stage { position:absolute; top:0; left:0; z-index:1; width:740px; background:#fff; }
@@ -805,10 +1037,10 @@ def render_photo_pdf_widget(report_md, photos_list, location_text, ui_labels, do
         .replace("__MSG_DONE_SH_JS__", json.dumps(ui_labels["pdf_done_share"])).replace("__MSG_ERR_JS__", json.dumps(ui_labels["pdf_err"]))
         .replace("__SHARE_TITLE_JS__", json.dumps(f"{ui_labels['app_brand']} - PDF"))
     )
-    components.html(html_out, height=168, scrolling=False)
+    components.html(html_out, height=170, scrolling=False)
 
 # ==========================================================
-# 🌱 પ્રાકૃતિક બીજ કોટિંગ અને 🧪 NPK ડેટા (ઇન્ડેક્સ 0..9 આધારિત — તમામ ૧૧ ભાષામાં ૧૦૦% ચોક્કસ)
+# 🌱 પ્રાકૃતિક બીજ કોટિંગ અને 🧪 NPK ડેટા
 # ==========================================================
 SEED_ITEMS = {
     "gu": [
@@ -1008,7 +1240,7 @@ def md_to_html(md_text):
     return re.sub(r'\*(.+?)\*', r'<i>\1</i>', re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', md_text)).replace("\n", "<br>")
 
 # ==========================================================
-# 🔍 મુખ્ય પાંદડા સ્કેન ફંક્શન (પાંદડા-ફ્રેન્ડલી + ૧૦૦% શુદ્ધ ભાષા)
+# 🔍 મુખ્ય પાંદડા સ્કેન ફંક્શન
 # ==========================================================
 def run_crop_ai_scan(scan_imgs, w_pack, lang_code, rh, force_analyze=False):
     en_n, nat_n, scr_n, _ = LANG_META.get(lang_code, LANG_META["en"])
@@ -1126,7 +1358,6 @@ for k, v in {
     if k not in st.session_state:
         st.session_state[k] = get_auto_location() if k == 'live_location' else v
 
-# ભાષા બદલાય ત્યારે બૂસ્ટર/સોઈલ જૂની ભાષા સાફ કરવી (બીજ કોટિંગ, NPK અને મુખ્ય રિપોર્ટ ઓટો નવી ભાષામાં ફેરવાશે!)
 if st.session_state.active_lang_code != target_lang_code:
     st.session_state.active_lang_code = target_lang_code
     st.session_state.booster_result = None
@@ -1152,124 +1383,124 @@ def on_manual_loc_change():
         st.session_state.live_lat = st.session_state.live_lon = None
         st.session_state.gps_locked = False
 
-# --- લાઈવ GPS, ઓડિયો અને વિઝિટર કાર્ડ ---
-st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
+# --- 📍 સેક્શન ૧: લાઈવ GPS અને ઓડિયો (Ocean Sky Blue Card) ---
+with st.container(border=True):
+    st.markdown('<div class="sec-hook sec-gps"></div>', unsafe_allow_html=True)
+    st.markdown(f"<div class='sec-hdr hdr-gps'>{ui['gps_sec_title']}</div>", unsafe_allow_html=True)
 
-if HAS_JS_EVAL and not st.session_state.gps_locked:
-    try:
-        ag = get_geolocation(component_key="auto_gps_tracker")
-        if isinstance(ag, dict):
-            c = ag.get("coords") or {}
-            if c.get("latitude") is not None and c.get("longitude") is not None:
-                apply_gps_coords(c["latitude"], c["longitude"])
-    except Exception:
-        pass
-
-if HAS_GEOLOCATION:
-    c1, c2 = st.columns([4, 1])
-    with c1:
-        st.markdown(f"<p style='margin-top:8px;font-weight:bold;color:#1b5e20;'>{ui['gps_hint']}</p>", unsafe_allow_html=True)
-    with c2:
-        gd = streamlit_geolocation()
-    if gd and gd.get("latitude") is not None and gd.get("longitude") is not None:
-        apply_gps_coords(gd["latitude"], gd["longitude"])
-
-st.success(f"{ui['loc']} **{st.session_state.live_location}**")
-if st.session_state.live_lat is not None and st.session_state.live_lon is not None:
-    st.markdown(f"<div class='gps-coords-pill'>{ui['gps_coords_lbl']} {st.session_state.live_lat:.5f} &nbsp;|&nbsp; {ui['gps_lon_lbl']} {st.session_state.live_lon:.5f}</div>", unsafe_allow_html=True)
-
-st.text_input(ui['manual_loc_ph'], key="manual_loc_input", on_change=on_manual_loc_change, label_visibility="collapsed")
-voice_enabled = st.toggle(ui['audio'], value=True)
-st.markdown(f"<div style='margin-top:15px;padding-top:15px;border-top:1px dashed #c8e6c9;text-align:center;'><span style='font-weight:bold;color:#1b5e20;margin-right:10px;'>{ui['visitors']}</span><img src='https://api.visitorbadge.io/api/visitors?path=ai_krushi_kavach_project_2026&countColor=%232e7d32' style='vertical-align:middle;'></div>", unsafe_allow_html=True)
-st.markdown("</div>", unsafe_allow_html=True)
-
-# --- 🌱 વાવણીની શરૂઆત: પ્રાકૃતિક બીજ કોટિંગ ---
-st.markdown("<div class='seed-card'>", unsafe_allow_html=True)
-st.markdown(f"<div class='seed-title'>{ui['seed_title']}</div>", unsafe_allow_html=True)
-st.caption(ui['seed_sub'])
-
-sc1, sc2 = st.columns([2.2, 1])
-with sc1:
-    sel_seed_idx = st.selectbox(ui['seed_crop_lbl'], range(len(crop_labels)), format_func=lambda i: crop_labels[i], key="seed_crop_idx")
-with sc2:
-    seed_kg = st.number_input(ui['seed_kg_lbl'], min_value=1, max_value=200, value=5, step=1, key="seed_qty_kg")
-
-if st.button(ui['seed_btn'], key="btn_seed_coating"):
-    st.session_state.seed_coating_req = (sel_seed_idx, seed_kg)
-
-if st.session_state.seed_coating_req is not None:
-    req_idx, req_kg = st.session_state.seed_coating_req
-    with st.spinner(ui['translating_msg'] if target_lang_code not in ("gu", "hi", "en") else ui['scan_msg']):
-        seed_html = build_seed_coating_html(req_idx, crop_labels[req_idx], req_kg, target_lang_code)
-    st.markdown(f"<div class='seed-box'>{seed_html}</div>", unsafe_allow_html=True)
-    sq = urllib.parse.quote_plus(
-        "બીજામૃત થી બીજ માવજત કરવાની રીત પ્રાકૃતિક ખેતી" if target_lang_code == "gu"
-        else ("बीजामृत से बीज उपचार करने की विधि प्राकृतिक खेती" if target_lang_code == "hi"
-              else f"Beejamrut seed treatment {HOW_TO_MAKE.get(target_lang_code,'how to make')} {YT_CONTEXT.get(target_lang_code,'natural farming')}")
-    )
-    st.markdown(f'<div class="action-container"><a href="https://www.youtube.com/results?search_query={sq}" target="_blank" class="action-btn btn-yt">{ui["seed_yt_btn"]}</a></div>', unsafe_allow_html=True)
-st.markdown("</div>", unsafe_allow_html=True)
-
-# --- 📸 ફોટો અપલોડ (AI રોગ નિદાન) ---
-st.markdown(f"<div class='custom-card'><div class='section-title'>{ui['photo']}</div>", unsafe_allow_html=True)
-st.info(ui['help'])
-uploaded_files = st.file_uploader(ui['btn_up'], type=["jpg", "jpeg", "png", "webp"], accept_multiple_files=True, label_visibility="collapsed")
-st.markdown("</div>", unsafe_allow_html=True)
-
-if uploaded_files:
-    image_preview = st.empty()
-    with image_preview.container():
-        st.markdown(f"<div class='custom-card'><div class='section-title'>🖼 ({len(uploaded_files)})</div>", unsafe_allow_html=True)
-        pr = min(len(uploaded_files), 3)
-        for rs in range(0, len(uploaded_files), pr):
-            rf = uploaded_files[rs:rs + pr]
-            cols = st.columns(len(rf))
-            for idx, f in enumerate(rf):
-                cols[idx].image(f, use_container_width=True)
-        st.markdown("</div>", unsafe_allow_html=True)
-
-    if st.button(ui['btn_scan']):
-        image_preview.empty()
-        scanner_placeholder = st.empty()
-        f0 = uploaded_files[0]
-        m_p, b64_p = prepare_img_b64(f0.getvalue(), f0.name, max_side=720, quality=80)
-        scanner_placeholder.markdown(f"<div class='custom-card' style='text-align:center;'><div class='section-title'>{ui['scan_msg']}</div><div class='scanner-container' style='max-width:400px;margin:0 auto;'><img src='data:{m_p};base64,{b64_p}' class='scanner-img'/><div class='scanner-line'></div></div></div>", unsafe_allow_html=True)
-
-        w_pack = resolve_coords_and_weather(st.session_state.live_location, st.session_state.live_lat, st.session_state.live_lon)
-        scan_imgs, pdf_photos = [], []
-        for f in uploaded_files:
-            rb = f.getvalue()
-            scan_imgs.append(prepare_img_b64(rb, f.name, max_side=1024, quality=86))
-            if len(pdf_photos) < 4:
-                pdf_photos.append(prepare_img_b64(rb, f.name, max_side=720, quality=78))
-
+    if HAS_JS_EVAL and not st.session_state.gps_locked:
         try:
-            blocked, txt, yt_kw, err_msg = run_crop_ai_scan(scan_imgs, w_pack, target_lang_code, rep_h, force_analyze=False)
-            scanner_placeholder.empty()
-            if err_msg:
-                st.error(f"⚠️ OpenAI Error: {err_msg}")
-            else:
-                st.session_state.last_is_blocked = blocked
-                st.session_state.last_analysis_report = txt
-                st.session_state.last_report_lang = target_lang_code
-                st.session_state.report_cache_by_lang = {} if blocked else {target_lang_code: (txt, yt_kw)}
-                st.session_state.last_analysis_weather = w_pack
-                st.session_state.last_yt_keywords = yt_kw
-                st.session_state.last_scan_imgs = scan_imgs
-                st.session_state.last_scanned_photos = pdf_photos
-                st.session_state.last_audio_b64 = st.session_state.last_audio_lang = st.session_state.last_audio_err = None
-                st.session_state.just_scanned = not blocked
-                st.session_state.soil_moisture_result = None
-        except Exception as e:
-            scanner_placeholder.empty()
-            st.error(f"⚠️ Connection Error: {e}")
+            ag = get_geolocation(component_key="auto_gps_tracker")
+            if isinstance(ag, dict):
+                c = ag.get("coords") or {}
+                if c.get("latitude") is not None and c.get("longitude") is not None:
+                    apply_gps_coords(c["latitude"], c["longitude"])
+        except Exception:
+            pass
 
-# --- મુખ્ય રિપોર્ટ (ભાષા બદલાય ત્યારે ઓટો-ટ્રાન્સલેટ + કેશ) ---
+    if HAS_GEOLOCATION:
+        c1, c2 = st.columns([4, 1])
+        with c1:
+            st.markdown(f"<p style='margin-top:8px;font-weight:700;color:#0d47a1;'>{ui['gps_hint']}</p>", unsafe_allow_html=True)
+        with c2:
+            gd = streamlit_geolocation()
+        if gd and gd.get("latitude") is not None and gd.get("longitude") is not None:
+            apply_gps_coords(gd["latitude"], gd["longitude"])
+
+    st.success(f"{ui['loc']} **{st.session_state.live_location}**")
+    if st.session_state.live_lat is not None and st.session_state.live_lon is not None:
+        st.markdown(f"<div class='gps-coords-pill'>{ui['gps_coords_lbl']} {st.session_state.live_lat:.5f} &nbsp;|&nbsp; {ui['gps_lon_lbl']} {st.session_state.live_lon:.5f}</div>", unsafe_allow_html=True)
+
+    st.text_input(ui['manual_loc_ph'], key="manual_loc_input", on_change=on_manual_loc_change, label_visibility="collapsed")
+    voice_enabled = st.toggle(ui['audio'], value=True)
+    st.markdown(f"<div class='visitor-bar'><span style='font-weight:800;color:#0d47a1;margin-right:10px;'>{ui['visitors']}</span><img src='https://api.visitorbadge.io/api/visitors?path=ai_krushi_kavach_project_2026&countColor=%231565c0' style='vertical-align:middle;'></div>", unsafe_allow_html=True)
+
+# --- 🌱 સેક્શન ૨: પ્રાકૃતિક બીજ કોટિંગ (Botanical Olive & Lime Card) ---
+with st.container(border=True):
+    st.markdown('<div class="sec-hook sec-seed"></div>', unsafe_allow_html=True)
+    st.markdown(f"<div class='sec-hdr hdr-seed'>{ui['seed_title']}</div>", unsafe_allow_html=True)
+    st.caption(ui['seed_sub'])
+
+    sc1, sc2 = st.columns([2.2, 1])
+    with sc1:
+        sel_seed_idx = st.selectbox(ui['seed_crop_lbl'], range(len(crop_labels)), format_func=lambda i: crop_labels[i], key="seed_crop_idx")
+    with sc2:
+        seed_kg = st.number_input(ui['seed_kg_lbl'], min_value=1, max_value=200, value=5, step=1, key="seed_qty_kg")
+
+    if st.button(ui['seed_btn'], key="btn_seed_coating"):
+        st.session_state.seed_coating_req = (sel_seed_idx, seed_kg)
+
+    if st.session_state.seed_coating_req is not None:
+        req_idx, req_kg = st.session_state.seed_coating_req
+        with st.spinner(ui['translating_msg'] if target_lang_code not in ("gu", "hi", "en") else ui['scan_msg']):
+            seed_html = build_seed_coating_html(req_idx, crop_labels[req_idx], req_kg, target_lang_code)
+        st.markdown(f"<div class='seed-box'>{seed_html}</div>", unsafe_allow_html=True)
+        sq = urllib.parse.quote_plus(
+            "બીજામૃત થી બીજ માવજત કરવાની રીત પ્રાકૃતિક ખેતી" if target_lang_code == "gu"
+            else ("बीजामृत से बीज उपचार करने की विधि प्राकृतिक खेती" if target_lang_code == "hi"
+                  else f"Beejamrut seed treatment {HOW_TO_MAKE.get(target_lang_code,'how to make')} {YT_CONTEXT.get(target_lang_code,'natural farming')}")
+        )
+        st.markdown(f'<div class="action-container"><a href="https://www.youtube.com/results?search_query={sq}" target="_blank" class="action-btn btn-yt">{ui["seed_yt_btn"]}</a></div>', unsafe_allow_html=True)
+
+# --- 📸 સેક્શન ૩: AI પાક રોગ નિદાન (Hero Forest Emerald Card) ---
+with st.container(border=True):
+    st.markdown('<div class="sec-hook sec-scan"></div>', unsafe_allow_html=True)
+    st.markdown(f"<div class='sec-hdr hdr-scan'>{ui['photo']}</div>", unsafe_allow_html=True)
+    st.info(ui['help'])
+    uploaded_files = st.file_uploader(ui['btn_up'], type=["jpg", "jpeg", "png", "webp"], accept_multiple_files=True, label_visibility="collapsed")
+
+    if uploaded_files:
+        image_preview = st.empty()
+        with image_preview.container():
+            st.markdown(f"<p style='font-weight:800;color:#1b5e20;margin:8px 0 6px 0;'>🖼️ ({len(uploaded_files)})</p>", unsafe_allow_html=True)
+            pr = min(len(uploaded_files), 3)
+            for rs in range(0, len(uploaded_files), pr):
+                rf = uploaded_files[rs:rs + pr]
+                cols = st.columns(len(rf))
+                for idx, f in enumerate(rf):
+                    cols[idx].image(f, use_container_width=True)
+
+        if st.button(ui['btn_scan']):
+            image_preview.empty()
+            scanner_placeholder = st.empty()
+            f0 = uploaded_files[0]
+            m_p, b64_p = prepare_img_b64(f0.getvalue(), f0.name, max_side=720, quality=80)
+            scanner_placeholder.markdown(f"<div style='text-align:center;padding:8px 0;'><div style='font-weight:800;color:#1b5e20;margin-bottom:10px;'>{ui['scan_msg']}</div><div class='scanner-container' style='max-width:380px;margin:0 auto;'><img src='data:{m_p};base64,{b64_p}' class='scanner-img'/><div class='scanner-line'></div></div></div>", unsafe_allow_html=True)
+
+            w_pack = resolve_coords_and_weather(st.session_state.live_location, st.session_state.live_lat, st.session_state.live_lon)
+            scan_imgs, pdf_photos = [], []
+            for f in uploaded_files:
+                rb = f.getvalue()
+                scan_imgs.append(prepare_img_b64(rb, f.name, max_side=1024, quality=86))
+                if len(pdf_photos) < 4:
+                    pdf_photos.append(prepare_img_b64(rb, f.name, max_side=720, quality=78))
+
+            try:
+                blocked, txt, yt_kw, err_msg = run_crop_ai_scan(scan_imgs, w_pack, target_lang_code, rep_h, force_analyze=False)
+                scanner_placeholder.empty()
+                if err_msg:
+                    st.error(f"⚠️ OpenAI Error: {err_msg}")
+                else:
+                    st.session_state.last_is_blocked = blocked
+                    st.session_state.last_analysis_report = txt
+                    st.session_state.last_report_lang = target_lang_code
+                    st.session_state.report_cache_by_lang = {} if blocked else {target_lang_code: (txt, yt_kw)}
+                    st.session_state.last_analysis_weather = w_pack
+                    st.session_state.last_yt_keywords = yt_kw
+                    st.session_state.last_scan_imgs = scan_imgs
+                    st.session_state.last_scanned_photos = pdf_photos
+                    st.session_state.last_audio_b64 = st.session_state.last_audio_lang = st.session_state.last_audio_err = None
+                    st.session_state.just_scanned = not blocked
+                    st.session_state.soil_moisture_result = None
+            except Exception as e:
+                scanner_placeholder.empty()
+                st.error(f"⚠️ Connection Error: {e}")
+
+# --- 📄 સેક્શન ૪: AI રિપોર્ટ (Crisp White & Emerald Card) ---
 if st.session_state.last_analysis_report:
     is_blocked = st.session_state.last_is_blocked
     w_pack = st.session_state.last_analysis_weather or {}
 
-    # ભાષા બદલાઈ હોય તો આખો રિપોર્ટ ઓટોમેટિક નવી ભાષામાં ફેરવવો (અને કેશમાં સેવ રાખવો)
     if not is_blocked and st.session_state.last_report_lang != target_lang_code:
         if target_lang_code in st.session_state.report_cache_by_lang:
             tr_rep, tr_yt = st.session_state.report_cache_by_lang[target_lang_code]
@@ -1291,173 +1522,173 @@ if st.session_state.last_analysis_report:
     report_lang = st.session_state.last_report_lang or target_lang_code
     yt_kw = st.session_state.last_yt_keywords or []
 
-    st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
+    with st.container(border=True):
+        st.markdown('<div class="sec-hook sec-report"></div>', unsafe_allow_html=True)
 
-    if is_blocked:
-        st.warning(text_response)
-        if st.session_state.last_scan_imgs:
-            if st.button(ui["force_scan_btn"], key="btn_force_scan"):
-                with st.spinner(ui["scan_msg"]):
-                    try:
-                        _, f_txt, f_yt, f_err = run_crop_ai_scan(st.session_state.last_scan_imgs, w_pack, target_lang_code, rep_h, force_analyze=True)
-                        if f_err:
-                            st.error(f"⚠️ OpenAI Error: {f_err}")
-                        else:
-                            st.session_state.last_is_blocked = False
-                            st.session_state.last_analysis_report = f_txt
-                            st.session_state.last_report_lang = target_lang_code
-                            st.session_state.report_cache_by_lang = {target_lang_code: (f_txt, f_yt or [])}
-                            st.session_state.last_yt_keywords = f_yt or []
-                            st.session_state.last_audio_b64 = st.session_state.last_audio_lang = st.session_state.last_audio_err = None
-                            st.session_state.just_scanned = True
-                            st.rerun()
-                    except Exception as e:
-                        st.error(f"⚠️ Connection Error: {e}")
-        st.markdown("</div>", unsafe_allow_html=True)
-    else:
-        clean_txt = re.sub(r'<[^>]+>', '', text_response).strip()
-        wa_msg = f"🛡️ {ui['school_name']} ({st.session_state.live_location})\n\n{clean_txt}\n\n{ui['ai_disclaimer_title']} {ui['ai_disclaimer_text']}\n\n{ui['venue']}"
+        if is_blocked:
+            st.warning(text_response)
+            if st.session_state.last_scan_imgs:
+                if st.button(ui["force_scan_btn"], key="btn_force_scan"):
+                    with st.spinner(ui["scan_msg"]):
+                        try:
+                            _, f_txt, f_yt, f_err = run_crop_ai_scan(st.session_state.last_scan_imgs, w_pack, target_lang_code, rep_h, force_analyze=True)
+                            if f_err:
+                                st.error(f"⚠️ OpenAI Error: {f_err}")
+                            else:
+                                st.session_state.last_is_blocked = False
+                                st.session_state.last_analysis_report = f_txt
+                                st.session_state.last_report_lang = target_lang_code
+                                st.session_state.report_cache_by_lang = {target_lang_code: (f_txt, f_yt or [])}
+                                st.session_state.last_yt_keywords = f_yt or []
+                                st.session_state.last_audio_b64 = st.session_state.last_audio_lang = st.session_state.last_audio_err = None
+                                st.session_state.just_scanned = True
+                                st.rerun()
+                        except Exception as e:
+                            st.error(f"⚠️ Connection Error: {e}")
+        else:
+            clean_txt = re.sub(r'<[^>]+>', '', text_response).strip()
+            wa_msg = f"🛡️ {ui['school_name']} ({st.session_state.live_location})\n\n{clean_txt}\n\n{ui['ai_disclaimer_title']} {ui['ai_disclaimer_text']}\n\n{ui['venue']}"
 
-        if voice_enabled:
-            if st.session_state.last_audio_b64 is None or st.session_state.last_audio_lang != report_lang:
-                b64_a, err_a = build_clean_audio_b64(clean_txt, report_lang)
-                st.session_state.last_audio_b64, st.session_state.last_audio_lang, st.session_state.last_audio_err = b64_a, report_lang, err_a
-            if st.session_state.last_audio_b64:
-                ap = "autoplay" if st.session_state.just_scanned else ""
-                st.markdown(f'<audio {ap} controls><source src="data:audio/mp3;base64,{st.session_state.last_audio_b64}" type="audio/mp3"></audio>', unsafe_allow_html=True)
-            elif st.session_state.last_audio_err:
-                st.caption(f"ℹ️ {st.session_state.last_audio_err}")
+            if voice_enabled:
+                if st.session_state.last_audio_b64 is None or st.session_state.last_audio_lang != report_lang:
+                    b64_a, err_a = build_clean_audio_b64(clean_txt, report_lang)
+                    st.session_state.last_audio_b64, st.session_state.last_audio_lang, st.session_state.last_audio_err = b64_a, report_lang, err_a
+                if st.session_state.last_audio_b64:
+                    ap = "autoplay" if st.session_state.just_scanned else ""
+                    st.markdown(f'<audio {ap} controls><source src="data:audio/mp3;base64,{st.session_state.last_audio_b64}" type="audio/mp3"></audio>', unsafe_allow_html=True)
+                elif st.session_state.last_audio_err:
+                    st.caption(f"ℹ️ {st.session_state.last_audio_err}")
 
-        st.markdown(text_response)
-        render_ai_disclaimer()
+            st.markdown(text_response)
+            render_ai_disclaimer()
 
-        if yt_kw:
-            st.markdown("---")
-            st.markdown(f"<h4 style='text-align:center;color:#b71c1c;'>{ui['yt_title']}</h4>", unsafe_allow_html=True)
-            btns = "".join(f'<a href="{u}" target="_blank" class="action-btn btn-yt">▶️ {l}</a>' for l, u in (build_clean_yt_button_data(k, report_lang) for k in yt_kw))
-            st.markdown(f'<div class="action-container">{btns}</div>', unsafe_allow_html=True)
-
-        st.markdown("---")
-        render_photo_pdf_widget(text_response, st.session_state.last_scanned_photos, st.session_state.live_location, ui, report_lang)
-
-        st.markdown("---")
-        st.markdown(f"<h4 style='text-align:center;color:#1b5e20;'>{ui['dash']}</h4>", unsafe_allow_html=True)
-        agro_url = (
-            f"https://www.google.com/maps/search/Agro+center/@{st.session_state.live_lat},{st.session_state.live_lon},14z"
-            if st.session_state.live_lat is not None and st.session_state.live_lon is not None
-            else f"https://www.google.com/maps/search/Agro+center+{urllib.parse.quote_plus(st.session_state.live_location)}"
-        )
-        st.markdown(
-            f'<div class="action-container">'
-            f'<div style="flex:1 1 200px;"><a href="https://api.whatsapp.com/send?text={urllib.parse.quote(wa_msg)}" target="_blank" class="action-btn btn-wa" style="display:block;width:100%;">{ui["wa"]}</a><div class="wa-note">{ui["wa_note"]}</div></div>'
-            f'<a href="{agro_url}" target="_blank" class="action-btn btn-map">{ui["agro"]}</a>'
-            f'<a href="tel:1551" class="action-btn btn-call">{ui["call"]}</a>'
-            f'<a href="https://pmfby.gov.in/" target="_blank" class="action-btn btn-pm">{ui["pm"]}</a>'
-            f'</div>',
-            unsafe_allow_html=True
-        )
-        st.write("")
-        st.download_button(label=ui["dl"], data=wa_msg, file_name=f"Crop_Shield_Report_{report_lang}.txt", mime="text/plain", use_container_width=True)
-
-        # 🌱 વૈકલ્પિક સોઈલ મોઈસ્ચર
-        st.markdown(f"<div class='soil-prompt-box'><div style='font-weight:800;color:#1b5e20;font-size:17px;margin-bottom:6px;'>{ui['soil_q_title']}</div><div style='font-size:14px;color:#37474f;line-height:1.5;'>{ui['soil_q_desc']}</div></div>", unsafe_allow_html=True)
-        with st.expander(ui['soil_exp']):
-            sv = w_pack.get("sat_soil_pct")
-            if sv is not None:
-                st.info(f"🛰️ ~{sv}%")
-            soil_pic = st.file_uploader(ui['soil_up'], type=["jpg", "jpeg", "png", "webp"], key="post_report_soil_photo")
-            if soil_pic is not None:
-                st.image(soil_pic, use_container_width=True)
-            if st.button(ui['soil_btn'], key="btn_check_soil"):
-                with st.spinner(ui['scan_msg']):
-                    sp = f"You are an Expert Agriculture Scientist.\n{get_farmer_glossary_rule(target_lang_code)}\nLocation: {st.session_state.live_location}\nWeather: {w_pack.get('summary','N/A')}\nSatellite soil moisture (0-1cm): {sv if sv is not None else 'N/A'}%\nSoil photo attached: {'Yes' if soil_pic else 'No'}\nWrite 100% in {target_lang_full} ({t_script}). Explain estimated soil moisture (~75-88% accuracy when combining satellite + soil photo) and spray/irrigation timing advice."
-                    sparts = [{"type": "text", "text": sp}]
-                    if soil_pic is not None:
-                        sm, sb = prepare_img_b64(soil_pic.getvalue(), soil_pic.name, max_side=800, quality=80)
-                        sparts.append({"type": "image_url", "image_url": {"url": f"data:{sm};base64,{sb}"}})
-                    try:
-                        sr = requests.post("https://api.openai.com/v1/chat/completions", headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}, json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": sparts}], "max_tokens": 900, "temperature": 0.3}, timeout=25)
-                        if sr.status_code == 200:
-                            st.session_state.soil_moisture_result = sr.json()["choices"][0]["message"]["content"]
-                        else:
-                            st.error("⚠️ API Error")
-                    except Exception as e:
-                        st.error(f"⚠️ Error: {e}")
-            if st.session_state.soil_moisture_result:
+            if yt_kw:
                 st.markdown("---")
-                st.markdown(st.session_state.soil_moisture_result)
-                render_ai_disclaimer()
+                st.markdown(f"<h4 style='text-align:center;color:#b71c1c;'>{ui['yt_title']}</h4>", unsafe_allow_html=True)
+                btns = "".join(f'<a href="{u}" target="_blank" class="action-btn btn-yt">▶️ {l}</a>' for l, u in (build_clean_yt_button_data(k, report_lang) for k in yt_kw))
+                st.markdown(f'<div class="action-container">{btns}</div>', unsafe_allow_html=True)
 
-        st.markdown("</div>", unsafe_allow_html=True)
-        if st.session_state.just_scanned:
-            st.balloons()
-            st.session_state.just_scanned = False
+            st.markdown("---")
+            render_photo_pdf_widget(text_response, st.session_state.last_scanned_photos, st.session_state.live_location, ui, report_lang)
 
-# --- 🧪 NPK ખ્યાલ (૧૦૦% પસંદ કરેલી ભાષામાં) ---
-st.markdown("<div class='npk-card'>", unsafe_allow_html=True)
-st.markdown(f"<div class='npk-title'>{ui['npk_title']}</div>", unsafe_allow_html=True)
-st.caption(ui['npk_sub'])
+            st.markdown("---")
+            st.markdown(f"<h4 style='text-align:center;color:#1b5e20;'>{ui['dash']}</h4>", unsafe_allow_html=True)
+            agro_url = (
+                f"https://www.google.com/maps/search/Agro+center/@{st.session_state.live_lat},{st.session_state.live_lon},14z"
+                if st.session_state.live_lat is not None and st.session_state.live_lon is not None
+                else f"https://www.google.com/maps/search/Agro+center+{urllib.parse.quote_plus(st.session_state.live_location)}"
+            )
+            st.markdown(
+                f'<div class="action-container">'
+                f'<div style="flex:1 1 200px;"><a href="https://api.whatsapp.com/send?text={urllib.parse.quote(wa_msg)}" target="_blank" class="action-btn btn-wa" style="display:block;width:100%;">{ui["wa"]}</a><div class="wa-note">{ui["wa_note"]}</div></div>'
+                f'<a href="{agro_url}" target="_blank" class="action-btn btn-map">{ui["agro"]}</a>'
+                f'<a href="tel:1551" class="action-btn btn-call">{ui["call"]}</a>'
+                f'<a href="https://pmfby.gov.in/" target="_blank" class="action-btn btn-pm">{ui["pm"]}</a>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+            st.write("")
+            st.download_button(label=ui["dl"], data=wa_msg, file_name=f"Crop_Shield_Report_{report_lang}.txt", mime="text/plain", use_container_width=True)
 
-nc1, nc2 = st.columns(2)
-with nc1:
-    npk_crop_idx = st.selectbox(ui['npk_crop_lbl'], range(len(crop_labels)), format_func=lambda i: crop_labels[i], key="npk_crop_idx")
-with nc2:
-    npk_sym_idx = st.selectbox(ui['npk_sym_lbl'], range(len(npk_sym_labels)), format_func=lambda i: npk_sym_labels[i], key="npk_sym_idx")
+            st.markdown(f"<div class='soil-prompt-box'><div style='font-weight:800;color:#1b5e20;font-size:16.5px;margin-bottom:6px;'>{ui['soil_q_title']}</div><div style='font-size:14px;color:#37474f;line-height:1.5;'>{ui['soil_q_desc']}</div></div>", unsafe_allow_html=True)
+            with st.expander(ui['soil_exp']):
+                sv = w_pack.get("sat_soil_pct")
+                if sv is not None:
+                    st.info(f"🛰️ ~{sv}%")
+                soil_pic = st.file_uploader(ui['soil_up'], type=["jpg", "jpeg", "png", "webp"], key="post_report_soil_photo")
+                if soil_pic is not None:
+                    st.image(soil_pic, use_container_width=True)
+                if st.button(ui['soil_btn'], key="btn_check_soil"):
+                    with st.spinner(ui['scan_msg']):
+                        sp = f"You are an Expert Agriculture Scientist.\n{get_farmer_glossary_rule(target_lang_code)}\nLocation: {st.session_state.live_location}\nWeather: {w_pack.get('summary','N/A')}\nSatellite soil moisture (0-1cm): {sv if sv is not None else 'N/A'}%\nSoil photo attached: {'Yes' if soil_pic else 'No'}\nWrite 100% in {target_lang_full} ({t_script}). Explain estimated soil moisture (~75-88% accuracy when combining satellite + soil photo) and spray/irrigation timing advice."
+                        sparts = [{"type": "text", "text": sp}]
+                        if soil_pic is not None:
+                            sm, sb = prepare_img_b64(soil_pic.getvalue(), soil_pic.name, max_side=800, quality=80)
+                            sparts.append({"type": "image_url", "image_url": {"url": f"data:{sm};base64,{sb}"}})
+                        try:
+                            sr = requests.post("https://api.openai.com/v1/chat/completions", headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}, json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": sparts}], "max_tokens": 900, "temperature": 0.3}, timeout=25)
+                            if sr.status_code == 200:
+                                st.session_state.soil_moisture_result = sr.json()["choices"][0]["message"]["content"]
+                            else:
+                                st.error("⚠️ API Error")
+                        except Exception as e:
+                            st.error(f"⚠️ Error: {e}")
+                if st.session_state.soil_moisture_result:
+                    st.markdown("---")
+                    st.markdown(st.session_state.soil_moisture_result)
+                    render_ai_disclaimer()
 
-if st.button(ui['npk_btn'], key="btn_analyze_npk"):
-    st.session_state.npk_req = (npk_crop_idx, npk_sym_idx)
+            if st.session_state.just_scanned:
+                st.balloons()
+                st.session_state.just_scanned = False
 
-if st.session_state.npk_req is not None:
-    rc_idx, rs_idx = st.session_state.npk_req
-    with st.spinner(ui['translating_msg'] if target_lang_code not in ("gu", "hi", "en") else ui['scan_msg']):
-        npk_md = build_npk_advice(rc_idx, crop_labels[rc_idx], rs_idx, target_lang_code)
-    st.markdown(f"<div class='npk-box'>{md_to_html(npk_md)}</div>", unsafe_allow_html=True)
-st.markdown("</div>", unsafe_allow_html=True)
+# --- 🧪 સેક્શન ૫: NPK ખ્યાલ (Deep Teal & Aqua Card) ---
+with st.container(border=True):
+    st.markdown('<div class="sec-hook sec-npk"></div>', unsafe_allow_html=True)
+    st.markdown(f"<div class='sec-hdr hdr-npk'>{ui['npk_title']}</div>", unsafe_allow_html=True)
+    st.caption(ui['npk_sub'])
 
-# --- 🚀 રોગ પ્રતિકારક શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર (૧૦૦% પસંદ કરેલી ભાષામાં) ---
-st.markdown("<div class='booster-card'>", unsafe_allow_html=True)
-st.markdown(f"<div class='booster-title'>{ui['booster_title']}</div>", unsafe_allow_html=True)
-st.caption(ui['booster_sub'])
+    nc1, nc2 = st.columns(2)
+    with nc1:
+        npk_crop_idx = st.selectbox(ui['npk_crop_lbl'], range(len(crop_labels)), format_func=lambda i: crop_labels[i], key="npk_crop_idx")
+    with nc2:
+        npk_sym_idx = st.selectbox(ui['npk_sym_lbl'], range(len(npk_sym_labels)), format_func=lambda i: npk_sym_labels[i], key="npk_sym_idx")
 
-bc1, bc2 = st.columns(2)
-with bc1:
-    b_crop_idx = st.selectbox(ui['booster_crop_lbl'], range(len(crop_labels)), format_func=lambda i: crop_labels[i], key="b_crop_idx")
-with bc2:
-    b_age_idx = st.selectbox(ui['booster_age_lbl'], range(len(booster_age_labels)), format_func=lambda i: booster_age_labels[i], key="b_age_idx")
+    if st.button(ui['npk_btn'], key="btn_analyze_npk"):
+        st.session_state.npk_req = (npk_crop_idx, npk_sym_idx)
 
-eff_age = (
-    f"{st.number_input(ui['booster_days_lbl'], min_value=1, max_value=365, value=25, step=1, key='booster_custom_days')} days"
-    if b_age_idx == len(booster_age_labels) - 1 else booster_age_labels[b_age_idx]
-)
-b_goal_idx = st.selectbox(ui['booster_goal_lbl'], range(len(booster_goal_labels)), format_func=lambda i: booster_goal_labels[i], key="b_goal_idx")
-b_pic = st.file_uploader(ui['booster_photo_lbl'], type=["jpg", "jpeg", "png", "webp"], key="booster_photo_uploader")
-if b_pic is not None:
-    st.image(b_pic, use_container_width=True)
+    if st.session_state.npk_req is not None:
+        rc_idx, rs_idx = st.session_state.npk_req
+        with st.spinner(ui['translating_msg'] if target_lang_code not in ("gu", "hi", "en") else ui['scan_msg']):
+            npk_md = build_npk_advice(rc_idx, crop_labels[rc_idx], rs_idx, target_lang_code)
+        st.markdown(f"<div class='npk-box'>{md_to_html(npk_md)}</div>", unsafe_allow_html=True)
 
-if st.button(ui['booster_btn'], key="btn_generate_booster"):
-    with st.spinner(ui['scan_msg']):
-        bw = resolve_coords_and_weather(st.session_state.live_location, st.session_state.live_lat, st.session_state.live_lon)
-        bp = f"""You are an Expert Natural Farming & Crop Physiology Scientist.
+# --- 🚀 સેક્શન ૬: શક્તિવર્ધક અને ઉત્પાદન બૂસ્ટર (Sunset Orange & Amber Card) ---
+with st.container(border=True):
+    st.markdown('<div class="sec-hook sec-booster"></div>', unsafe_allow_html=True)
+    st.markdown(f"<div class='sec-hdr hdr-booster'>{ui['booster_title']}</div>", unsafe_allow_html=True)
+    st.caption(ui['booster_sub'])
+
+    bc1, bc2 = st.columns(2)
+    with bc1:
+        b_crop_idx = st.selectbox(ui['booster_crop_lbl'], range(len(crop_labels)), format_func=lambda i: crop_labels[i], key="b_crop_idx")
+    with bc2:
+        b_age_idx = st.selectbox(ui['booster_age_lbl'], range(len(booster_age_labels)), format_func=lambda i: booster_age_labels[i], key="b_age_idx")
+
+    eff_age = (
+        f"{st.number_input(ui['booster_days_lbl'], min_value=1, max_value=365, value=25, step=1, key='booster_custom_days')} days"
+        if b_age_idx == len(booster_age_labels) - 1 else booster_age_labels[b_age_idx]
+    )
+    b_goal_idx = st.selectbox(ui['booster_goal_lbl'], range(len(booster_goal_labels)), format_func=lambda i: booster_goal_labels[i], key="b_goal_idx")
+    b_pic = st.file_uploader(ui['booster_photo_lbl'], type=["jpg", "jpeg", "png", "webp"], key="booster_photo_uploader")
+    if b_pic is not None:
+        st.image(b_pic, use_container_width=True)
+
+    if st.button(ui['booster_btn'], key="btn_generate_booster"):
+        with st.spinner(ui['scan_msg']):
+            bw = resolve_coords_and_weather(st.session_state.live_location, st.session_state.live_lat, st.session_state.live_lon)
+            bp = f"""You are an Expert Natural Farming & Crop Physiology Scientist.
 {get_farmer_glossary_rule(target_lang_code)}
 STRICT: Write 100% purely in **{target_lang_full}** ({t_script} ONLY). Recommend ONLY 2 to 3 practical NATURAL/ORGANIC remedies (NO chemicals, NO Rupee cost estimates). State EVERY remedy's exact name clearly in bold at the start of each item.
 - Crop: {crop_labels[b_crop_idx]} | Age: {eff_age} | Goal: {booster_goal_labels[b_goal_idx]} | Location & Weather: {st.session_state.live_location} | {bw.get('summary','N/A')}
 Include: 1) Growth stage needs; 2) 2-3 natural booster remedies with clear names, bracket explanations for bio terms, written preparation steps, 15L pump & 1-Bigha (3 pumps = 45L) doses; 3) Weather spray timing; 4) Potential yield/immunity benefit (~20-50%+ under favorable conditions); 5) Livestock/fodder safety note."""
-        bparts = [{"type": "text", "text": bp}]
-        if b_pic is not None:
-            bm, bb = prepare_img_b64(b_pic.getvalue(), b_pic.name, max_side=800, quality=80)
-            bparts.append({"type": "image_url", "image_url": {"url": f"data:{bm};base64,{bb}"}})
-        try:
-            br = requests.post("https://api.openai.com/v1/chat/completions", headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}, json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": bparts}], "max_tokens": 1400, "temperature": 0.3}, timeout=30)
-            if br.status_code == 200:
-                st.session_state.booster_result = br.json()["choices"][0]["message"]["content"]
-            else:
-                st.error("⚠️ API Error")
-        except Exception as e:
-            st.error(f"⚠️ Error: {e}")
+            bparts = [{"type": "text", "text": bp}]
+            if b_pic is not None:
+                bm, bb = prepare_img_b64(b_pic.getvalue(), b_pic.name, max_side=800, quality=80)
+                bparts.append({"type": "image_url", "image_url": {"url": f"data:{bm};base64,{bb}"}})
+            try:
+                br = requests.post("https://api.openai.com/v1/chat/completions", headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}, json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": bparts}], "max_tokens": 1400, "temperature": 0.3}, timeout=30)
+                if br.status_code == 200:
+                    st.session_state.booster_result = br.json()["choices"][0]["message"]["content"]
+                else:
+                    st.error("⚠️ API Error")
+            except Exception as e:
+                st.error(f"⚠️ Error: {e}")
 
-if st.session_state.booster_result:
-    st.markdown("---")
-    st.markdown(st.session_state.booster_result)
-    render_ai_disclaimer()
+    if st.session_state.booster_result:
+        st.markdown("---")
+        st.markdown(st.session_state.booster_result)
+        render_ai_disclaimer()
 
-st.markdown("</div>", unsafe_allow_html=True)
+# --- ફૂટર ---
+st.markdown(f"<div class='app-footer'>{ui['app_brand']} &nbsp;•&nbsp; {ui['school_name']} &nbsp;•&nbsp; {ui['venue']}</div>", unsafe_allow_html=True)
